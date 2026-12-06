@@ -2,6 +2,8 @@
 
 repo นี้ทำงานอย่างเดียว คือรับคนที่พิมพ์ที่อยู่เว็บผิดตัวพิมพ์เล็กใหญ่ แล้วพาไปที่อยู่ที่ถูกต้อง
 
+นอกจากนี้ยังเก็บแอป ANC Navigator ไว้ในโฟลเดอร์ `anc/` เปิดได้ที่ `https://niratorn.github.io/anc/` ไฟล์ต้นฉบับอยู่ที่ `D:\Phichithospital\Research CDS for pregnant women\index.html` ให้แก้ที่ต้นฉบับแล้วคัดลอกมาทับ `anc/index.html` อย่าแก้ในโฟลเดอร์นี้โดยตรง
+
 ที่อยู่ของ GitHub Pages แยกตัวพิมพ์เล็กใหญ่ เว็บ OBdating จึงเปิดได้ที่ `https://niratorn.github.io/OBdating/` เท่านั้น เมื่อมี repo นี้ คนที่พิมพ์ `/obdating` หรือ `/OBDATING` หรือสะกดตัวพิมพ์แบบอื่น จะถูกพาไปที่ `/OBdating/` เอง
 
 ## ทำงานอย่างไร

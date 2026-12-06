@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ช่วยแพทย์ใช้ทุนและนิสิตแพทย์ตัดสินใจว่าต้องทำอะไรเมื่อหญิงตั้งครรภ์มาฝากครรภ์ ตามตาราง ANC timeline 2568 โรงพยาบาลพิจิตร">
+<title>ANC Navigator รพ.พิจิตร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Layout: input rail on the left, a GA ruler as the hero, tabbed work area below. The Excel visit colours are the band system. */
+  --paper:#F7F3F6;
+  --surface:#FFFFFF;
+  --ink:#2A1D25;
+  --muted:#6A5964;
+  --rule:#E4D8DF;
+  --plum:#8C3A69;
+  --plum-strong:#6F2B52;
+  --plum-soft:#F4E5EE;
+  --on-plum:#FFFFFF;
+  --soon:#2B6A87;
+  --soon-soft:#E2EEF4;
+  --soon-veil:rgba(43,106,135,.10);
+  --late:#A34A12;
+  --late-soft:#FBEADB;
+  --good:#2D7150;
+  --good-soft:#E3F1E8;
+  --band-v1:#FFF2CC;
+  --band-v23:#F4CCCC;
+  --band-v45:#D9D2E9;
+  --band-v68:#D9EAD3;
+  --band-every:#CCCCCC;
+  --band-opt:#C9DAF8;
+  --band-appt:#46BDC6;
+  --band-head:#A64D79;
+  --band-ink:#2A1D25;
+  --font-display:"Bai Jamjuree","Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;
+  --font-body:"Sarabun","Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;
+  --shadow:0 1px 2px rgba(42,29,37,.06),0 6px 18px rgba(42,29,37,.05);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#191317; --surface:#221A1F; --ink:#F1E8ED; --muted:#B7A5B0; --rule:#3B2E36;
+    --plum:#E089B8; --plum-strong:#F2AED2; --plum-soft:#3A2230; --on-plum:#2A0F1F;
+    --soon:#86C3DD; --soon-soft:#1C3340; --soon-veil:rgba(134,195,221,.13);
+    --late:#F0A262; --late-soft:#3B2617; --good:#84CFA2; --good-soft:#1D3527;
+    --band-v1:#5B4E1E; --band-v23:#5E3434; --band-v45:#463E5E; --band-v68:#344B36;
+    --band-every:#4A4A4A; --band-opt:#2E4468; --band-appt:#1E6F76; --band-head:#7C3459;
+    --band-ink:#F1E8ED; --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#191317; --surface:#221A1F; --ink:#F1E8ED; --muted:#B7A5B0; --rule:#3B2E36;
+  --plum:#E089B8; --plum-strong:#F2AED2; --plum-soft:#3A2230; --on-plum:#2A0F1F;
+  --soon:#86C3DD; --soon-soft:#1C3340; --soon-veil:rgba(134,195,221,.13);
+  --late:#F0A262; --late-soft:#3B2617; --good:#84CFA2; --good-soft:#1D3527;
+  --band-v1:#5B4E1E; --band-v23:#5E3434; --band-v45:#463E5E; --band-v68:#344B36;
+  --band-every:#4A4A4A; --band-opt:#2E4468; --band-appt:#1E6F76; --band-head:#7C3459;
+  --band-ink:#F1E8ED; --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:16px;height:100%}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--plum-strong)}
+:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* masthead */
+.masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px;padding:16px 24px 14px;background:var(--surface);border-bottom:1px solid var(--rule)}
+.brand h1{font-size:1.5rem;font-weight:700;color:var(--plum-strong);letter-spacing:-.01em}
+.brand p{color:var(--muted);font-size:.9375rem;margin-top:2px}
+.mast-side{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{font-size:.8125rem;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.ribbon{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;padding:8px 16px;background:var(--plum-soft);color:var(--plum-strong);font-size:.9375rem;border-bottom:1px solid var(--rule);text-align:center}
+
+/* layout */
+.layout{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
+.rail{background:var(--surface);border-right:1px solid var(--rule);padding:16px 20px 36px;position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.main{padding:20px 28px 40px;min-width:0}
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .rail{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule)}
+  .main{padding:16px}
+}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:7px 14px;cursor:pointer;font-weight:600;line-height:1.3}
+.btn:hover{border-color:var(--plum)}
+.btn-primary{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
+.btn-primary:hover{background:var(--plum-strong);border-color:var(--plum-strong)}
+.btn-small{padding:3px 10px;font-size:.875rem}
+.rail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.group{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.group h2{font-size:1rem;font-weight:600;margin-bottom:4px}
+details.fgroup>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+details.fgroup>summary::-webkit-details-marker{display:none}
+details.fgroup>summary::after{content:"แสดง";font-size:.8125rem;color:var(--plum-strong)}
+details.fgroup[open]>summary::after{content:"ซ่อน"}
+.gcount{font:600 .8125rem/1 var(--font-display);color:var(--on-plum);background:var(--plum);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.gcount:empty{display:none}
+.group .ghint{font-size:.8125rem;color:var(--muted);margin-bottom:8px}
+.group .ghint.is-pending{color:var(--late)}
+.field{margin-top:10px}
+.field>label,.flabel{display:block;font-size:.875rem;font-weight:500;margin-bottom:4px}
+input[type=text],input[type=number],textarea{border:1px solid var(--rule);border-radius:8px;padding:7px 10px;background:var(--surface);min-width:0;width:100%}
+input:focus{border-color:var(--plum)}
+.hint{font-size:.8125rem;color:var(--muted);margin-top:3px;min-height:1.2em}
+.hint.is-error{color:var(--late)}
+.hint.is-ok{color:var(--good)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;border:1px solid var(--rule);border-radius:9px;padding:2px;background:var(--paper)}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:7px;cursor:pointer;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--plum-strong);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.seg-sm button{padding:3px 10px;font-size:.875rem}
+.seg.is-required{border-color:var(--plum);box-shadow:0 0 0 3px var(--plum-soft)}
+.ga-inputs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ga-inputs input{width:76px}
+.checks{display:grid;gap:2px}
+.check{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:.9375rem;line-height:1.45}
+.check input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--plum);flex:none}
+.check input:disabled+span{color:var(--ink)}
+.from-lab{display:inline-block;font-size:.75rem;color:var(--plum-strong);background:var(--plum-soft);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+details.crit{margin:0 0 6px 26px}
+details.crit summary{cursor:pointer;font-size:.8125rem;color:var(--plum-strong)}
+.crit-body{font-size:.8125rem;line-height:1.5;padding:6px 10px;margin-top:4px;background:var(--paper);border-radius:8px;display:grid;gap:4px}
+.crit-body ul{margin:0;padding-left:18px}
+.crit-body .is-pending{color:var(--late);font-weight:600}
+.crit-body .is-used{color:var(--good);font-weight:600}
+fieldset.dt{border:0;padding:0;margin:10px 0 0}
+fieldset.dt legend{font-size:.875rem;font-weight:500;padding:0;margin-bottom:2px}
+.radio{display:flex;gap:8px;align-items:center;font-size:.9375rem;padding:2px 0;cursor:pointer}
+.radio input{accent-color:var(--plum);width:16px;height:16px;margin:0}
+
+/* hero */
+.hero{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px 20px 12px;box-shadow:var(--shadow)}
+.hero-top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:flex-end}
+.ga-label{font-size:.875rem;color:var(--muted)}
+.ga-big{font-family:var(--font-display);font-weight:700;font-size:3.4rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);margin-top:2px}
+.ga-big .plus{color:var(--plum)}
+.ga-big small{font-size:1.05rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-left:8px}
+.ga-sub{font-size:.8125rem;color:var(--muted);margin-top:4px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;flex:1 1 360px}
+.fact dt{font-size:.8125rem;color:var(--muted)}
+.fact dd{margin:0;font-weight:600;font-size:1rem}
+.fact .fsub{font-weight:400;font-size:.8125rem;color:var(--muted)}
+.ruler{position:relative;height:134px;margin-top:10px}
+.lane{position:absolute;left:0;right:0;height:28px}
+.lane-a{top:20px}
+.lane-b{top:52px}
+.band{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;justify-content:center;font:600 .8125rem/1 var(--font-display);color:var(--band-ink);box-shadow:inset 0 0 0 1px rgba(42,29,37,.08);overflow:hidden}
+.band.is-ext{opacity:.55}
+.b-v1{background:var(--band-v1)}.b-v23{background:var(--band-v23)}.b-v45{background:var(--band-v45)}.b-v68{background:var(--band-v68)}
+.b-every{background:var(--band-every)}.b-opt{background:var(--band-opt)}.b-appt{background:var(--band-appt)}
+.axis{position:absolute;left:0;right:0;top:88px;height:7px;border-top:1.5px solid var(--muted);background-image:linear-gradient(to right,var(--muted) 1px,transparent 1px);background-size:calc(100% / 39) 100%;opacity:.7}
+.tick-labels{position:absolute;left:0;right:0;top:97px;height:16px}
+.tick-label{position:absolute;transform:translateX(-50%);font:500 .75rem/1 var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.tri-strip{position:absolute;left:0;right:0;top:116px;height:18px}
+.tri-strip span{position:absolute;top:0;height:100%;border-left:1px solid var(--rule);padding-left:6px;font-size:.75rem;line-height:18px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.needle{position:absolute;top:4px;height:92px;width:0;border-left:3px solid var(--plum);margin-left:-1.5px;z-index:2}
+.needle::before{content:"";position:absolute;top:-3px;left:-6.5px;width:10px;height:10px;border-radius:50%;background:var(--plum)}
+.needle span{position:absolute;top:-8px;right:9px;font:600 .75rem/1.2 var(--font-display);color:var(--plum-strong);white-space:nowrap}
+.needle.lbl-right span{right:auto;left:9px}
+.nextrange{position:absolute;top:12px;height:82px;border-left:2px dashed var(--soon);background:var(--soon-veil);z-index:1}
+.nextrange span{position:absolute;top:-16px;left:6px;font:600 .75rem/1.2 var(--font-display);color:var(--soon);white-space:nowrap}
+.nextrange.lbl-hide span{display:none}
+.nextrange.is-res{border-left:2px dotted var(--plum);background:var(--plum-soft);opacity:.85}
+.nextrange.is-res span{color:var(--plum-strong)}
+@media (prefers-reduced-motion: no-preference){.needle,.nextrange{transition:left .25s ease,width .25s ease}}
+
+/* tabs */
+.tabs{display:flex;gap:2px;margin-top:18px;border-bottom:1px solid var(--rule);overflow-x:auto}
+.tab{appearance:none;border:0;background:none;padding:10px 14px 9px;font:600 1rem/1.3 var(--font-display);color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--plum-strong);border-bottom-color:var(--plum)}
+.panel{padding-top:16px}
+
+/* todo */
+.banner{border-radius:10px;padding:9px 12px;background:var(--soon-soft);color:var(--ink);font-size:.9375rem;margin-bottom:8px}
+.banner.is-warn{background:var(--late-soft)}
+.banner b{font-weight:600}
+.todo-tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 6px}
+.copy-fallback{margin-top:8px;min-height:160px;font-size:.875rem}
+.sec{margin-top:22px}
+.sec-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:6px}
+.sec-head h2{font-size:1.2rem;font-weight:600}
+.count{font:600 .875rem/1 var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.sec-lead{font-size:.9375rem;color:var(--muted);margin-bottom:8px}
+.cat{margin-top:14px}
+.cat h3{font-size:.9375rem;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;gap:8px;align-items:baseline}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--plum);border-radius:8px;padding:8px 12px}
+.task.k-soon{border-left-color:var(--soon)}
+.task.k-missed{border-left-color:var(--late)}
+.task.k-verify{border-left-color:var(--rule)}
+.task.is-done{opacity:.62}
+.task.is-done .task-title{text-decoration:line-through}
+.tcheck{width:20px;height:20px;margin:2px 0 0;accent-color:var(--plum);cursor:pointer}
+.task-title{font-weight:600;line-height:1.45}
+.tgroup{display:block;font-size:.75rem;font-weight:600;color:var(--muted)}
+.kids{font-size:.875rem;color:var(--muted);margin-top:2px}
+.task-meta{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:5px;align-items:center}
+.chip{display:inline-flex;align-items:center;font-size:.8125rem;line-height:1.35;padding:1px 9px;border-radius:999px;background:var(--paper);border:1px solid var(--rule);color:var(--muted)}
+.chip-cond{background:var(--plum-soft);border-color:transparent;color:var(--plum-strong)}
+.chip-soon{background:var(--soon-soft);border-color:transparent;color:var(--soon)}
+.chip-opt{background:var(--band-opt);border-color:transparent;color:var(--band-ink)}
+.chip-alert{background:var(--late-soft);border-color:transparent;color:var(--late)}
+.rowref{font-size:.75rem;color:var(--muted)}
+.tnote{font-size:.875rem;margin-top:5px;padding-left:10px;border-left:2px solid var(--rule)}
+.tnote.is-alert{border-left-color:var(--late);color:var(--late)}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--plum-strong);font-size:.875rem;font-weight:500;width:max-content}
+.more-body{margin-top:6px;font-size:.9375rem;display:grid;gap:6px;max-width:72ch}
+.lbl{font-weight:600}
+.why.is-flag{color:var(--late)}
+.pending{color:var(--late)}
+a.src{font-size:.8125rem;white-space:nowrap}
+.muted{color:var(--muted)}
+.appts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.appt{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:2px 16px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--soon);border-radius:8px;padding:10px 12px}
+.appt.is-res{border-left-color:var(--plum)}
+.appt-what{font-weight:600;grid-row:span 2}
+.appt-when{font:600 1.1rem/1.3 var(--font-display)}
+.appt-ga{font:500 .875rem/1.3 var(--font-body);color:var(--muted);margin-left:10px}
+.appt-why{font-size:.9375rem;color:var(--ink)}
+.appt-rule{margin-top:8px;margin-bottom:0}
+@media (max-width:560px){.appt{grid-template-columns:1fr}.appt-what{grid-row:auto}}
+.ifthen-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ifthen{border:1.5px dashed var(--plum);border-radius:10px;padding:10px 12px;display:grid;gap:6px}
+.ifthen-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+.ifthen-items{margin:0;padding-left:20px;font-size:.9375rem}
+.ifthen-items li{margin:2px 0}
+details.sec-verify{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px}
+details.sec-verify>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.sec-verify>summary::-webkit-details-marker{display:none}
+details.sec-verify>summary h2{font-size:1.2rem;font-weight:600}
+details.sec-verify>summary::after{content:"แสดง";font-size:.875rem;color:var(--plum-strong);margin-left:auto}
+details.sec-verify[open]>summary::after{content:"ซ่อน"}
+.empty{border:1.5px dashed var(--rule);border-radius:12px;padding:22px;text-align:left;display:grid;gap:8px;max-width:62ch}
+.empty-title{font:600 1.15rem/1.3 var(--font-display)}
+.empty.is-error{border-color:var(--late);color:var(--late)}
+.empty-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+
+/* timeline */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(42,29,37,.12)}
+.tl-scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface);max-height:72vh;overflow-y:auto}
+.tl-inner{position:relative;width:max-content;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:26px 100%;background-position:300px 0}
+table.tl{border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.8125rem;width:1314px}
+.tl th,.tl td{padding:0;border-bottom:1px solid var(--rule)}
+.tl thead th{position:sticky;background:var(--surface);z-index:4;font:600 .75rem/1 var(--font-display);text-align:center;color:var(--muted)}
+.tl thead tr:first-child th{top:0;height:26px}
+.tl thead tr:nth-child(2) th{top:26px;height:24px}
+.tl thead th.corner{left:0;z-index:5;text-align:left;padding:0 10px;font-size:.8125rem;color:var(--ink);border-right:1px solid var(--rule)}
+.tl thead th.tri{border-left:1px solid var(--rule);color:var(--ink)}
+.tl thead th.wk.is-now{background:var(--plum);color:var(--on-plum);border-radius:4px 4px 0 0}
+.tl th.rowh{position:sticky;left:0;z-index:3;background:var(--surface);text-align:left;font-weight:400;border-right:1px solid var(--rule);padding:0}
+.rowbtn{display:flex;width:100%;gap:6px;align-items:center;text-align:left;border:0;background:transparent;padding:4px 10px;min-height:30px;cursor:default;line-height:1.3;font-size:.8125rem}
+button.rowbtn{cursor:pointer}
+button.rowbtn:hover .rname{color:var(--plum-strong)}
+.rname{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ttag{flex:none;font-size:.6875rem;color:var(--plum-strong);background:var(--plum-soft);border-radius:999px;padding:0 6px}
+.rmore{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font:600 .6875rem/14px var(--font-display);text-align:center}
+.tl td.cell{text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.6875rem;color:var(--band-ink);box-shadow:inset 1px 0 0 var(--surface),inset -1px 0 0 var(--surface),inset 0 2px 0 var(--surface),inset 0 -2px 0 var(--surface)}
+.tl tr.cat-row th{background:var(--band-head);color:#FFFFFF;text-align:left;height:28px;font:600 .8125rem/1 var(--font-display)}
+.tl tr.cat-row th span{position:sticky;left:10px;padding:0 0 0 10px}
+.tl th.rowh.sub{font-weight:600;padding:6px 10px;font-size:.8125rem}
+.tl tr.is-due th.rowh{box-shadow:inset 4px 0 0 var(--plum);background:var(--plum-soft)}
+.tl tr.is-due .rname{font-weight:600}
+.tl tr.cond-off td.cell{opacity:.38}
+.tl tr.tl-detail td{background:var(--paper);padding:0;position:relative;z-index:3}
+.tl-detail-in{position:sticky;left:0;width:min(760px,88vw);padding:10px 14px;display:grid;gap:5px;font-size:.875rem;white-space:normal}
+.tl-today{position:absolute;top:0;bottom:0;width:2px;background:var(--plum);z-index:2;pointer-events:none}
+.tl-today span{position:sticky;top:52px;display:block;margin-left:4px;font:600 .6875rem/1.2 var(--font-display);color:var(--plum-strong);background:var(--surface);padding:1px 4px;border-radius:4px;width:max-content}
+
+/* labs */
+.lead{color:var(--muted);max-width:70ch;margin-bottom:12px}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
+.lab-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.lab-card h3{font-size:1.05rem;font-weight:600}
+.lab-sub{font-size:.8125rem;font-weight:600;color:var(--muted);margin-top:2px}
+.lab-inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px 12px;align-items:end}
+.lab-field label,.lab-field .flabel{font-size:.8125rem;color:var(--muted);font-weight:500;margin-bottom:3px;display:block}
+.lab-field.full{grid-column:1 / -1}
+.lab-field input.is-abn{border-color:var(--late);background:var(--late-soft)}
+.result{border-radius:8px;padding:8px 10px;background:var(--paper);font-size:.9375rem;line-height:1.5}
+.result.is-empty{color:var(--muted);font-size:.875rem}
+.result.is-abn{background:var(--late-soft)}
+.result.is-ok{background:var(--good-soft)}
+.result.is-pending{background:var(--soon-soft)}
+.rtag{display:inline-block;font:600 .75rem/1.5 var(--font-display);padding:0 8px;border-radius:999px;margin-right:6px;background:var(--surface)}
+.is-abn .rtag{color:var(--late)}
+.is-ok .rtag{color:var(--good)}
+.is-pending .rtag{color:var(--soon)}
+.rule-src{font-size:.8125rem;color:var(--muted)}
+
+/* sources */
+.src-wrap{display:grid;gap:22px;max-width:78ch}
+.src-wrap h2{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.src-wrap ol,.src-wrap ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.src-wrap .note{font-size:.875rem;color:var(--muted)}
+
+.foot{padding:18px 28px 28px;color:var(--muted);font-size:.8125rem;border-top:1px solid var(--rule);display:grid;gap:4px}
+
+@media (max-width:560px){
+  .ga-big{font-size:2.8rem}
+  .masthead{padding:14px 16px 12px}
+  .facts{gap:8px 18px}
+}
+@media print{
+  .rail,.tabs,.ribbon,.no-print,#panel-timeline,#panel-labs,#panel-sources,.mast-side,details.more,.ruler{display:none !important}
+  .layout{display:block}
+  body,.hero,.task{background:#FFFFFF !important;box-shadow:none !important}
+  .task{break-inside:avoid}
+  #panel-todo{display:block !important}
+  details.sec-verify>summary::after{content:""}
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1>ANC Navigator</h1>
+    <p>ช่วยตัดสินใจเมื่อหญิงตั้งครรภ์มาฝากครรภ์ ตามตาราง ANC timeline 2568 โรงพยาบาลพิจิตร</p>
+  </div>
+  <div class="mast-side">
+    <span class="pill" id="versionPill">ร่างสำหรับการเรียนการสอน</span>
+    <button id="btnPrint" class="btn" type="button" hidden>พิมพ์เช็กลิสต์</button>
+  </div>
+</header>
+<div class="ribbon" id="ribbon" hidden>
+  <span id="ribbonText"></span>
+  <button class="btn btn-small" type="button" data-action="new">เริ่มเคสใหม่</button>
+</div>
+
+<div class="layout">
+  <aside class="rail" aria-label="ข้อมูลผู้มาฝากครรภ์">
+    <div class="rail-actions">
+      <button class="btn btn-primary" type="button" data-action="new">เริ่มเคสใหม่</button>
+      <button class="btn" type="button" data-action="example">เคสตัวอย่าง</button>
+    </div>
+
+    <section class="group" aria-labelledby="g-visit">
+      <h2 id="g-visit">การมาครั้งนี้</h2>
+      <div class="field">
+        <label for="examDate">วันที่ตรวจ (วว/ดด/ปปปป พ.ศ.)</label>
+        <input id="examDate" type="text" inputmode="numeric" autocomplete="off" placeholder="เช่น 22/11/2569 หรือ 22112569">
+        <p class="hint" id="examHint"></p>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbl-first">ประเภทการมา</span>
+        <div class="seg" id="segFirst" role="group" aria-labelledby="lbl-first">
+          <button type="button" data-first="1" aria-pressed="false">ฝากครรภ์ครั้งแรก</button>
+          <button type="button" data-first="0" aria-pressed="false">มาตามนัด</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="lbl-mode">คำนวณอายุครรภ์จาก</span>
+        <div class="seg" role="group" aria-labelledby="lbl-mode">
+          <button type="button" data-mode="lmp" aria-pressed="true">LMP</button>
+          <button type="button" data-mode="edc" aria-pressed="false">EDC</button>
+          <button type="button" data-mode="ga" aria-pressed="false">GA วันนี้</button>
+        </div>
+      </div>
+      <div class="field" data-modepanel="lmp">
+        <label for="lmp">วันแรกของประจำเดือนครั้งสุดท้าย (LMP)</label>
+        <input id="lmp" type="text" inputmode="numeric" autocomplete="off" placeholder="เช่น 15/06/2569 หรือ 15062569">
+        <p class="hint" id="lmpHint"></p>
+      </div>
+      <div class="field" data-modepanel="edc" hidden>
+        <label for="edc">กำหนดคลอด (EDC) เช่น จาก CRL</label>
+        <input id="edc" type="text" inputmode="numeric" autocomplete="off" placeholder="เช่น 22/03/2570 หรือ 22032570">
+        <p class="hint" id="edcHint"></p>
+      </div>
+      <div class="field" data-modepanel="ga" hidden>
+        <span class="flabel">อายุครรภ์ ณ วันที่ตรวจ</span>
+        <div class="ga-inputs">
+          <input id="gaW" type="number" inputmode="numeric" min="0" max="45" step="1" aria-label="สัปดาห์"><span>สัปดาห์</span>
+          <input id="gaD" type="number" inputmode="numeric" min="0" max="6" step="1" aria-label="วัน"><span>วัน</span>
+        </div>
+        <p class="hint" id="gaHint"></p>
+      </div>
+    </section>
+
+    <details class="group fgroup" open>
+      <summary><h2>กลุ่มเสี่ยงร่วม<span class="gcount" id="gc-corisk"></span></h2></summary>
+      <p class="ghint">มีข้อใดข้อหนึ่ง เริ่ม NST ตั้งแต่ 28 wk (Excel แถว 35 และ 37)</p>
+      <div class="checks" id="flags-corisk"></div>
+    </details>
+    <details class="group fgroup" open>
+      <summary><h2>กลุ่มเสี่ยงที่ต้องคัดกรองหรือป้องกันเพิ่ม<span class="gcount" id="gc-risk"></span></h2></summary>
+      <p class="ghint">ตอนนี้ใช้เกณฑ์ระดับชาติแทน CNPG ไปก่อน กด "ดูเกณฑ์" ใต้แต่ละข้อ</p>
+      <div class="checks" id="flags-risk"></div>
+    </details>
+    <details class="group fgroup" open>
+      <summary><h2>ประวัติและอาการ<span class="gcount" id="gc-hx"></span></h2></summary>
+      <div class="checks" id="flags-hx"></div>
+      <fieldset class="dt">
+        <legend>ประวัติวัคซีน dT</legend>
+        <label class="radio"><input type="radio" name="dt" value="unknown" checked>ยังไม่ทราบ</label>
+        <label class="radio"><input type="radio" name="dt" value="incomplete">ไม่ครบ 3 เข็ม</label>
+        <label class="radio"><input type="radio" name="dt" value="complete">ครบ 3 เข็ม</label>
+      </fieldset>
+    </details>
+    <details class="group fgroup" open>
+      <summary><h2>จากผล Lab และอัลตราซาวด์<span class="gcount" id="gc-lab"></span></h2></summary>
+      <p class="ghint">ติ๊กเอง หรือกรอกผลในแท็บ "แปลผล Lab" แล้วแอปติ๊กให้</p>
+      <div class="checks" id="flags-lab"></div>
+    </details>
+  </aside>
+
+  <main class="main">
+    <section class="hero" aria-label="สรุปอายุครรภ์">
+      <div class="hero-top">
+        <div>
+          <div class="ga-label">อายุครรภ์ ณ วันที่ตรวจ</div>
+          <div class="ga-big" id="gaBig">--</div>
+          <div class="ga-sub" id="gaSub"></div>
+        </div>
+        <dl class="facts" aria-live="polite">
+          <div class="fact"><dt>กำหนดคลอด (EDC)</dt><dd id="fEdc">-</dd></div>
+          <div class="fact"><dt>ไตรมาส</dt><dd id="fTri">-</dd></div>
+          <div class="fact"><dt>ตรงกับช่วงนัด</dt><dd id="fVisit">-</dd></div>
+          <div class="fact" id="factRes" hidden><dt>นัดฟังผล Lab</dt><dd id="fRes">-</dd><dd class="fsub" id="fResSub"></dd></div>
+          <div class="fact"><dt>นัด ANC ครั้งถัดไป</dt><dd id="fNext">-</dd><dd class="fsub" id="fNextSub"></dd></div>
+        </dl>
+      </div>
+      <div class="ruler" id="ruler" aria-hidden="true"></div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="มุมมอง">
+      <button class="tab" role="tab" id="tab-todo" aria-controls="panel-todo" aria-selected="true">สิ่งที่ต้องทำ</button>
+      <button class="tab" role="tab" id="tab-timeline" aria-controls="panel-timeline" aria-selected="false" tabindex="-1">ไทม์ไลน์ทั้งครรภ์</button>
+      <button class="tab" role="tab" id="tab-labs" aria-controls="panel-labs" aria-selected="false" tabindex="-1">แปลผล Lab</button>
+      <button class="tab" role="tab" id="tab-sources" aria-controls="panel-sources" aria-selected="false" tabindex="-1">ที่มาและข้อจำกัด</button>
+    </nav>
+
+    <section class="panel" id="panel-todo" role="tabpanel" aria-labelledby="tab-todo">
+      <div id="todoBody"></div>
+    </section>
+
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
+      <p class="lead">ตารางเดียวกับ Excel ANC timeline 2568 แถวที่ไฮไลต์คือสิ่งที่ต้องทำ ณ อายุครรภ์นี้ แถวจางคือรายการตามเงื่อนไขที่ยังไม่ได้ติ๊ก กดชื่อแถวเพื่อดูหมายเหตุ</p>
+      <div class="legend" id="legend"></div>
+      <div class="tl-scroll" id="tlScroll">
+        <div class="tl-inner">
+          <table class="tl" id="tlTable"></table>
+          <div class="tl-today" id="tlToday" hidden><span id="tlTodayLbl"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs" hidden>
+      <p class="lead">กรอกเฉพาะผลที่มี แอปแปลผลตามเกณฑ์ในตาราง Excel แล้วติ๊กภาวะในแถบซ้ายและอัปเดตสิ่งที่ต้องทำให้</p>
+      <div class="lab-grid">
+        <article class="lab-card" aria-labelledby="lh-cbc">
+          <h3 id="lh-cbc">CBC และ DCIP</h3>
+          <div class="lab-sub">ภรรยา</div>
+          <div class="lab-inputs">
+            <div class="lab-field"><label for="l-hct">Hct (%)</label><input id="l-hct" data-lab="hct" type="number" inputmode="decimal" step="0.1" min="0"></div>
+            <div class="lab-field"><label for="l-hb">Hb (g/dL)</label><input id="l-hb" data-lab="hb" type="number" inputmode="decimal" step="0.1" min="0"></div>
+            <div class="lab-field"><label for="l-mcv">MCV (fL)</label><input id="l-mcv" data-lab="mcv" type="number" inputmode="decimal" step="0.1" min="0"></div>
+            <div class="lab-field full"><span class="flabel" id="lb-dcip">DCIP</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-dcip"><button type="button" data-labtoggle="dcip" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="dcip" data-val="+" aria-pressed="false">positive</button></div></div>
+          </div>
+          <div class="result" id="res-anemia"></div>
+          <div class="lab-sub">สามี</div>
+          <div class="lab-inputs">
+            <div class="lab-field"><label for="l-hmcv">MCV (fL)</label><input id="l-hmcv" data-lab="hmcv" type="number" inputmode="decimal" step="0.1" min="0"></div>
+            <div class="lab-field full"><span class="flabel" id="lb-hdcip">DCIP</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hdcip"><button type="button" data-labtoggle="hdcip" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hdcip" data-val="+" aria-pressed="false">positive</button></div></div>
+          </div>
+          <div class="result" id="res-thal"></div>
+          <label class="check" for="l-thalAtRisk"><input type="checkbox" id="l-thalAtRisk"><span>ผล Hb typing/PCR ยืนยันว่าเป็นคู่เสี่ยงธาลัสซีเมียชนิดรุนแรง</span></label>
+          <p class="rule-src">ซีดเมื่อ Hct &lt; 33% หรือ Hb &lt; 11 (Excel แถว 83) ขั้นตอนธาลัสซีเมียตามคู่มือกรมอนามัย 2565 และ Excel แถว 64</p>
+        </article>
+
+        <article class="lab-card" aria-labelledby="lh-dm">
+          <h3 id="lh-dm">เบาหวาน: 50 g-GCT และ 100 g-OGTT</h3>
+          <div class="lab-inputs">
+            <div class="lab-field"><label for="l-gct">50 g-GCT (mg/dL)</label><input id="l-gct" data-lab="gct" type="number" inputmode="decimal" step="1" min="0"></div>
+          </div>
+          <div class="result" id="res-gct"></div>
+          <div class="lab-sub">100 g-OGTT (mg/dL)</div>
+          <div class="lab-inputs">
+            <div class="lab-field"><label for="l-fbs">FBS (เกณฑ์ 95)</label><input id="l-fbs" data-lab="fbs" type="number" inputmode="decimal" step="1" min="0"></div>
+            <div class="lab-field"><label for="l-h1">1 ชม. (เกณฑ์ 180)</label><input id="l-h1" data-lab="h1" type="number" inputmode="decimal" step="1" min="0"></div>
+            <div class="lab-field"><label for="l-h2">2 ชม. (เกณฑ์ 155)</label><input id="l-h2" data-lab="h2" type="number" inputmode="decimal" step="1" min="0"></div>
+            <div class="lab-field"><label for="l-h3">3 ชม. (เกณฑ์ 140)</label><input id="l-h3" data-lab="h3" type="number" inputmode="decimal" step="1" min="0"></div>
+          </div>
+          <div class="result" id="res-ogtt"></div>
+          <p class="rule-src">GCT ตั้งแต่ 140 นับผิดปกติ และ OGTT ถึงเกณฑ์ตั้งแต่ 2 ค่า = GDM (Excel แถว 67 และการยืนยันเมื่อ 22 พ.ย. 2569)</p>
+        </article>
+
+        <article class="lab-card" aria-labelledby="lh-rh">
+          <h3 id="lh-rh">หมู่เลือด Rh</h3>
+          <div class="lab-inputs">
+            <div class="lab-field"><span class="flabel" id="lb-rhw">ภรรยา</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-rhw"><button type="button" data-labtoggle="rhW" data-val="+" aria-pressed="false">Rh+</button><button type="button" data-labtoggle="rhW" data-val="-" aria-pressed="false">Rh-</button></div></div>
+            <div class="lab-field"><span class="flabel" id="lb-rhh">สามี</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-rhh"><button type="button" data-labtoggle="rhH" data-val="+" aria-pressed="false">Rh+</button><button type="button" data-labtoggle="rhH" data-val="-" aria-pressed="false">Rh-</button></div></div>
+          </div>
+          <div class="result" id="res-rh"></div>
+          <p class="rule-src">Excel แถว 58: กรณีภรรยา Rh- สามี Rh+ พิจารณาให้ immunoglobulin GA 28-32 wk</p>
+        </article>
+
+        <article class="lab-card" aria-labelledby="lh-down">
+          <h3 id="lh-down">คัดกรองดาวน์ซินโดรม</h3>
+          <div class="lab-field"><span class="flabel" id="lb-nipt">NIPT</span>
+            <div class="seg seg-sm" role="group" aria-labelledby="lb-nipt"><button type="button" data-labtoggle="nipt" data-val="low" aria-pressed="false">เสี่ยงต่ำ</button><button type="button" data-labtoggle="nipt" data-val="high" aria-pressed="false">เสี่ยงสูง</button></div></div>
+          <div class="result" id="res-nipt"></div>
+          <p class="rule-src">ผล NIPT เสี่ยงสูงนำไปสู่ Amniocentesis 16-20 wk (Excel แถว 71) รพ. ไม่ใช้ Quad test แล้ว</p>
+        </article>
+
+        <article class="lab-card" aria-labelledby="lh-syph">
+          <h3 id="lh-syph">Syphilis Ab (CMIA / TPHA)</h3>
+          <div class="lab-field"><span class="flabel" id="lb-syph">ผล</span>
+            <div class="seg seg-sm" role="group" aria-labelledby="lb-syph"><button type="button" data-labtoggle="syph" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="syph" data-val="+" aria-pressed="false">positive</button></div></div>
+          <div class="result" id="res-syph"></div>
+          <p class="rule-src">Excel แถว 57 และ 61</p>
+        </article>
+      </div>
+      <p style="margin-top:14px"><button class="btn" type="button" data-action="clearlabs">ล้างผล Lab ทั้งหมด</button></p>
+    </section>
+
+    <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+      <div class="src-wrap" id="sourcesBody"></div>
+    </section>
+  </main>
+</div>
+<footer class="foot">
+  <p>เครื่องมือช่วยสอนและช่วยตัดสินใจ ไม่ใช่การวินิจฉัย และไม่ใช่อุปกรณ์การแพทย์ ยังไม่ผ่านการตรวจสอบความถูกต้องทางคลินิก ใช้ร่วมกับดุลยพินิจของแพทย์ผู้ดูแลและแนวทางของโรงพยาบาล</p>
+  <p>ข้อมูลที่กรอกอยู่ในหน้านี้เท่านั้น ไม่ถูกบันทึกหรือส่งไปที่ใด และหายเมื่อรีเฟรชหน้า อย่ากรอกชื่อหรือ HN ของผู้ป่วย</p>
+</footer>
+
+<script id="anc-data">
+/* ===== ข้อมูล: ทุกช่วงอายุครรภ์และทุกเกณฑ์มาจาก 3.2 ANC timeline 2568.1.xlsx เว้นแต่ระบุแหล่งอื่น ===== */
+var DATA_VERSION = 'v0.4 (23 พ.ย. 2569)';
+
+var RULES = {
+  TABLE_FIRST_WEEK: 4,
+  TABLE_LAST_WEEK: 42,
+  MAX_GA_DAYS: 45 * 7,
+  LATE_ANC_DAYS: 16 * 7,       /* Excel แถว 3: late ANC > 16 สัปดาห์ = GA เกิน 16+0 */
+  TRI1_END_WEEK: 13,           /* Excel แถว 25: โรงเรียนพ่อแม่แยกไตรมาส 4-13, 14-27, 28-40 */
+  TRI2_END_WEEK: 27,
+  NST_START_CORISK: 28,        /* Excel แถว 37 และยืนยัน 22 พ.ย. 2569: กลุ่มเสี่ยงร่วมเริ่ม 28 wk */
+  NST_START_LOWRISK: 32,       /* Excel แถว 37: ครรภ์เสี่ยงต่ำเริ่ม 32 wk */
+  ASA_START_LATEST_WEEK: 28,   /* Excel แถว 41: เริ่ม ASA ช้าสุด GA 28 wk */
+  GCT_CUTOFF: 140,             /* Excel แถว 67 เขียน "> 140" ยืนยัน 22 พ.ย. 2569 ให้ตั้งแต่ 140 นับผิดปกติ */
+  OGTT: { fbs: 95, h1: 180, h2: 155, h3: 140 },  /* Excel แถว 67 */
+  OGTT_MIN_ABNORMAL: 2,        /* ยืนยัน 22 พ.ย. 2569 */
+  HCT_LOW: 33,                 /* Excel แถว 64 และ 83: Hct < 33% */
+  HB_LOW: 11,                  /* Excel แถว 83: Hb < 11 */
+  MCV_LOW: 80                  /* Excel แถว 64: MCV < 80 fL */
+};
+
+var BANDS = [
+  { key: 'v1', text: 'ฝากครรภ์ครั้งแรก หรือครั้งที่ 1' },
+  { key: 'v23', text: 'ช่วงนัดครั้งที่ 2-3' },
+  { key: 'v45', text: 'ช่วงนัดครั้งที่ 4-5' },
+  { key: 'v68', text: 'ช่วงนัดครั้งที่ 6-8' },
+  { key: 'every', text: 'ทุกครั้งที่มา' },
+  { key: 'opt', text: 'ทางเลือก (Optional)' },
+  { key: 'appt', text: 'หลักการนัดหมาย' }
+];
+
+var VISITS = [
+  { n: 1, row: 3, band: 'v1', label: 'ฝากครรภ์ครั้งแรก', spans: [{ from: 4, to: 12 }], note: 'นัดฟังผล 2-4 สัปดาห์ หาก late ANC > 16 สัปดาห์ 1 สัปดาห์' },
+  { n: 2, row: 4, band: 'v23', spans: [{ from: 13, to: 20 }], note: 'ทุก 4-6 สัปดาห์' },
+  { n: 3, row: 5, band: 'v23', spans: [{ from: 21, to: 28 }], note: 'ทุก 4-6 สัปดาห์' },
+  { n: 4, row: 6, band: 'v45', spans: [{ from: 27, to: 30 }], note: 'ทุก 2-4 สัปดาห์' },
+  { n: 5, row: 7, band: 'v45', spans: [{ from: 31, to: 34 }], note: 'ทุก 2-4 สัปดาห์' },
+  { n: 6, row: 8, band: 'v68', spans: [{ from: 35, to: 36 }], note: 'ทุก 1-2 สัปดาห์' },
+  { n: 7, row: 9, band: 'v68', spans: [{ from: 37, to: 38 }], note: 'ทุก 1-2 สัปดาห์' },
+  { n: 8, row: 10, band: 'v68', spans: [{ from: 39, to: 40 }, { from: 41, to: 42 }], note: 'ทุก 1-2 สัปดาห์' }
+];
+
+var APPT = { row: 11, spans: [
+  { from: 4, to: 27, weeks: 4, label: 'F/U q 4 weeks' },
+  { from: 28, to: 36, weeks: 2, label: 'F/U q 2 weeks' },
+  { from: 37, to: 42, weeks: 1, label: 'F/U q 1 week' }
+] };
+
+var CATS = [
+  { id: 'hx', name: 'ANC ซักประวัติและตรวจร่างกาย', head: 'กิจกรรม', sub: 'ANC ซักประวัติ' },
+  { id: 'other', name: 'กิจกรรมด้านอื่นๆ', head: 'กิจกรรมด้านอื่นๆ' },
+  { id: 'us', name: 'อัลตราซาวด์ / NST', head: 'อัลตราซาวด์ / NST' },
+  { id: 'screen', name: 'Screening', head: 'Screening' },
+  { id: 'lab', name: 'Laboratory', head: 'Laboratory' },
+  { id: 'vac', name: 'Vaccine', head: 'Vaccine' },
+  { id: 'med', name: 'ยาบำรุงครรภ์', head: 'ยาบำรุงครรภ์' },
+  { id: 'post', name: 'ตั้งครรภ์เกินกำหนด', head: 'ตั้งครรภ์เกินกำหนด' }
+];
+
+var REFS = {
+  excel: { short: 'Excel ANC timeline 2568', full: '3.2 ANC timeline 2568.1.xlsx ตารางฝากครรภ์คุณภาพอย่างน้อย 8 ครั้ง โรงพยาบาลพิจิตร ตรวจสอบโดย อจ.นพ. นิรทร ศรีสุโข' },
+  hb: { short: 'คู่มือฝากครรภ์ กรมอนามัย 2565', full: 'สำนักส่งเสริมสุขภาพ กรมอนามัย กระทรวงสาธารณสุข. คู่มือการฝากครรภ์ สำหรับบุคลากรสาธารณสุข. พิมพ์ครั้งที่ 1. มีนาคม 2565.', url: 'https://cloud-atg.moph.go.th/promote/sites/default/files/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%ADANC.pdf' },
+  who: { short: 'WHO 2016', full: 'World Health Organization. New guidelines on antenatal care for a positive pregnancy experience [news release]. Geneva: WHO; 7 November 2016.', url: 'https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience' },
+  uspstf: { short: 'USPSTF 2021', full: 'US Preventive Services Task Force. Final recommendation statement on low-dose aspirin to prevent preeclampsia (preventive medication). Released 28 September 2021.', url: 'https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/low-dose-aspirin-use-for-the-prevention-of-morbidity-and-mortality-from-preeclampsia-preventive-medication' },
+  siriraj: { short: 'Siriraj Med Bull 2026', full: 'Pichailuck C. 2026 update in maternal immunization (การให้วัคซีนในหญิงตั้งครรภ์ ปี พ.ศ. 2569). Siriraj Med Bull. 2026;19(3):256-62. doi:10.33192/smb.v19i3.279272', url: 'https://he02.tci-thaijo.org/index.php/simedbull/article/view/279272' },
+  nice: { short: 'NICE NG25', full: 'National Institute for Health and Care Excellence. Preterm labour and birth. NICE guideline NG25. Recommendations 1.2.1 to 1.2.3 [2019, amended 2022].', url: 'https://www.nice.org.uk/guidance/ng25/chapter/Recommendations' },
+  aafp: { short: 'Am Fam Physician 2022', full: 'Arnold MJ. Predicting and preventing preterm birth: recommendations from ACOG. Am Fam Physician. 2022;106(3):337-9.', url: 'https://www.aafp.org/afp/2022/0900/practice-guidelines-preventing-preterm-birth' },
+  honest: { short: 'Honest 2004', full: 'Honest H, Bachmann LM, Sundaram R, Gupta JK, Kleijnen J, Khan KS. The accuracy of risk scores in predicting preterm birth: a systematic review. J Obstet Gynaecol. 2004;24(4):343-59. doi:10.1080/01443610410001685439', url: 'https://doi.org/10.1080/01443610410001685439' },
+  cochrane: { short: 'Cochrane 2015', full: 'Davey MA, Watson L, Rayner JA, Rowlands S. Risk-scoring systems for predicting preterm birth with the aim of reducing associated adverse outcomes. Cochrane Database Syst Rev. 2015;(10):CD004902. doi:10.1002/14651858.CD004902.pub5', url: 'https://www.cochrane.org/CD004902/PREG_risk-scoring-systems-prevention-preterm-birth' },
+  rtcog: { short: 'RTCOG CPG วัคซีน', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การให้วัคซีนในสตรีตั้งครรภ์ (Vaccination in Pregnant Women). Clinical Practice Guidelines OB 69-044.', url: 'https://www.rtcog.or.th/content/readfiles/75', note: 'เปิดได้เฉพาะหน้ารายการ ตัวไฟล์ PDF อ่านเนื้อหาไม่ได้ จึงยังไม่ได้ใช้อ้างอิงเนื้อหา' }
+};
+
+var EXCEL_REFS = [
+  'คู่มือการฝากครรภ์. สำหรับบุคลากรการแพทย์',
+  'เอกสารคุณภาพมาตรฐานบริการฝากครรภ์แนวใหม่ ANC อย่างน้อย 8 ครั้ง โรงพยาบาลพิจิตร',
+  'การให้วัคซีนในสตรีตั้งครรภ์ แนวทางเวชปฏิบัติราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย'
+];
+
+var WHY_ANC = [
+  { src: 'who', text: 'WHO แนะนำการฝากครรภ์อย่างน้อย 8 ครั้ง ลดการตายปริกำเนิดได้สูงสุด 8 ต่อ 1,000 การเกิดเมื่อเทียบกับ 4 ครั้ง และให้มาครั้งแรกภายใน 12 สัปดาห์' },
+  { src: 'hb', text: 'คู่มือกรมอนามัยกำหนดจุดนัด 8 ครั้งที่อายุครรภ์ ≤ 12, 20, 26, 30, 34, 36, 38 และ 40 สัปดาห์' }
+];
+var WHY_DM = { src: 'hb', text: 'คู่มือกรมอนามัย: คัดกรองเบาหวานในหญิงตั้งครรภ์ทุกรายที่ 24-28 สัปดาห์ หากเป็นกลุ่มเสี่ยงให้คัดกรองตั้งแต่ฝากครรภ์ครั้งแรก' };
+var WHY_THAL = { src: 'hb', text: 'คู่มือกรมอนามัย: ถ้าผลเลือด Hct < 33%, MCV < 80 fL และ/หรือ DCIP positive ให้พาสามีมาตรวจ MCV และ DCIP ถ้า MCV หรือ DCIP ของสามีผิดปกติ ให้ตรวจ Hb typing' };
+var WHY_PND = { src: 'hb', text: 'คู่มือกรมอนามัย: เมื่อพบว่าเป็นคู่เสี่ยงต่อโรคธาลัสซีเมียชนิดรุนแรง ให้แนะนำการวินิจฉัยก่อนคลอด' };
+var WHY_VAC = { src: 'siriraj', text: 'วัคซีนที่ให้ระหว่างตั้งครรภ์ช่วยปกป้องทารกในช่วง 6 เดือนแรกผ่านภูมิคุ้มกันที่ส่งผ่านทางรก ร่างกายใช้เวลาสร้างภูมิ 2-4 สัปดาห์ และส่งผ่านถึงทารกอีก 3-6 สัปดาห์' };
+var WHY_SUPP = { src: 'hb', text: 'คู่มือกรมอนามัยให้ยาเม็ดรวมที่มีธาตุเหล็ก 60 มก. ไอโอดีน 150 มคก. และกรดโฟลิก 400 มคก.' };
+var WHY_ASA = { src: 'uspstf', text: 'USPSTF (2021) แนะนำ low-dose aspirin หลังอายุครรภ์ 12 สัปดาห์ ในผู้ที่เสี่ยงสูงต่อครรภ์เป็นพิษ (ระดับคำแนะนำ B)' };
+var WHY_PROG = { src: 'nice', text: 'NICE NG25: พิจารณา vaginal progesterone เมื่อเคยคลอดก่อนกำหนดเอง (ถึง 34+0 wk) หรือแท้งตั้งแต่ 16+0 wk หรือ TVCL ที่ 16+0 ถึง 24+0 wk ได้ 25 mm หรือน้อยกว่า' };
+var DEC_GCT = 'แอปใช้ 50 g-GCT ตั้งแต่ 140 mg/dL เป็นผิดปกติ และ 100 g-OGTT ถึงเกณฑ์ตั้งแต่ 2 ค่าขึ้นไป = GDM (ยืนยัน 22 พ.ย. 2569)';
+
+function F() { return { mode: 'first', from: 4, to: 12, band: 'v1', label: 'ฝากครรภ์ครั้งแรก' }; }
+function W(from, to, band, label) { return { mode: 'window', from: from, to: to, band: band || 'v23', label: label || '' }; }
+function M(from, to, band, label) { return { mode: 'mark', from: from, to: to, band: band, label: label || '' }; }
+
+var ITEMS = [
+  /* ANC ซักประวัติ */
+  { id: 'r14', row: 14, cat: 'hx', name: 'ประวัติส่วนตัว การเจ็บป่วย ประวัติทางสูติกรรม ศัลยกรรม อายุรกรรม ครอบครัว ประจำเดือน การคุมกำเนิด จิตเวช สารเสพติด การใช้ความรุนแรงในครอบครัว', spans: [F()] },
+  { id: 'r15', row: 15, cat: 'hx', name: 'ข้อมูลการตั้งครรภ์ปัจจุบัน', spans: [F()] },
+  { id: 'r16', row: 16, cat: 'hx', name: 'น้ำหนัก ส่วนสูง BMI สัญญาณชีพ BP PR', spans: [F(), M(13, 42, 'every')], every: true },
+  { id: 'r17', row: 17, cat: 'hx', name: 'ตรวจร่างกาย ปอด หัวใจ', spans: [F(), M(13, 42, 'every')], every: true },
+  { id: 'r18', row: 18, cat: 'hx', name: 'ประเมินความเสี่ยงการตั้งครรภ์', spans: [F()], note: 'ฟันผุ, UTI, ซีด, สารเสพติด, โรคทางอายุรกรรม (DM HT Thyroid)' },
+  { id: 'r19', row: 19, cat: 'hx', name: "Prenatal counselling: Down's syndrome, thalassemia", spans: [F()] },
+  { id: 'r20', row: 20, cat: 'hx', name: 'ตรวจ Lab สามี', spans: [F()] },
+  /* กิจกรรมด้านอื่นๆ */
+  { id: 'r22', row: 22, cat: 'other', name: 'ประเมินสุขภาพจิต', spans: [F(), M(20, 20, 'v23'), M(26, 26, 'v23'), M(30, 30, 'v45'), M(34, 34, 'v45'), M(36, 36, 'v68'), M(38, 38, 'v68'), M(40, 40, 'v68')], every: true,
+    why: [{ src: 'hb', text: 'คู่มือกรมอนามัยใช้แบบประเมินความเครียด ST-5 และแบบคัดกรองซึมเศร้า 2 คำถาม (2Q)' }] },
+  { id: 'r23', row: 23, cat: 'other', name: 'ตรวจสุขภาพช่องปาก (แปรงฟัน/ขูดหินปูน)', spans: [F(), W(16, 28, 'v23')],
+    why: [{ src: 'hb', text: 'คู่มือกรมอนามัยให้นัดพบทันตแพทย์หรือทันตบุคลากร ตรวจสุขภาพช่องปากและขัดทำความสะอาดฟันอย่างน้อย 1 ครั้งระหว่างตั้งครรภ์' }] },
+  { id: 'r24', row: 24, cat: 'other', name: 'สมุดบันทึกแม่และเด็ก', spans: [F()] },
+  { id: 'r25', row: 25, cat: 'other', name: 'โรงเรียนพ่อแม่ ไตรมาสละ 1, 2', spans: [W(4, 13, 'v1', 'ครั้งที่ 1'), W(14, 27, 'v23', 'ครั้งที่ 2'), W(28, 40, 'v45', 'ครั้งที่ 3')] },
+  { id: 'r26', row: 26, cat: 'other', name: 'สอนนับลูกดิ้น ไตรมาส 3', spans: [W(28, 40, 'v45')],
+    why: [{ src: 'hb', text: 'คู่มือกรมอนามัย: การนับลูกดิ้นเป็นวิธีประเมินสุขภาพทารกที่แนะนำ มักเริ่มตั้งแต่ 28 สัปดาห์ ถ้าดิ้นน้อยกว่าเกณฑ์ให้ประเมินเพิ่ม เช่น NST, BPP' }] },
+  { id: 'r27', row: 27, cat: 'other', name: 'เลือกวิธีการคลอด ไตรมาส 3', spans: [W(28, 40, 'v45')] },
+  { id: 'r28', row: 28, cat: 'other', name: 'ขอวันนัดผ่าคลอด previous C/S', spans: [W(34, 37, 'v68')], cond: 'prevCS' },
+  /* อัลตราซาวด์ / NST */
+  { id: 'r30', row: 30, cat: 'us', name: 'อัลตราซาวด์ครั้งที่ 1: ประเมินอายุครรภ์ + กำหนดวันคลอด (EDC) + กำหนดวันตรวจคัดกรองดาวน์ซินโดรม', spans: [W(4, 12, 'v1', 'ครั้งที่ 1')],
+    note: 'ข้อมูล: CRL, confirmed EDC เพื่อการกำหนดวันคลอดที่ถูกต้อง',
+    why: [{ src: 'who', text: 'WHO แนะนำอัลตราซาวด์ 1 ครั้งก่อนอายุครรภ์ 24 สัปดาห์ เพื่อประเมินอายุครรภ์ ช่วยตรวจพบความผิดปกติของทารกและครรภ์แฝด และลดการชักนำการคลอดในครรภ์ที่คิดว่าเกินกำหนด' }] },
+  { id: 'r32', row: 32, cat: 'us', group: 'อัลตราซาวด์ครั้งที่ 2', groupHead: 'ครั้งที่ 2 ความผิดปกติของทารกในครรภ์ + ปากมดลูก', name: 'อัลตราซาวด์คัดกรองความผิดปกติทารก, เจริญเติบโต, น้ำหนักทารก, ตำแหน่งรก, สายสะดือ, ปริมาณน้ำคร่ำ', spans: [W(18, 22, 'v23', 'ครั้งที่ 2')], note: 'ประเมิน BPD, HC, AC, FL' },
+  { id: 'r33', row: 33, cat: 'us', group: 'อัลตราซาวด์ครั้งที่ 2', name: 'อัลตราซาวด์ความยาวปากมดลูก (TVCL) ทุกราย', spans: [W(18, 22, 'v23')],
+    why: [{ src: 'aafp', text: 'ACOG (สรุปใน Am Fam Physician 2022): ความคุ้มค่าของการคัดกรอง TVCL ทุกรายยังไม่แน่ชัด ปากมดลูกมักเห็นได้ระหว่างอัลตราซาวด์คัดกรองความผิดปกติช่วง 18-23 wk' }] },
+  { id: 'r34', row: 34, cat: 'us', group: 'อัลตราซาวด์ครั้งที่ 2', name: 'อัลตราซาวด์ความยาวปากมดลูก (TVCL) เคสเสี่ยง', spans: [W(16, 24, 'v23')], cond: 'ptbRisk', crit: 'ptb',
+    why: [{ src: 'aafp', text: 'ACOG (สรุปใน Am Fam Physician 2022): ครรภ์เดี่ยวที่เคยคลอดก่อนกำหนดเอง แนะนำวัด TVCL เป็นระยะช่วง 16-24 wk และ TVCL ต่ำกว่า 25 mm ในช่วงนี้บ่งว่าเสี่ยงคลอดก่อนกำหนดเพิ่มขึ้น' }],
+    note: 'พิจารณาให้ Micronized progesterone เช่น Utrogestan 200 mg สอดช่องคลอด OD hs GA 16-36+6 wk' },
+  { id: 'r35', row: 35, cat: 'us', name: 'อัลตราซาวด์ครั้งที่ 3: ติดตามการเจริญเติบโตทารก ส่วนนำ ตำแหน่งรก ปริมาณน้ำคร่ำ', spans: [W(28, 36, 'v45', 'ครั้งที่ 3')],
+    note: 'กรณีเสี่ยงร่วม เช่น twins, overt DM, GDM, CHT, IUGR หรือ โรคประจำตัวอื่นๆ ที่รุนแรง Asthma, HIV ติด NST ตั้งแต่ GA 32 wk',
+    decision: 'แอปใช้ตามที่ยืนยันเมื่อ 22 พ.ย. 2569: กลุ่มเสี่ยงร่วมเริ่ม NST ตั้งแต่ 28 wk (ดูแถว NST/EFM)' },
+  { id: 'r36', row: 36, cat: 'us', name: 'ปริมาณน้ำคร่ำ', spans: [W(28, 34, 'v45'), W(35, 42, 'v68')], cond: 'oligo',
+    note: 'กรณีน้ำคร่ำน้อยอัลตราซาวด์ติดตามได้ทุกสัปดาห์ ตั้งแต่ GA 28 wk' },
+  { id: 'r37', row: 37, cat: 'us', name: 'NST/EFM', special: 'nst', spans: [M(28, 32, 'v23', 'เสี่ยงสูง'), M(33, 34, 'v45'), M(35, 36, 'v68'), M(37, 38, 'v68'), M(39, 40, 'v68'), M(41, 42, 'v68')],
+    note: 'กรณีครรภ์เสี่ยงสูงพิจารณา NST ตั้งแต่ 28 wk, ครรภ์เสี่ยงต่ำตั้งแต่ 32 wk หรือตามข้อบ่งชี้',
+    decision: 'กลุ่มเสี่ยงร่วม (twins, overt DM, GDM, CHT, IUGR, โรคประจำตัวรุนแรง เช่น asthma, HIV) นับเป็นครรภ์เสี่ยงสูง เริ่ม 28 wk ครรภ์เสี่ยงต่ำเริ่ม 32 wk (ยืนยัน 22 พ.ย. 2569)' },
+  { id: 'r38', row: 38, cat: 'us', name: 'อัลตราซาวด์ตามข้อบ่งชี้อื่นๆ', spans: [W(28, 42, 'v45')], cond: 'growthFU',
+    note: 'กรณีติดตามการเติบโตทารก อัลตราซาวด์ติดตามทุก 3 สัปดาห์ (ในทางปฏิบัติอาจเป็น 2 wk)' },
+  /* Screening */
+  { id: 'r40', row: 40, cat: 'screen', name: 'คัดกรองสารเสพติด', spans: [F()] },
+  { id: 'r41', row: 41, cat: 'screen', name: 'คัดกรองครรภ์เป็นพิษ', spans: [F()], crit: 'pe',
+    note: 'พิจารณาให้ ASA ป้องกันได้ตั้งแต่ 12-36 wk (เริ่ม ASA ช้าสุด GA 28 wk)' },
+  { id: 'dASA', derived: true, fromRow: 41, cat: 'screen', name: 'ASA ป้องกันครรภ์เป็นพิษ', spans: [W(12, 36)], cond: 'peRisk', special: 'asa',
+    note: 'พิจารณาให้ ASA ป้องกันได้ตั้งแต่ 12-36 wk (เริ่ม ASA ช้าสุด GA 28 wk)', why: [WHY_ASA] },
+  { id: 'r42', row: 42, cat: 'screen', name: 'คัดกรองเสี่ยงคลอดก่อนกำหนด', spans: [F(), W(16, 24, 'v23')], crit: 'ptb', why: [WHY_PROG],
+    note: 'พิจารณาให้ Micronized progesterone เช่น Utrogestan 200 mg สอดช่องคลอด OD hs GA 16-36+6 wk' },
+  { id: 'dPROG', derived: true, fromRow: 42, cat: 'screen', name: 'Micronized progesterone เช่น Utrogestan 200 mg สอดช่องคลอด OD hs', spans: [W(16, 36)], cond: 'ptbRisk',
+    why: [WHY_PROG, { src: 'nice', text: 'NICE NG25: เมื่อใช้ vaginal progesterone ให้เริ่มที่ 16+0 ถึง 24+0 wk และให้ต่อถึงอย่างน้อย 34 wk' }],
+    note: 'พิจารณาให้ช่วง GA 16-36+6 wk (Excel แถว 34 และ 42)' },
+  { id: 'r43', row: 43, cat: 'screen', name: 'คัดกรองเบาหวาน กลุ่มเสี่ยงสูง', spans: [F(), W(24, 28, 'v23')], cond: 'dmRisk', dmScreen: true, crit: 'dm',
+    note: 'ถ้าเคยคัดกรอง 50 g-GCT ผิดปกติตั้งแต่ฝากครรภ์ครั้งแรก แต่ไม่เป็นเบาหวาน ตอนตรวจอีกครั้งที่ 24-28 wk จะตรวจด้วย 100 g-OGTT', why: [WHY_DM] },
+  { id: 'r44', row: 44, cat: 'screen', name: 'คัดกรองเบาหวาน ทุกเคส', spans: [W(24, 28, 'v23')], dmScreen: true, why: [WHY_DM] },
+  { id: 'r45', row: 45, cat: 'screen', name: 'คัดกรองธาลัสซีเมีย โลหิตจาง', spans: [F()], why: [WHY_THAL] },
+  { id: 'r46', row: 46, cat: 'screen', name: 'คัดกรองซิฟิลิส', spans: [F(), W(28, 32, 'v45')] },
+  { id: 'r47', row: 47, cat: 'screen', name: 'คัดกรอง HIV', spans: [F(), W(28, 32, 'v45')] },
+  { id: 'r48', row: 48, cat: 'screen', name: 'คัดกรองตับอักเสบบี', spans: [F()] },
+  { id: 'r49', row: 49, cat: 'screen', name: 'คัดกรองดาวน์ซินโดรม', spans: [W(12, 20, 'v23')],
+    hint: 'วิธีตรวจที่ใช้: NIPT (10-20 wk) อยู่ในหมวด Laboratory' },
+  /* Laboratory */
+  { id: 'r51', row: 51, cat: 'lab', name: 'ผล LAB ครั้งที่ 1', spans: [F()], children: ['r52', 'r53', 'r54', 'r55', 'r56', 'r57', 'r58'] },
+  { id: 'r52', row: 52, parent: 'r51', cat: 'lab', name: 'CBC for Hb/Hct', spans: [F()] },
+  { id: 'r53', row: 53, parent: 'r51', cat: 'lab', name: 'CBC for MCV', spans: [F()] },
+  { id: 'r54', row: 54, parent: 'r51', cat: 'lab', name: 'DCIP', spans: [F()] },
+  { id: 'r55', row: 55, parent: 'r51', cat: 'lab', name: 'Anti-HIV', spans: [F()] },
+  { id: 'r56', row: 56, parent: 'r51', cat: 'lab', name: 'HBsAg', spans: [F()] },
+  { id: 'r57', row: 57, parent: 'r51', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [F()], note: 'ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' },
+  { id: 'r58', row: 58, parent: 'r51', cat: 'lab', name: 'Blood group ABO, Rh', spans: [F()], note: 'กรณีภรรยา Rh- สามี Rh+ พิจารณาให้ immunoglobulin GA 28-32 wk' },
+  { id: 'r59', row: 59, cat: 'lab', name: 'ผล LAB ครั้งที่ 2', spans: [W(28, 32, 'v45')], children: ['r60', 'r61', 'r62'],
+    note: 'หรือ 29-34 wk หรือห่างจาก Lab 1 อย่างน้อย 3 เดือน (delay ได้กรณี late ANC)' },
+  { id: 'r60', row: 60, parent: 'r59', cat: 'lab', name: 'CBC for Hb/Hct', spans: [W(28, 32, 'v45')] },
+  { id: 'r61', row: 61, parent: 'r59', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [W(28, 32, 'v45')], note: 'ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' },
+  { id: 'r62', row: 62, parent: 'r59', cat: 'lab', name: 'Anti-HIV', spans: [W(28, 32, 'v45')] },
+  { id: 'dANTID', derived: true, fromRow: 58, cat: 'lab', name: 'พิจารณาให้ immunoglobulin (ภรรยา Rh- สามี Rh+)', spans: [W(28, 32)], cond: 'rhNeg',
+    note: 'กรณีภรรยา Rh- สามี Rh+ พิจารณาให้ immunoglobulin GA 28-32 wk' },
+  { id: 'r63', row: 63, cat: 'lab', name: 'สามี: CBC, MCV, DCIP, Syphilis Ab, Anti-HIV', spans: [F()] },
+  { id: 'r64', row: 64, cat: 'lab', name: 'Hb typing/PCR ยืนยันคู่เสี่ยงทารกในครรภ์', spans: [W(14, 20, 'v23')], cond: 'thalBoth',
+    note: 'กรณี DCIP positive, MCV < 80 fL, Hct < 33%', why: [WHY_THAL] },
+  { id: 'r65', row: 65, cat: 'lab', name: 'UA: protein, sugar, bacteria', spans: [F(), W(28, 32, 'v45')] },
+  { id: 'r66', row: 66, cat: 'lab', name: 'Urine substance/strip', spans: [F()], every: true, note: 'ทุกครั้งของการฝากครรภ์' },
+  { id: 'r67', row: 67, cat: 'lab', name: '50 g-GCT กลุ่มเสี่ยงสูง', spans: [F(), W(24, 28, 'v23')], cond: 'dmRisk', gctReplace: true, dmScreen: true,
+    note: '50 g-GCT > 140 นัดทำ 100 g-OGTT ต่อ (เกณฑ์ FBS, 1hr, 2hr, 3hr = 95, 180, 155, 140)', decision: DEC_GCT },
+  { id: 'r68', row: 68, cat: 'lab', name: '50 g-GCT ทุกเคส', spans: [W(24, 28, 'v23')], gctReplace: true, dmScreen: true, decision: DEC_GCT },
+  { id: 'dOGTT', derived: true, fromRow: 43, cat: 'lab', name: '100 g-OGTT แทน 50 g-GCT (เคยคัดกรองผิดปกติตั้งแต่ครั้งแรก แต่ไม่เป็นเบาหวาน)', spans: [W(24, 28)], cond: 'gctFirstAbn',
+    note: 'ถ้าเคยคัดกรอง 50 g-GCT ผิดปกติตั้งแต่ฝากครรภ์ครั้งแรก แต่ไม่เป็นเบาหวาน ตอนตรวจอีกครั้งที่ 24-28 wk จะตรวจด้วย 100 g-OGTT' },
+  { id: 'r69', row: 69, cat: 'lab', name: 'Quad test: qT / QT', spans: [W(14, 18, 'v23')], downOption: true, note: 'positive (risk > 1:250)',
+    retired: 'ปัจจุบัน รพ.พิจิตร ไม่ได้ใช้ Quadruple test แล้ว จึงตัดออกจากเช็กลิสต์ ไทม์ไลน์ และตัวช่วยแปลผล (ยืนยัน 23 พ.ย. 2569)' },
+  { id: 'r70', row: 70, cat: 'lab', name: 'NIPT', spans: [W(10, 20, 'v23')], downOption: true },
+  { id: 'r71', row: 71, cat: 'lab', name: 'ดาวน์ซินโดรมเสี่ยงสูงเจาะน้ำคร่ำ: Amniocentesis', spans: [W(16, 20, 'v23')], cond: 'downHigh' },
+  { id: 'r72', row: 72, cat: 'lab', name: 'เจาะเลือดสายสะดือทารกในครรภ์: Cordocentesis', spans: [W(20, 24, 'v23')], cond: 'thalAtRisk',
+    note: 'พิจารณาโดยแพทย์ MFM โดยเฉพาะในเคส fetal thalassemia disease', why: [WHY_PND] },
+  /* Vaccine */
+  { id: 'r74', row: 74, cat: 'vac', name: 'วัคซีน คอตีบ-บาดทะยัก (dT)', spans: [F(), W(27, 36, 'v45')], why: [WHY_VAC],
+    note: 'กรณีไม่เคยฉีด 3 เข็ม ให้ฉีด dT ที่ 0, 4 สัปดาห์ และ 6-12 เดือน ที่ไตรมาส 2-3 และเปลี่ยนเป็น Tdap 1 ใน 3 ที่ 27-36 wk\nกรณีครบ 3 เข็มให้ Tdap 1 เข็มในช่วง 27-36 wk' },
+  { id: 'r75', row: 75, cat: 'vac', name: 'วัคซีนไอกรน (aP) หรือ Tdap', spans: [W(27, 36, 'v45')],
+    note: 'ตั้งแต่ 16 wk ขึ้นไป สามารถใช้วัคซีน Tdap/TdaP แทน dT + aP ให้จำนวน 1 เข็ม ทุกการตั้งครรภ์, ให้ก่อนคลอดหรือหลังตั้งครรภ์ได้',
+    decision: 'ในทางปฏิบัติ รพ.พิจิตร ให้วัคซีนไอกรนช่วง 27-36 wk ตรงกับหมายเหตุแถว dT (ยืนยัน 23 พ.ย. 2569) Excel แถวนี้เดิมระบายไว้ 20-32 wk',
+    why: [WHY_VAC] },
+  { id: 'r76', row: 76, cat: 'vac', name: 'วัคซีนไข้หวัดใหญ่', spans: [W(14, 40, 'v23')],
+    note: 'ฉีดได้ทุกไตรมาส ในทางปฏิบัติฉีด GA > 14 wk, ให้ 1 ครั้งหลังได้รับวัคซีนไข้หวัดใหญ่อย่างน้อย 6 เดือน',
+    why: [{ src: 'siriraj', text: 'บทความทบทวนปี 2026 ระบุแนะนำวัคซีนไข้หวัดใหญ่ตั้งแต่อายุครรภ์ 12 สัปดาห์ขึ้นไป' }] },
+  { id: 'r77', row: 77, cat: 'vac', name: 'วัคซีนโควิด 19', spans: [W(13, 40, 'v23')], natUpdate: true,
+    retired: 'รพ.พิจิตร ไม่มีวัคซีนโควิด 19 ให้บริการแล้ว จึงตัดออกจากเช็กลิสต์และไทม์ไลน์ (ยืนยัน 23 พ.ย. 2569)',
+    note: 'ฉีดได้ทุกไตรมาส GA > 12 สัปดาห์, ให้ 1 ครั้งหลังได้วัคซีนอย่างน้อย 6 เดือน',
+    why: [{ src: 'siriraj', flag: true, text: 'บทความทบทวนปี 2026 รายงานว่าแนวทาง RTCOG ปี 2569 นำวัคซีนโควิด 19 ออกจากคำแนะนำทั่วไปของหญิงตั้งครรภ์ ให้พิจารณาเฉพาะครรภ์เสี่ยงสูง ซึ่งต่างจาก Excel ที่ให้ทุกราย' }] },
+  { id: 'r78', row: 78, cat: 'vac', name: 'วัคซีน RSV', spans: [W(24, 36, 'opt')], optional: true,
+    why: [{ src: 'siriraj', text: 'บทความทบทวนปี 2026 ระบุให้วัคซีน RSV ที่อายุครรภ์ 24-36 สัปดาห์' }] },
+  /* ยาบำรุงครรภ์ */
+  { id: 'r80', row: 80, cat: 'med', name: 'Folic acid 5 mg', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')] },
+  { id: 'r81', row: 81, cat: 'med', name: 'Vitamin B6, Dimenhydrinate', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')], cond: 'nausea', note: 'กรณีคลื่นไส้ เวียน' },
+  { id: 'r82', row: 82, cat: 'med', name: 'Triferdine, Calcium', spans: [W(14, 42, 'v23')], why: [WHY_SUPP] },
+  { id: 'r83', row: 83, cat: 'med', name: 'Ferrous fumarate', spans: [W(4, 42, 'v1')], cond: 'anemia', note: 'add ferrous, กรณี Hct < 33%, Hb < 11' },
+  { id: 'r84', row: 84, cat: 'med', name: 'Fish Oil', spans: [W(4, 42, 'opt')], optional: true },
+  /* ตั้งครรภ์เกินกำหนด */
+  { id: 'r86', row: 86, cat: 'post', name: 'อายุครรภ์เต็มกำหนด วางแผนการคลอด + U/S ประเมินน้ำคร่ำ เมื่อ GA 40 wk หรือมากกว่า', spans: [W(40, 42, 'v68')], note: 'ตั้งแต่ 40 wk' },
+  { id: 'r87', row: 87, cat: 'post', name: 'อายุครรภ์ใกล้เกินกำหนด นัดนอน รพ. เพื่อให้คลอด', spans: [W(41, 42, 'v45')], note: 'ตั้งแต่ 41 wk' }
+];
+
+var FLAGS = [
+  { id: 'twins', g: 'corisk', label: 'ครรภ์แฝด (twins)' },
+  { id: 'overtDM', g: 'corisk', label: 'Overt DM' },
+  { id: 'gdm', g: 'corisk', label: 'GDM' },
+  { id: 'cht', g: 'corisk', label: 'ความดันโลหิตสูงเรื้อรัง (CHT)' },
+  { id: 'iugr', g: 'corisk', label: 'IUGR' },
+  { id: 'severe', g: 'corisk', label: 'โรคประจำตัวรุนแรงอื่น เช่น asthma, HIV' },
+  { id: 'otherHR', g: 'corisk', label: 'ครรภ์เสี่ยงสูงอื่นตามที่แพทย์ประเมิน' },
+  { id: 'dmRisk', g: 'risk', label: 'กลุ่มเสี่ยงเบาหวาน', crit: 'dm' },
+  { id: 'peRisk', g: 'risk', label: 'กลุ่มเสี่ยงครรภ์เป็นพิษ', crit: 'pe' },
+  { id: 'ptbRisk', g: 'risk', label: 'กลุ่มเสี่ยงคลอดก่อนกำหนด', crit: 'ptb' },
+  { id: 'prevCS', g: 'hx', label: 'เคยผ่าตัดคลอด (previous C/S)' },
+  { id: 'nausea', g: 'hx', label: 'คลื่นไส้ เวียนศีรษะ' },
+  { id: 'anemia', g: 'lab', label: 'ซีด (Hct < 33% หรือ Hb < 11)' },
+  { id: 'thalBoth', g: 'lab', label: 'ภรรยาและสามีคัดกรองธาลัสซีเมียผิดปกติ' },
+  { id: 'thalAtRisk', g: 'lab', label: 'คู่เสี่ยงธาลัสซีเมียชนิดรุนแรง (จาก Hb typing/PCR)' },
+  { id: 'rhNeg', g: 'lab', label: 'ภรรยา Rh- สามี Rh+' },
+  { id: 'downHigh', g: 'lab', label: 'คัดกรองดาวน์ซินโดรมได้ผลเสี่ยงสูง' },
+  { id: 'gctFirstAbn', g: 'lab', label: 'GCT ครั้งแรกผิดปกติ แต่ไม่เป็นเบาหวาน' },
+  { id: 'oligo', g: 'lab', label: 'น้ำคร่ำน้อย' },
+  { id: 'growthFU', g: 'lab', label: 'ต้องติดตามการเติบโตทารกด้วยอัลตราซาวด์' }
+];
+
+var CRITERIA = {
+  dm: { summary: 'ปัจจัยเสี่ยงตามคู่มือกรมอนามัย อย่างน้อย 1 ข้อ (ใช้แทน CNPG ชั่วคราว)', national: { src: 'hb', intro: 'ปัจจัยเสี่ยงเบาหวานขณะตั้งครรภ์ตามคู่มือกรมอนามัย มีอย่างน้อย 1 ข้อ:', items: [
+    'อายุ 35 ปีขึ้นไป',
+    'อ้วน (BMI ≥ 25 กก./ตารางเมตร)',
+    'พ่อ แม่ พี่ หรือน้อง เป็นโรคเบาหวาน (first degree relative)',
+    'เป็นโรคความดันโลหิตสูง หรือกำลังรับประทานยาควบคุมความดันโลหิตสูง',
+    'มีระดับไขมันในเลือดผิดปกติก่อนการตั้งครรภ์ (TG ≥ 250 มก./ดล. หรือ HDL-C < 35 มก./ดล.)',
+    'มีประวัติเป็นโรคเบาหวานขณะตั้งครรภ์ หรือเคยคลอดบุตรน้ำหนักเกิน 4 กิโลกรัม',
+    'เคยตรวจพบว่าเป็น impaired glucose tolerance หรือ impaired fasting glucose',
+    'มีโรคหลอดเลือดหัวใจ และโรคหลอดเลือดสมอง มีกลุ่มอาการถุงน้ำในรังไข่ (polycystic ovarian syndrome)',
+    'ตรวจพบน้ำตาลในปัสสาวะ (persistent glucosuria หรือ glucosuria 3+/4+)'
+  ] } },
+  pe: { summary: 'ปัจจัยเสี่ยงตาม USPSTF 2021 (ใช้แทน CNPG ชั่วคราว)', national: { src: 'uspstf', intro: 'USPSTF 2021 แนะนำ low-dose aspirin เมื่อมีปัจจัยเสี่ยงสูงอย่างน้อย 1 ข้อ:', items: [
+    'เคยเป็นครรภ์เป็นพิษ โดยเฉพาะที่มีผลลัพธ์ไม่ดี',
+    'ครรภ์แฝด',
+    'ความดันโลหิตสูงเรื้อรัง',
+    'เบาหวานชนิดที่ 1 หรือ 2 ก่อนตั้งครรภ์',
+    'โรคไต',
+    'โรคภูมิคุ้มกันตนเอง เช่น SLE, antiphospholipid syndrome',
+    'มีปัจจัยเสี่ยงปานกลางหลายข้อร่วมกัน'
+  ], intro2: 'ปัจจัยเสี่ยงปานกลาง (พิจารณาเมื่อมีมากกว่า 1 ข้อ):', items2: [
+    'ครรภ์แรก',
+    'อ้วน (BMI ก่อนตั้งครรภ์ > 30)',
+    'แม่หรือพี่น้องหญิงเคยเป็นครรภ์เป็นพิษ',
+    'คนผิวดำ (เป็นผลจากปัจจัยทางสังคม ไม่ใช่ทางชีวภาพ)',
+    'รายได้น้อย',
+    'อายุ 35 ปีขึ้นไป',
+    'ประวัติส่วนตัว เช่น เคยคลอดทารกน้ำหนักน้อยหรือ SGA ผลการตั้งครรภ์ครั้งก่อนไม่ดี หรือห่างจากครรภ์ก่อนเกิน 10 ปี',
+    'ตั้งครรภ์จากการทำเด็กหลอดแก้ว (IVF)'
+  ] } },
+  ptb: { summary: 'เคยคลอดก่อนกำหนด', decided: { text: 'เคยคลอดก่อนกำหนด', note: 'ยืนยัน 23 พ.ย. 2569' },
+    refs: [
+      { src: 'nice', text: 'NICE NG25: พิจารณา vaginal progesterone เมื่อเคยคลอดก่อนกำหนดเอง (ถึง 34+0 wk) หรือแท้งตั้งแต่ 16+0 wk หรือ TVCL ที่ 16+0 ถึง 24+0 wk ได้ 25 mm หรือน้อยกว่า' },
+      { src: 'aafp', text: 'ACOG (สรุปใน Am Fam Physician 2022): ครรภ์เดี่ยวที่เคยคลอดก่อนกำหนดเอง แนะนำวัด TVCL เป็นระยะช่วง 16-24 wk' }
+    ],
+    score: { text: 'Preterm prediction score ยังไม่ได้ใช้: ระบบคะแนนที่ตีพิมพ์มี 12 ระบบ (Creasy ถูกประเมินบ่อยที่สุด) ค่า LR+ กระจายตั้งแต่ 1.0 ถึง 38.8 คุณภาพหลักฐานค่อนข้างต่ำ และยังไม่พบ RCT ที่ทดสอบว่าการใช้คะแนนช่วยป้องกันการคลอดก่อนกำหนด', srcs: ['honest', 'cochrane'] } }
+};
+
+var DECISIONS = [
+  'NST: กลุ่มเสี่ยงร่วม (twins, overt DM, GDM, CHT, IUGR, โรคประจำตัวรุนแรง เช่น asthma, HIV) เริ่มตั้งแต่ 28 wk ครรภ์เสี่ยงต่ำเริ่ม 32 wk (Excel แถว 35 และ 37 เขียนไม่ตรงกัน)',
+  '50 g-GCT ตั้งแต่ 140 mg/dL นับผิดปกติ (Excel แถว 67 เขียน > 140)',
+  '100 g-OGTT ถึงเกณฑ์ 95, 180, 155, 140 ตั้งแต่ 2 ค่าขึ้นไป = GDM',
+  'เกณฑ์กลุ่มเสี่ยงให้ใช้ CNPG NUR-02-008/009 ของ รพ. ส่วนคำอธิบายหลักการใช้แนวทางระดับชาติ',
+  'วัคซีนไอกรน (aP หรือ Tdap): ใช้ช่วง 27-36 wk ตามทางปฏิบัติของ รพ.พิจิตร ตรงกับหมายเหตุแถว dT (ยืนยัน 23 พ.ย. 2569) Excel แถว 75 เดิมระบาย 20-32 wk และบทความทบทวน Siriraj Med Bull 2026 ระบุ 20-32 wk',
+  'วัคซีนโควิด 19 (Excel แถว 77): ตัดออก เพราะ รพ.พิจิตร ไม่มีให้บริการแล้ว (ยืนยัน 23 พ.ย. 2569)',
+  'Quadruple test (Excel แถว 69): ตัดออก เพราะปัจจุบัน รพ.พิจิตร ไม่ได้ใช้แล้ว คัดกรองดาวน์ซินโดรมด้วย NIPT (ยืนยัน 23 พ.ย. 2569)',
+  'ทุกครั้งต้องบอกวันนัด ANC ครั้งถัดไป เช่น GA 22+6 wk นัดอีก 4 สัปดาห์ เพื่อให้นิสิตแพทย์รู้วิธีนัด (ยืนยัน 23 พ.ย. 2569)',
+  'เกณฑ์กลุ่มเสี่ยงเบาหวานและครรภ์เป็นพิษ: ใช้แนวทางระดับชาติแทน CNPG ไปก่อน (ยืนยัน 23 พ.ย. 2569)',
+  'เกณฑ์กลุ่มเสี่ยงคลอดก่อนกำหนด: ใช้ประวัติเคยคลอดก่อนกำหนด (ยืนยัน 23 พ.ย. 2569)'
+];
+
+var REVIEW = [
+  'รายการทุกครั้งที่มา: น้ำหนักและสัญญาณชีพ ตรวจร่างกาย ประเมินสุขภาพจิต และ Urine strip แอปแสดงทุกครั้ง ช่องสุขภาพจิตใน Excel ระบายที่ GA 20, 26, 30, 34, 36, 38, 40 ตรงกับจุดนัด 8 ครั้งของคู่มือกรมอนามัย ส่วน Urine strip หมายเหตุเขียนว่า "ทุกครั้งของการฝากครรภ์"',
+  'Hb typing/PCR: ใช้ขั้นตอนตามคู่มือกรมอนามัย ภรรยาเข้าเกณฑ์ (Hct < 33%, MCV < 80 fL หรือ DCIP positive) แล้วสามีผิดปกติด้วย จึงตรวจ Hb typing สามีใช้เกณฑ์ MCV < 80 fL หรือ DCIP positive',
+  'นัด ANC ครั้งถัดไป: แอปนับจากวันที่ตรวจตามหลักการนัด (Excel แถว 11) ส่วนการฝากครรภ์ครั้งแรกแสดงนัดฟังผล Lab แยกอีกรายการ',
+  'กลุ่มเสี่ยงคลอดก่อนกำหนด: ยังไม่ได้ใช้ preterm prediction score และยังไม่ได้ใช้ผล TVCL ปากมดลูกสั้น (NICE ใช้ 25 mm หรือน้อยกว่า ที่ 16-24 wk) เป็นเงื่อนไขให้ progesterone',
+  'ASA "เริ่มช้าสุด GA 28 wk": แอปนับถึงสิ้นสัปดาห์ที่ 28 (28+6) เหมือนช่องสัปดาห์อื่นของตาราง',
+  'Late ANC: แอปนับตั้งแต่ GA 16+1 wk (เกิน 16 สัปดาห์) ให้นัดฟังผล Lab 1 สัปดาห์',
+  'อัลตราซาวด์ครั้งที่ 1 (4-12 wk): ถ้าฝากครรภ์ครั้งแรกหลัง 12 wk แอปแสดงว่าเลยช่วง เพราะ Excel ไม่ได้ระบุทางเลือก',
+  'ผู้ที่วินิจฉัย GDM หรือ overt DM แล้ว แอปยังแสดงรายการคัดกรองเบาหวาน พร้อมข้อความให้พิจารณาว่าต้องคัดกรองซ้ำหรือไม่ เพราะ Excel ไม่ได้ระบุ',
+  'ช่วงนัดครั้งที่ 3 (21-28 wk) และครั้งที่ 4 (27-30 wk) ซ้อนกันที่ 27-28 wk แอปแสดงทั้งสองครั้ง',
+  'คู่มือกรมอนามัยที่ใช้อ้างอิงชื่อ "คู่มือการฝากครรภ์ สำหรับบุคลากรสาธารณสุข" (2565) ส่วน Excel อ้างอิง "คู่มือการฝากครรภ์ สำหรับบุคลากรการแพทย์" ช่วยยืนยันว่าเป็นฉบับเดียวกันหรือไม่',
+  'แก้คำผิดจาก Excel: ครรค์ เป็น ครรภ์, ประตำตัว เป็น ประจำตัว, ห่อน เป็น ก่อน, เกณ์ เป็น เกณฑ์, ดาวน์ซินโดม เป็น ดาวน์ซินโดรม, HBAg เป็น HBsAg'
+];
+</script>
+
+<script id="anc-logic">
+/* ===== ตรรกะ: ฟังก์ชันบริสุทธิ์ ไม่แตะ DOM ทดสอบได้ด้วย node ===== */
+var DAY_MS = 86400000;
+var TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+function dayNumFromYMD(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / DAY_MS); }
+function ymdFromDayNum(n) { var dt = new Date(n * DAY_MS); return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() }; }
+function todayDayNum() { var t = new Date(); return dayNumFromYMD(t.getFullYear(), t.getMonth() + 1, t.getDate()); }
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmtThai(n) { var p = ymdFromDayNum(n); return p.d + ' ' + TH_MONTHS[p.m - 1] + ' ' + (p.y + 543); }
+function fmtShortBE(n) { var p = ymdFromDayNum(n); return pad2(p.d) + '/' + pad2(p.m) + '/' + (p.y + 543); }
+function isoFromDayNum(n) { var p = ymdFromDayNum(n); return p.y + '-' + pad2(p.m) + '-' + pad2(p.d); }
+
+function parseDateInput(str) {
+  if (str == null || String(str).trim() === '') return { empty: true };
+  var s = String(str).trim(), m, d, mo, y;
+  if ((m = s.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{2}|\d{4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+  else if ((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+  else if ((m = s.match(/^(\d{2})(\d{2})(\d{4})$/))) { d = +m[1]; mo = +m[2]; y = +m[3]; }
+  else return { error: 'รูปแบบวันที่ไม่ถูกต้อง ใช้ วว/ดด/ปปปป เช่น 15/06/2569' };
+  var era = 'CE';
+  if (y < 100) { y = 2500 + y; }
+  if (y >= 2400) { y -= 543; era = 'BE'; }
+  if (y < 1900 || y > 2200) return { error: 'ปีไม่ถูกต้อง ใช้ปี พ.ศ. เช่น 2569' };
+  if (mo < 1 || mo > 12) return { error: 'เดือนต้องอยู่ระหว่าง 1-12' };
+  var dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  if (d < 1 || d > dim) return { error: 'วันที่ของเดือนนี้ต้องอยู่ระหว่าง 1-' + dim };
+  return { day: dayNumFromYMD(y, mo, d), era: era };
+}
+
+function weekOf(gaDays) { return Math.floor(gaDays / 7); }
+function trimesterOf(gaW) { return gaW <= RULES.TRI1_END_WEEK ? 1 : (gaW <= RULES.TRI2_END_WEEK ? 2 : 3); }
+function visitsAt(gaW) {
+  return VISITS.filter(function (v) { return v.spans.some(function (s) { return gaW >= s.from && gaW <= s.to; }); }).map(function (v) { return v.n; });
+}
+function apptPrinciple(gaW) {
+  for (var i = 0; i < APPT.spans.length; i++) { var s = APPT.spans[i]; if (gaW >= s.from && gaW <= s.to) return s; }
+  return null;
+}
+
+/* นัดฟังผล Lab หลังฝากครรภ์ครั้งแรก: Excel แถว 3 */
+function resultsAppointment(gaDays) {
+  if (gaDays > RULES.LATE_ANC_DAYS) return { minWeeks: 1, maxWeeks: 1, kind: 'results-late', text: '1 สัปดาห์ เพราะฝากครรภ์ครั้งแรกเมื่อ GA เกิน 16 wk (late ANC)', row: 3 };
+  return { minWeeks: 2, maxWeeks: 4, kind: 'results', text: '2-4 สัปดาห์หลังฝากครรภ์ครั้งแรก', row: 3 };
+}
+/* นัด ANC ครั้งถัดไป นับจากวันที่ตรวจ: หลักการนัด Excel แถว 11 */
+function ancAppointment(gaDays) {
+  var gaW = weekOf(gaDays);
+  if (gaW >= 41) return { weeks: null, kind: 'post41', text: 'GA ตั้งแต่ 41 wk: นัดนอน รพ. เพื่อให้คลอด', row: 87 };
+  var p = apptPrinciple(gaW);
+  if (!p) return { weeks: null, kind: 'out', text: 'อายุครรภ์อยู่นอกช่วงตาราง', row: 11 };
+  return { weeks: p.weeks, kind: 'fu', from: p.from, to: p.to, label: p.label, row: 11,
+    text: p.weeks + ' สัปดาห์ เพราะ GA ' + p.from + '-' + p.to + ' wk นัดทุก ' + p.weeks + ' สัปดาห์ (' + p.label + ')' };
+}
+
+function num(v) {
+  if (v === '' || v == null) return null;
+  var n = Number(String(v).replace(',', '.'));
+  return isFinite(n) ? n : null;
+}
+
+function interpretLabs(L, gaW) {
+  L = L || {};
+  var R = { flags: {}, res: {} };
+  var gct = num(L.gct);
+  if (gct != null) {
+    var gAbn = gct >= RULES.GCT_CUTOFF;
+    R.res.gct = gAbn
+      ? { status: 'abn', text: gct + ' mg/dL (เกณฑ์ ≥ ' + RULES.GCT_CUTOFF + '): นัดทำ 100 g-OGTT ต่อ' }
+      : { status: 'ok', text: gct + ' mg/dL (เกณฑ์ ≥ ' + RULES.GCT_CUTOFF + '): ไม่ต้องทำ OGTT' };
+  }
+  var o = { fbs: num(L.fbs), h1: num(L.h1), h2: num(L.h2), h3: num(L.h3) };
+  var keys = ['fbs', 'h1', 'h2', 'h3'];
+  var entered = keys.filter(function (k) { return o[k] != null; }).length;
+  if (entered) {
+    var abnKeys = keys.filter(function (k) { return o[k] != null && o[k] >= RULES.OGTT[k]; });
+    var n = abnKeys.length, r;
+    if (n >= RULES.OGTT_MIN_ABNORMAL) { r = { status: 'abn', text: 'ถึงเกณฑ์ ' + n + ' ค่า: เข้าเกณฑ์ GDM' }; R.flags.gdm = true; }
+    else if (entered < 4) { r = { status: 'pending', text: 'ถึงเกณฑ์ ' + n + ' ค่าจาก ' + entered + ' ค่าที่กรอก: กรอกให้ครบ 4 ค่าเพื่อสรุป' }; }
+    else {
+      r = { status: 'ok', text: 'ถึงเกณฑ์ ' + n + ' ค่า: ไม่เข้าเกณฑ์ GDM' };
+      if (gct != null && gct >= RULES.GCT_CUTOFF && gaW != null && gaW < 24) {
+        R.flags.gctFirstAbn = true;
+        r.text += ' และเป็นการคัดกรองก่อน 24 wk: ที่ 24-28 wk ให้ตรวจ 100 g-OGTT เลย (Excel แถว 43)';
+      }
+    }
+    r.abnKeys = abnKeys;
+    R.res.ogtt = r;
+  }
+  var hct = num(L.hct), hb = num(L.hb), mcv = num(L.mcv);
+  if (hct != null || hb != null) {
+    var low = (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW);
+    R.res.anemia = low
+      ? { status: 'abn', text: 'ซีดตามเกณฑ์ (Hct < 33% หรือ Hb < 11): เพิ่ม Ferrous fumarate (Excel แถว 83)' }
+      : { status: 'ok', text: 'ไม่เข้าเกณฑ์ซีด (Hct < 33% หรือ Hb < 11)' };
+    if (low) R.flags.anemia = true;
+  }
+  var wife = [];
+  if (hct != null && hct < RULES.HCT_LOW) wife.push('Hct < 33%');
+  if (mcv != null && mcv < RULES.MCV_LOW) wife.push('MCV < 80 fL');
+  if (L.dcip === '+') wife.push('DCIP positive');
+  var wifeKnown = hct != null || mcv != null || L.dcip === '+' || L.dcip === '-';
+  var hm = num(L.hmcv), hus = [];
+  if (hm != null && hm < RULES.MCV_LOW) hus.push('MCV < 80 fL');
+  if (L.hdcip === '+') hus.push('DCIP positive');
+  var husKnown = hm != null || L.hdcip === '+' || L.hdcip === '-';
+  if (wifeKnown) {
+    if (!wife.length) R.res.thal = { status: 'ok', text: 'ภรรยาไม่เข้าเกณฑ์ตรวจสามีต่อ (Hct, MCV และ DCIP ที่กรอกอยู่ในเกณฑ์ปกติ)' };
+    else if (!husKnown) R.res.thal = { status: 'pending', text: 'ภรรยาเข้าเกณฑ์ (' + wife.join(', ') + '): ดูผลสามี MCV และ DCIP' };
+    else if (!hus.length) R.res.thal = { status: 'ok', text: 'ภรรยาเข้าเกณฑ์ (' + wife.join(', ') + ') แต่สามีปกติ: ไม่เข้าขั้นตอนตรวจ Hb typing ตามคู่มือกรมอนามัย' };
+    else { R.res.thal = { status: 'abn', text: 'ภรรยา (' + wife.join(', ') + ') และสามี (' + hus.join(', ') + ') ผิดปกติ: ตรวจ Hb typing/PCR ยืนยันคู่เสี่ยง ช่วง 14-20 wk (Excel แถว 64)' }; R.flags.thalBoth = true; }
+  }
+  if (L.thalAtRisk) R.flags.thalAtRisk = true;
+  if (L.rhW === '-') {
+    if (L.rhH === '+') { R.res.rh = { status: 'abn', text: 'ภรรยา Rh- สามี Rh+: พิจารณาให้ immunoglobulin GA 28-32 wk (Excel แถว 58)' }; R.flags.rhNeg = true; }
+    else if (L.rhH === '-') R.res.rh = { status: 'ok', text: 'ภรรยาและสามี Rh-: ไม่เข้าเงื่อนไขในตาราง' };
+    else R.res.rh = { status: 'pending', text: 'ภรรยา Rh-: ต้องทราบ Rh ของสามีเพื่อใช้เกณฑ์ในตาราง' };
+  } else if (L.rhW === '+') R.res.rh = { status: 'ok', text: 'ภรรยา Rh+: ไม่เข้าเงื่อนไขในตาราง' };
+  if (L.nipt === 'high') { R.res.nipt = { status: 'abn', text: 'NIPT เสี่ยงสูง: Amniocentesis 16-20 wk (Excel แถว 71)' }; R.flags.downHigh = true; }
+  else if (L.nipt === 'low') R.res.nipt = { status: 'ok', text: 'NIPT เสี่ยงต่ำ' };
+  if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ติดตามที่ 4 และ 6 เดือนจนเป็นลบ (Excel แถว 57 และ 61)' };
+  else if (L.syph === '-') R.res.syph = { status: 'ok', text: 'Syphilis Ab negative' };
+  return R;
+}
+
+function flagLabel(id) {
+  for (var i = 0; i < FLAGS.length; i++) if (FLAGS[i].id === id) return FLAGS[i].label;
+  return id;
+}
+
+function itemState(it, c) {
+  var condOk = !it.cond || !!c.flags[it.cond];
+  var reasons = [], notes = [], due = false, pastFirst = false, pastWins = [], futureWins = [];
+  if (it.special === 'nst') {
+    var start = c.coRisk.length ? RULES.NST_START_CORISK : RULES.NST_START_LOWRISK;
+    if (c.gaW >= start && c.gaW <= RULES.TABLE_LAST_WEEK) {
+      due = true;
+      reasons.push(c.coRisk.length ? 'กลุ่มเสี่ยงร่วม เริ่ม ' + start + ' wk' : 'ครรภ์เสี่ยงต่ำ เริ่ม ' + start + ' wk');
+    } else if (c.gaW < start) futureWins.push({ from: start, to: RULES.TABLE_LAST_WEEK });
+  } else {
+    it.spans.forEach(function (sp) {
+      if (sp.mode === 'mark') return;
+      if (sp.mode === 'first') {
+        if (c.first) { due = true; reasons.push('ฝากครรภ์ครั้งแรก'); } else pastFirst = true;
+        return;
+      }
+      if (it.gctReplace && c.flags.gctFirstAbn && sp.from === 24) return;
+      if (c.gaW >= sp.from && c.gaW <= sp.to) { due = true; reasons.push('ช่วง ' + sp.from + '-' + sp.to + ' wk'); }
+      else if (c.gaW < sp.from) futureWins.push(sp);
+      else pastWins.push(sp);
+    });
+    if (it.every) { due = true; reasons.unshift('ทุกครั้งที่มาฝากครรภ์'); }
+  }
+  if (it.special === 'asa' && due && c.gaW > RULES.ASA_START_LATEST_WEEK) {
+    notes.push({ t: 'alert', s: 'เลยเวลาเริ่ม ASA ตามตาราง (ช้าสุด GA 28 wk) ถ้าเริ่มไว้แล้วให้ต่อได้ถึง 36 wk' });
+  }
+  if (it.dmScreen && (c.flags.gdm || c.flags.overtDM)) notes.push({ t: 'info', s: 'วินิจฉัย GDM หรือ overt DM แล้ว: พิจารณาว่ายังต้องคัดกรองซ้ำหรือไม่' });
+  if (it.id === 'r74') {
+    if (c.dt === 'complete') notes.push({ t: 'info', s: 'ประวัติ dT ครบ 3 เข็ม: ให้ Tdap 1 เข็มในช่วง 27-36 wk' });
+    else if (c.dt === 'incomplete') notes.push({ t: 'info', s: 'ประวัติ dT ไม่ครบ 3 เข็ม: ฉีด dT ที่ 0, 4 สัปดาห์ และ 6-12 เดือน ที่ไตรมาส 2-3 และเปลี่ยนเป็น Tdap 1 ใน 3 เข็มที่ 27-36 wk' });
+    else notes.push({ t: 'info', s: 'ระบุประวัติวัคซีน dT ในแถบซ้าย เพื่อดูตารางฉีดที่ตรงกับผู้มาฝากครรภ์' });
+  }
+  if (it.natUpdate) notes.push({ t: 'alert', s: 'แนวทางชาติปี 2569 ต่างจาก Excel ดูหมายเหตุและหลักการ' });
+  var soon = null, skip = null;
+  futureWins.forEach(function (sp) {
+    if (sp.from <= c.nextW && (!soon || sp.from < soon.from)) soon = sp;
+    if (sp.to < c.nextW && !skip) skip = sp;
+  });
+  if (!condOk) return due ? { kind: 'ifthen', reasons: reasons, notes: notes } : { kind: 'none' };
+  if (due) return { kind: 'due', reasons: reasons, notes: notes };
+  if (soon) return { kind: 'soon', from: soon.from, to: soon.to, notes: notes, skip: skip };
+  if (pastWins.length || pastFirst) {
+    if (c.first) return pastWins.length ? { kind: 'missed', wins: pastWins, notes: notes } : { kind: 'none' };
+    return { kind: 'verify', wins: pastWins, pastFirst: pastFirst, notes: notes };
+  }
+  return { kind: 'none', skip: skip };
+}
+
+function evaluate(inp) {
+  var out = { ok: false, errors: [], warnings: [], info: [], skip: [], lists: { due: [], ifthen: [], soon: [], missed: [], verify: [] } };
+  if (inp.examDay == null) { out.errors.push('กรอกวันที่ตรวจให้ถูกต้อง'); return out; }
+  var lmpEq = null;
+  if (inp.mode === 'lmp') { if (inp.lmpDay == null) { out.needDating = true; return out; } lmpEq = inp.lmpDay; }
+  else if (inp.mode === 'edc') { if (inp.edcDay == null) { out.needDating = true; return out; } lmpEq = inp.edcDay - 280; }
+  else { if (inp.gaWeeks == null) { out.needDating = true; return out; } lmpEq = inp.examDay - (inp.gaWeeks * 7 + (inp.gaDaysPart || 0)); }
+  var gaDays = inp.examDay - lmpEq;
+  if (gaDays < 0) { out.errors.push('วันที่ตรวจอยู่ก่อนวันเริ่มนับอายุครรภ์ ตรวจสอบวันที่อีกครั้ง'); return out; }
+  if (gaDays > RULES.MAX_GA_DAYS) { out.errors.push('อายุครรภ์ที่คำนวณได้เกิน 45 สัปดาห์ ตรวจสอบวันที่อีกครั้ง'); return out; }
+  var gaW = weekOf(gaDays);
+  out.ok = true; out.gaDays = gaDays; out.gaW = gaW; out.gaD = gaDays % 7; out.lmpEq = lmpEq; out.edc = lmpEq + 280;
+  out.trimester = trimesterOf(gaW); out.visits = visitsAt(gaW);
+  var lab = interpretLabs(inp.labs || {}, gaW);
+  out.lab = lab;
+  var flags = {}, k;
+  for (k in (inp.flags || {})) if (inp.flags[k]) flags[k] = true;
+  for (k in lab.flags) if (lab.flags[k]) flags[k] = true;
+  out.flags = flags;
+  out.coRisk = FLAGS.filter(function (f) { return f.g === 'corisk' && flags[f.id]; }).map(function (f) { return f.id; });
+  if (gaW < RULES.TABLE_FIRST_WEEK) out.warnings.push('อายุครรภ์น้อยกว่า 4 สัปดาห์ อยู่นอกช่วงตาราง Excel');
+  if (gaW > RULES.TABLE_LAST_WEEK) out.warnings.push('อายุครรภ์เกิน 42 สัปดาห์ อยู่นอกช่วงตาราง Excel');
+  if (inp.first == null) { out.needFirst = true; return out; }
+  out.first = !!inp.first;
+  var anc = ancAppointment(gaDays);
+  out.apptAnc = anc;
+  if (anc.weeks != null) { out.ancDay = inp.examDay + anc.weeks * 7; out.ancGaDays = gaDays + anc.weeks * 7; out.ancVisits = visitsAt(weekOf(out.ancGaDays)); }
+  if (out.first) {
+    var rs = resultsAppointment(gaDays);
+    out.apptResults = rs;
+    out.resultsDayMin = inp.examDay + rs.minWeeks * 7; out.resultsDayMax = inp.examDay + rs.maxWeeks * 7;
+  }
+  var nextW = anc.weeks != null ? weekOf(out.ancGaDays) : gaW;
+  out.nextW = nextW;
+  if (out.first && gaDays > RULES.LATE_ANC_DAYS) out.warnings.push('Late ANC: ฝากครรภ์ครั้งแรกเมื่ออายุครรภ์เกิน 16 สัปดาห์ นัดฟังผล Lab 1 สัปดาห์ และดูรายการที่เลยช่วงด้านล่าง');
+  else if (out.first && gaW >= 13) out.info.push('มาฝากครรภ์ครั้งแรกหลัง 12 สัปดาห์ WHO แนะนำให้มาครั้งแรกภายใน 12 สัปดาห์');
+  var ctx = { gaW: gaW, first: out.first, flags: flags, coRisk: out.coRisk, nextW: nextW, dt: inp.dt || 'unknown' };
+  ITEMS.forEach(function (it) {
+    if (it.parent || it.retired) return;
+    var st = itemState(it, ctx);
+    if (st.skip && (!it.cond || flags[it.cond])) out.skip.push({ item: it, from: st.skip.from, to: st.skip.to });
+    if (st.kind === 'none') return;
+    st.item = it;
+    out.lists[st.kind].push(st);
+  });
+  if (!out.coRisk.length && gaW >= RULES.NST_START_CORISK && gaW < RULES.NST_START_LOWRISK) {
+    var nst = ITEMS.filter(function (i) { return i.special === 'nst'; })[0];
+    out.lists.ifthen.push({ kind: 'ifthen', item: nst, condKey: 'corisk', reasons: ['กลุ่มเสี่ยงร่วม เริ่ม 28 wk'], notes: [] });
+  }
+  return out;
+}
+</script>
+
+<script id="anc-ui">
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var SPAN = RULES.TABLE_LAST_WEEK + 1 - RULES.TABLE_FIRST_WEEK;
+  var pct = function (w) { return Math.max(0, Math.min(100, (w - RULES.TABLE_FIRST_WEEK) / SPAN * 100)); };
+  var LABEL_W = 300, WEEK_W = 26;
+  var itemById = {}; ITEMS.forEach(function (i) { itemById[i.id] = i; });
+  var catById = {}; CATS.forEach(function (c) { catById[c.id] = c; });
+  var lastOut = null;
+
+  function blankLabs() { return { gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
+  function blankState() {
+    var t = todayDayNum();
+    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), done: {} };
+  }
+  function exampleState() {
+    var s = blankState(), t = todayDayNum();
+    s.example = true; s.lmpStr = fmtShortBE(t - 160); s.first = true; s.flags = { prevCS: true };
+    return s;
+  }
+  /* เริ่มด้วยเคสตัวอย่างทุกครั้งที่เปิด ไม่จำข้อมูลข้ามการเปิดหน้า เพื่อให้เครื่องที่ใช้ร่วมกันเริ่มจากจุดเดียวกัน */
+  var state = exampleState();
+
+  function markEdited() { if (state.example) state.edited = true; }
+
+  /* ---------- สร้างส่วนที่คงที่ ---------- */
+  function buildFlags() {
+    ['corisk', 'risk', 'hx', 'lab'].forEach(function (g) {
+      $('#flags-' + g).innerHTML = FLAGS.filter(function (f) { return f.g === g; }).map(function (f) {
+        return '<div><label class="check" for="f-' + f.id + '"><input type="checkbox" id="f-' + f.id + '" data-flag="' + f.id + '"><span>' + esc(f.label) +
+          '<span class="from-lab" id="fl-' + f.id + '" hidden>จากผล Lab</span></span></label>' + (f.crit ? critHTML(f.crit) : '') + '</div>';
+      }).join('');
+    });
+  }
+  function critHTML(key) {
+    var c = CRITERIA[key], h = '';
+    var list = function (arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    if (c.national) {
+      h += '<p class="is-used">เกณฑ์ที่แอปใช้ตอนนี้: แนวทางระดับชาติแทน CNPG ชั่วคราว (ยืนยัน 23 พ.ย. 2569)</p>';
+      h += '<p>' + esc(c.national.intro) + '</p>' + list(c.national.items);
+      if (c.national.intro2) h += '<p>' + esc(c.national.intro2) + '</p>' + list(c.national.items2);
+      h += '<p class="muted">ที่มา: ' + esc(REFS[c.national.src].short) + '</p>';
+    }
+    if (c.decided) {
+      h += '<p class="is-used">เกณฑ์ที่แอปใช้ตอนนี้: ' + esc(c.decided.text) + ' (' + esc(c.decided.note) + ')</p>';
+      (c.refs || []).forEach(function (r) { h += '<p>' + esc(r.text) + ' <span class="muted">' + esc(REFS[r.src].short) + '</span></p>'; });
+      if (c.score) h += '<p>' + esc(c.score.text) + ' <span class="muted">' + c.score.srcs.map(function (k) { return esc(REFS[k].short); }).join(', ') + '</span></p>';
+    }
+    return '<details class="crit"><summary>ดูเกณฑ์</summary><div class="crit-body">' + h + '</div></details>';
+  }
+
+  function buildRuler() {
+    var lanes = { a: '', b: '' };
+    VISITS.forEach(function (v) {
+      v.spans.forEach(function (s, i) {
+        var left = pct(s.from), width = pct(s.to + 1) - left;
+        lanes[v.n % 2 ? 'a' : 'b'] += '<div class="band b-' + v.band + (i > 0 ? ' is-ext' : '') + '" style="left:' + left + '%;width:' + width + '%" title="นัดครั้งที่ ' + v.n + ' GA ' + s.from + '-' + s.to + ' wk">' + (i === 0 ? v.n : '') + '</div>';
+      });
+    });
+    var labels = '';
+    for (var w = 4; w <= 40; w += 4) labels += '<span class="tick-label" style="left:' + pct(w) + '%">' + w + '</span>';
+    var tri = '<div class="tri-strip"><span style="left:0;width:' + pct(14) + '%">ไตรมาส 1</span><span style="left:' + pct(14) + '%;width:' + (pct(28) - pct(14)) + '%">ไตรมาส 2</span><span style="left:' + pct(28) + '%;width:' + (100 - pct(28)) + '%">ไตรมาส 3</span></div>';
+    $('#ruler').innerHTML = '<div class="lane lane-a">' + lanes.a + '</div><div class="lane lane-b">' + lanes.b + '</div><div class="axis"></div><div class="tick-labels">' + labels + '</div>' + tri +
+      '<div class="nextrange is-res" id="resRange" hidden><span>ฟังผล</span></div><div class="nextrange" id="nextRange" hidden><span>นัด ANC</span></div><div class="needle" id="needle" hidden><span>วันนี้</span></div>';
+  }
+
+  function rowCells(spans) {
+    var sorted = spans.slice().sort(function (a, b) { return a.from - b.from; }), w = RULES.TABLE_FIRST_WEEK, h = '';
+    sorted.forEach(function (sp) {
+      if (sp.from > w) h += '<td colspan="' + (sp.from - w) + '"></td>';
+      h += '<td colspan="' + (sp.to - sp.from + 1) + '" class="cell b-' + sp.band + '" title="GA ' + sp.from + '-' + sp.to + ' wk">' + esc(sp.label || '') + '</td>';
+      w = sp.to + 1;
+    });
+    if (w <= RULES.TABLE_LAST_WEEK) h += '<td colspan="' + (RULES.TABLE_LAST_WEEK + 1 - w) + '"></td>';
+    return h;
+  }
+  function detailBody(it) {
+    var p = [];
+    if (it.note) p.push('<p><span class="lbl">หมายเหตุใน Excel:</span> ' + esc(it.note).replace(/\n/g, '<br>') + '</p>');
+    (it.children || []).forEach(function (id) { var c = itemById[id]; if (c.note) p.push('<p><span class="lbl">' + esc(c.name) + ':</span> ' + esc(c.note) + '</p>'); });
+    if (it.decision) p.push('<p><span class="lbl">การตัดสินใจ:</span> ' + esc(it.decision) + '</p>');
+    if (it.hint) p.push('<p>' + esc(it.hint) + '</p>');
+    (it.why || []).forEach(function (w) { p.push('<p class="why' + (w.flag ? ' is-flag' : '') + '"><span class="lbl">หลักการ:</span> ' + esc(w.text) + ' <a class="src" href="#sources" data-goto="sources">' + esc(REFS[w.src].short) + '</a></p>'); });
+    if (it.crit) p.push('<p><span class="lbl">เกณฑ์กลุ่มเสี่ยงที่ใช้:</span> ' + esc(CRITERIA[it.crit].summary) + ' ดูรายละเอียดที่ปุ่ม "ดูเกณฑ์" ในแถบซ้าย</p>');
+    return p.join('');
+  }
+  function tlRow(it, kind) {
+    var hasMore = !!(it.note || it.decision || it.hint || (it.why && it.why.length) || it.crit || (it.children && it.children.some(function (id) { return itemById[id].note; })));
+    var tags = '';
+    if (it.cond) tags += '<span class="ttag">ตามเงื่อนไข</span>';
+    if (it.optional) tags += '<span class="ttag">ทางเลือก</span>';
+    if (it.every) tags += '<span class="ttag">ทุกครั้ง</span>';
+    var inner = '<span class="rname" title="' + esc(it.name) + '">' + esc(it.name) + '</span>' + tags;
+    var label = hasMore
+      ? '<button type="button" class="rowbtn" data-row="' + it.id + '" aria-expanded="false" aria-controls="d-' + it.id + '">' + inner + '<span class="rmore" aria-hidden="true">i</span></button>'
+      : '<span class="rowbtn">' + inner + '</span>';
+    var html = '<tr class="tl-row k-' + kind + '" data-id="' + it.id + '"><th scope="row" class="rowh">' + label + '</th>' + rowCells(it.spans) + '</tr>';
+    if (hasMore) html += '<tr class="tl-detail" id="d-' + it.id + '" hidden><td colspan="40"><div class="tl-detail-in">' + detailBody(it) + '<p class="rowref">Excel แถว ' + it.row + '</p></div></td></tr>';
+    return html;
+  }
+  function buildTimeline() {
+    var head = '<tr><th class="corner" rowspan="2" scope="col">กิจกรรม \\ GA (สัปดาห์)</th><th class="tri" colspan="10" scope="colgroup">ไตรมาส 1</th><th class="tri" colspan="14" scope="colgroup">ไตรมาส 2</th><th class="tri" colspan="15" scope="colgroup">ไตรมาส 3</th></tr><tr>';
+    for (var w = RULES.TABLE_FIRST_WEEK; w <= RULES.TABLE_LAST_WEEK; w++) head += '<th class="wk" scope="col" data-wk="' + w + '">' + w + '</th>';
+    head += '</tr>';
+    var catRow = function (t) { return '<tr class="cat-row"><th colspan="40" scope="colgroup"><span>' + esc(t) + '</span></th></tr>'; };
+    var subRow = function (t) { return '<tr class="sub-row"><th scope="row" class="rowh sub">' + esc(t) + '</th><td colspan="39"></td></tr>'; };
+    var body = catRow('ฝากครรภ์คุณภาพอย่างน้อย 8 ครั้ง');
+    VISITS.forEach(function (v) {
+      body += tlRow({ id: 'v' + v.n, row: v.row, name: 'ครั้งที่ ' + v.n, note: v.note, why: v.n === 1 ? WHY_ANC : null,
+        spans: v.spans.map(function (s, i) { return { from: s.from, to: s.to, band: v.band, label: i === 0 && v.label ? v.label : '' }; }) }, 'visit');
+    });
+    body += tlRow({ id: 'appt', row: APPT.row, name: 'หลักการนัดหมาย', spans: APPT.spans.map(function (s) { return { from: s.from, to: s.to, band: 'appt', label: s.label }; }) }, 'appt');
+    CATS.forEach(function (c) {
+      body += catRow(c.head);
+      if (c.sub) body += subRow(c.sub);
+      ITEMS.forEach(function (it) {
+        if (it.cat !== c.id || it.derived || it.retired) return;
+        if (it.groupHead) body += subRow(it.groupHead);
+        body += tlRow(it, 'item');
+      });
+    });
+    var cols = '<colgroup><col style="width:' + LABEL_W + 'px">';
+    for (var i = 0; i < SPAN; i++) cols += '<col style="width:' + WEEK_W + 'px">';
+    cols += '</colgroup>';
+    $('#tlTable').innerHTML = cols + '<thead>' + head + '</thead><tbody>' + body + '</tbody>';
+    $('#legend').innerHTML = BANDS.map(function (b) { return '<span><i class="b-' + b.key + '"></i>' + esc(b.text) + '</span>'; }).join('');
+  }
+
+  function buildSources() {
+    var h = '';
+    h += '<section><h2>เครื่องมือนี้คืออะไร</h2><p>เว็บแอปช่วยสอนและช่วยตัดสินใจสำหรับแพทย์ใช้ทุนและนิสิตแพทย์ แปลงตาราง ANC timeline 2568 ของโรงพยาบาลพิจิตรให้เป็นรายการที่ต้องทำตามอายุครรภ์และภาวะของผู้มาฝากครรภ์ ทุกช่วงอายุครรภ์และทุกเกณฑ์อ้างถึงแถวใน Excel ส่วนคำอธิบายหลักการอ้างแหล่งระดับชาติที่เปิดอ่านได้จริง</p></section>';
+    h += '<section><h2>การตัดสินใจที่ยืนยันแล้ว (22 และ 23 พ.ย. 2569)</h2><ul>' + DECISIONS.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></section>';
+    h += '<section><h2>จุดที่ตีความจาก Excel: รอผู้ตรวจสอบยืนยัน</h2><ol>' + REVIEW.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></section>';
+    h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul>' +
+      '<p class="note">ใช้แทน CNPG NUR-02-008/009 ชั่วคราว (ยืนยัน 23 พ.ย. 2569) เมื่อได้ CNPG ควรเทียบอีกครั้ง</p><p class="note">' + esc(CRITERIA.ptb.score.text) + ' (Honest 2004, Cochrane 2015)</p></section>';
+    h += '<section><h2>เอกสารอ้างอิงที่ระบุใน Excel</h2><ol>' + EXCEL_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol><p class="note">' + esc(REFS.excel.full) + '</p></section>';
+    h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'honest', 'cochrane', 'rtcog'].map(function (k) {
+      var r = REFS[k];
+      return '<li>' + esc(r.full) + ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
+    }).join('') + '</ol></section>';
+    h += '<section><h2>ข้อจำกัด</h2><ul><li>ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และยังไม่ผ่านการตรวจสอบความถูกต้องทางคลินิก</li><li>ครอบคลุมเฉพาะกิจกรรมในตาราง Excel ไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แนวทางระดับชาติแทน CNPG ของโรงพยาบาลชั่วคราว</li><li>ไม่เก็บข้อมูล ทุกอย่างหายเมื่อรีเฟรช อย่ากรอกชื่อหรือ HN</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
+    $('#sourcesBody').innerHTML = h;
+  }
+
+  /* ---------- อ่านค่าและวาด ---------- */
+  function buildInput() {
+    var exam = parseDateInput(state.examStr), lmp = parseDateInput(state.lmpStr), edc = parseDateInput(state.edcStr);
+    var gw = state.gaW === '' ? null : Number(state.gaW), gd = state.gaD === '' ? 0 : Number(state.gaD);
+    var gaOk = gw != null && Math.floor(gw) === gw && gw >= 0 && gw <= 45 && Math.floor(gd) === gd && gd >= 0 && gd <= 6;
+    return {
+      parsed: { exam: exam, lmp: lmp, edc: edc, gaOk: gaOk, gaEntered: state.gaW !== '' || state.gaD !== '' },
+      input: { examDay: exam.day == null ? null : exam.day, mode: state.mode, lmpDay: lmp.day == null ? null : lmp.day, edcDay: edc.day == null ? null : edc.day,
+        gaWeeks: gaOk ? gw : null, gaDaysPart: gaOk ? gd : 0, first: state.first, flags: state.flags, dt: state.dt, labs: state.labs }
+    };
+  }
+  function setHint(el, p, empty) {
+    if (p.empty) { el.className = 'hint'; el.textContent = empty || ''; return; }
+    if (p.error) { el.className = 'hint is-error'; el.textContent = p.error; return; }
+    el.className = 'hint is-ok'; el.textContent = fmtThai(p.day) + ' (ค.ศ. ' + ymdFromDayNum(p.day).y + ')';
+  }
+  function renderHints(b) {
+    setHint($('#examHint'), b.parsed.exam, 'กรอกวันที่ตรวจ');
+    setHint($('#lmpHint'), b.parsed.lmp, 'พิมพ์ปี พ.ศ. หรือ ค.ศ. ก็ได้');
+    setHint($('#edcHint'), b.parsed.edc, 'พิมพ์ปี พ.ศ. หรือ ค.ศ. ก็ได้');
+    var gh = $('#gaHint');
+    if (!b.parsed.gaEntered) { gh.className = 'hint'; gh.textContent = ''; }
+    else if (!b.parsed.gaOk) { gh.className = 'hint is-error'; gh.textContent = 'สัปดาห์ 0-45 และวัน 0-6'; }
+    else { gh.className = 'hint is-ok'; gh.textContent = ''; }
+  }
+
+  function renderHero(out, b) {
+    var big = $('#gaBig'), needle = $('#needle'), nr = $('#nextRange'), rr = $('#resRange');
+    $('#factRes').hidden = !(out.ok && out.first && out.apptResults);
+    if (!out.ok) {
+      big.innerHTML = '--<small>สัปดาห์</small>';
+      $('#gaSub').textContent = out.errors.length ? out.errors[0] : 'กรอก LMP, EDC หรืออายุครรภ์ในแถบซ้าย';
+      ['#fEdc', '#fTri', '#fVisit', '#fNext'].forEach(function (s) { $(s).textContent = '-'; });
+      $('#fNextSub').textContent = '';
+      needle.hidden = true; nr.hidden = true; rr.hidden = true;
+      return;
+    }
+    big.innerHTML = out.gaW + '<span class="plus">+' + out.gaD + '</span><small>สัปดาห์</small>';
+    var basis = b.input.mode === 'lmp' ? 'คำนวณจาก LMP ' + fmtThai(b.input.lmpDay) : (b.input.mode === 'edc' ? 'คำนวณจาก EDC ' + fmtThai(b.input.edcDay) : 'ระบุอายุครรภ์ ณ วันที่ตรวจ');
+    $('#gaSub').textContent = basis + ' วันที่ตรวจ ' + fmtThai(b.input.examDay);
+    $('#fEdc').textContent = fmtThai(out.edc);
+    $('#fTri').textContent = 'ไตรมาส ' + out.trimester;
+    $('#fVisit').textContent = out.visits.length ? 'ครั้งที่ ' + out.visits.join(' หรือ ') : 'นอกช่วงตาราง';
+    if (out.needFirst) { $('#fNext').textContent = 'เลือกประเภทการมา'; $('#fNextSub').textContent = ''; }
+    else if (out.apptAnc.weeks != null) {
+      $('#fNext').textContent = fmtThai(out.ancDay);
+      $('#fNextSub').textContent = 'อีก ' + out.apptAnc.weeks + ' สัปดาห์ ที่ GA ' + gaText(out.ancGaDays);
+    } else { $('#fNext').textContent = out.apptAnc.text; $('#fNextSub').textContent = ''; }
+    if (out.first && out.apptResults) {
+      $('#fRes').textContent = rangeText(out.resultsDayMin, out.resultsDayMax);
+      $('#fResSub').textContent = out.apptResults.minWeeks === out.apptResults.maxWeeks ? 'อีก ' + out.apptResults.maxWeeks + ' สัปดาห์ (late ANC)' : 'อีก 2-4 สัปดาห์';
+    }
+    var x = pct(out.gaDays / 7), rx = null;
+    needle.hidden = false; needle.style.left = x + '%';
+    needle.classList.toggle('lbl-right', x < 9);
+    if (!out.needFirst && out.first && out.apptResults) {
+      rx = pct((out.gaDays + out.apptResults.minWeeks * 7) / 7);
+      var rz = pct((out.gaDays + out.apptResults.maxWeeks * 7) / 7);
+      rr.hidden = false; rr.style.left = rx + '%'; rr.style.width = Math.max(0, rz - rx) + '%';
+      rr.classList.toggle('lbl-hide', rx - x < 6 || rx > 92);
+    } else rr.hidden = true;
+    if (!out.needFirst && out.apptAnc.weeks != null) {
+      var a = pct(out.ancGaDays / 7);
+      nr.hidden = false; nr.style.left = a + '%'; nr.style.width = '0%';
+      nr.classList.toggle('lbl-hide', a - x < 6 || a > 92 || (rx != null && !rr.classList.contains('lbl-hide') && a - rx < 6));
+    } else nr.hidden = true;
+  }
+
+  function gaText(days) { return weekOf(days) + '+' + (days % 7); }
+  function rangeText(a, b) { return a === b ? fmtThai(a) : fmtThai(a) + ' ถึง ' + fmtThai(b); }
+
+  function renderFlags(lab) {
+    var counts = {};
+    FLAGS.forEach(function (f) { if (state.flags[f.id] || lab.flags[f.id]) counts[f.g] = (counts[f.g] || 0) + 1; });
+    ['corisk', 'risk', 'hx', 'lab'].forEach(function (g) { $('#gc-' + g).textContent = counts[g] ? String(counts[g]) : ''; });
+    FLAGS.forEach(function (f) {
+      var cb = $('#f-' + f.id); if (!cb) return;
+      var fromLab = !!lab.flags[f.id];
+      cb.checked = !!state.flags[f.id] || fromLab;
+      cb.disabled = fromLab;
+      $('#fl-' + f.id).hidden = !fromLab;
+    });
+  }
+
+  function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
+  function rowRef(it) { return it.derived ? 'จากหมายเหตุ Excel แถว ' + it.fromRow : 'Excel แถว ' + it.row; }
+  function winText(e) {
+    var w = (e.wins || []).map(function (s) { return s.from + '-' + s.to + ' wk'; });
+    if (e.pastFirst) w.unshift('ฝากครรภ์ครั้งแรก');
+    return w.join(', ');
+  }
+  function moreHTML(it) {
+    var b = detailBody(it);
+    return b ? '<details class="more"><summary>หมายเหตุและหลักการ</summary><div class="more-body">' + b + '</div></details>' : '';
+  }
+  function taskHTML(e, kind) {
+    var it = e.item, done = !!state.done[it.id], chips = [];
+    uniq(e.reasons || []).forEach(function (r) { chips.push('<span class="chip">' + esc(r) + '</span>'); });
+    if (kind === 'missed' || kind === 'verify') { var wt = winText(e); if (wt) chips.push('<span class="chip">' + esc(wt) + '</span>'); }
+    if (kind === 'soon') chips.push('<span class="chip chip-soon">เริ่ม ' + e.from + ' wk</span>');
+    if (it.cond) chips.push('<span class="chip chip-cond">ตามเงื่อนไข: ' + esc(flagLabel(it.cond)) + '</span>');
+    if (it.optional) chips.push('<span class="chip chip-opt">ทางเลือก</span>');
+    if (it.downOption) chips.push('<span class="chip">วิธีคัดกรองดาวน์ซินโดรม</span>');
+    var notes = (e.notes || []).map(function (n) { return '<p class="tnote' + (n.t === 'alert' ? ' is-alert' : '') + '">' + esc(n.s) + '</p>'; }).join('');
+    var kids = it.children ? '<p class="kids">' + it.children.map(function (id) { return esc(itemById[id].name); }).join(', ') + '</p>' : '';
+    var verb = kind === 'verify' ? 'ตรวจแล้ว' : 'ทำแล้ว';
+    return '<li class="task k-' + kind + (done ? ' is-done' : '') + '">' +
+      '<input type="checkbox" class="tcheck" data-done="' + it.id + '"' + (done ? ' checked' : '') + ' aria-label="' + verb + ': ' + esc(it.name) + '">' +
+      '<div class="task-body"><div class="task-title">' + (it.group ? '<span class="tgroup">' + esc(it.group) + '</span>' : '') + esc(it.name) + '</div>' + kids +
+      '<div class="task-meta">' + chips.join('') + '<span class="rowref">' + esc(rowRef(it)) + '</span></div>' + notes + moreHTML(it) + '</div></li>';
+  }
+  function groupByCat(list) {
+    var groups = [];
+    CATS.forEach(function (c) {
+      var arr = list.filter(function (e) { return e.item.cat === c.id; });
+      if (arr.length) groups.push([c, arr]);
+    });
+    return groups;
+  }
+  function section(id, title, count, inner, lead) {
+    return '<section class="sec" id="sec-' + id + '"><div class="sec-head"><h2>' + esc(title) + '</h2><span class="count">' + count + ' รายการ</span></div>' + (lead ? '<p class="sec-lead">' + esc(lead) + '</p>' : '') + inner + '</section>';
+  }
+  function ifthenHTML(list) {
+    var keys = [], groups = {};
+    list.forEach(function (e) { var k = e.condKey || e.item.cond; if (!groups[k]) { groups[k] = []; keys.push(k); } groups[k].push(e); });
+    return '<ul class="ifthen-list">' + keys.map(function (k) {
+      var label = k === 'corisk' ? 'เป็นกลุ่มเสี่ยงร่วม (twins, overt DM, GDM, CHT, IUGR, โรคประจำตัวรุนแรง)' : flagLabel(k);
+      var btn = k === 'corisk' ? '<span class="muted" style="font-size:.875rem">ติ๊กภาวะในแถบซ้าย</span>' : '<button type="button" class="btn btn-small" data-setflag="' + k + '">มีภาวะนี้</button>';
+      return '<li class="ifthen"><div class="ifthen-head"><span>ถ้า<b> ' + esc(label) + '</b></span>' + btn + '</div><ul class="ifthen-items">' +
+        groups[k].map(function (e) { return '<li>' + esc(e.item.name) + ' <span class="chip">' + esc(uniq(e.reasons || []).join(', ')) + '</span></li>'; }).join('') + '</ul></li>';
+    }).join('') + '</ul>';
+  }
+
+  function apptHTML(out) {
+    var rows = '';
+    if (out.first && out.apptResults) {
+      rows += '<li class="appt is-res"><div class="appt-what">นัดฟังผล Lab</div><div class="appt-when">' + esc(rangeText(out.resultsDayMin, out.resultsDayMax)) +
+        '<span class="appt-ga">GA ' + esc(gaText(out.gaDays + out.apptResults.minWeeks * 7)) + (out.apptResults.minWeeks === out.apptResults.maxWeeks ? '' : ' ถึง ' + esc(gaText(out.gaDays + out.apptResults.maxWeeks * 7))) + '</span></div>' +
+        '<div class="appt-why">' + esc(out.apptResults.text) + ' <span class="rowref">Excel แถว 3</span></div></li>';
+    }
+    var a = out.apptAnc;
+    if (a.weeks != null) {
+      rows += '<li class="appt is-anc"><div class="appt-what">นัด ANC ครั้งถัดไป</div><div class="appt-when">' + esc(fmtThai(out.ancDay)) +
+        '<span class="appt-ga">GA ' + esc(gaText(out.ancGaDays)) + (out.ancVisits && out.ancVisits.length ? ' ตรงกับช่วงนัดครั้งที่ ' + esc(out.ancVisits.join(' หรือ ')) : '') + '</span></div>' +
+        '<div class="appt-why">' + esc(a.text) + ' <span class="rowref">Excel แถว 11</span></div></li>';
+    } else {
+      rows += '<li class="appt is-anc"><div class="appt-what">นัด ANC ครั้งถัดไป</div><div class="appt-when">' + esc(a.text) + '</div><div class="appt-why"><span class="rowref">Excel แถว ' + a.row + '</span></div></li>';
+    }
+    return '<section class="sec" id="sec-appt"><div class="sec-head"><h2>การนัดหมาย</h2></div><ul class="appts">' + rows + '</ul>' +
+      '<p class="sec-lead appt-rule">หลักการนัด ANC (Excel แถว 11): GA ไม่เกิน 27 wk นัดทุก 4 สัปดาห์ GA 28-36 wk ทุก 2 สัปดาห์ ตั้งแต่ 37 wk ทุกสัปดาห์ นับจากวันที่ตรวจ</p></section>';
+  }
+
+  function renderTodo(out) {
+    var el = $('#todoBody');
+    if (!out.ok) {
+      el.innerHTML = out.errors.length
+        ? '<div class="empty is-error"><p class="empty-title">ตรวจสอบวันที่อีกครั้ง</p><p>' + out.errors.map(esc).join('<br>') + '</p></div>'
+        : '<div class="empty"><p class="empty-title">กรอกข้อมูลการตั้งครรภ์เพื่อเริ่ม</p><p>ใส่ LMP, EDC หรืออายุครรภ์ ณ วันที่ตรวจ ในแถบซ้าย แล้วเลือกว่าเป็นการฝากครรภ์ครั้งแรกหรือมาตามนัด แอปจะบอกว่าวันนี้ต้องทำอะไรตามตาราง ANC timeline 2568</p></div>';
+      return;
+    }
+    if (out.needFirst) {
+      el.innerHTML = '<div class="empty"><p class="empty-title">วันนี้เป็นการฝากครรภ์ครั้งแรกหรือไม่</p><p>ชุดกิจกรรมของการฝากครรภ์ครั้งแรกต่างจากการมาตามนัด</p><div class="empty-actions"><button class="btn btn-primary" type="button" data-setfirst="1">ฝากครรภ์ครั้งแรก</button><button class="btn" type="button" data-setfirst="0">มาตามนัด</button></div></div>';
+      return;
+    }
+    var L = out.lists, h = '';
+    out.warnings.forEach(function (w) { h += '<div class="banner is-warn">' + esc(w) + '</div>'; });
+    out.info.forEach(function (w) { h += '<div class="banner">' + esc(w) + '</div>'; });
+    out.skip.forEach(function (s) { h += '<div class="banner is-warn"><b>' + esc(s.item.name) + '</b> ช่วง ' + s.from + '-' + s.to + ' wk จะหมดก่อนนัด ANC ครั้งถัดไป</div>'; });
+    h += '<div class="todo-tools no-print"><button class="btn" type="button" data-action="copy">คัดลอกสรุปไปวางในเวชระเบียน</button><span class="hint" id="copyMsg" role="status"></span></div><textarea id="copyFallback" class="copy-fallback no-print" hidden readonly aria-label="ข้อความสรุปสำหรับคัดลอก"></textarea>';
+    var dueInner = groupByCat(L.due).map(function (g) {
+      return '<div class="cat"><h3>' + esc(g[0].name) + '<span class="count">' + g[1].length + '</span></h3><ul class="tasks">' + g[1].map(function (e) { return taskHTML(e, 'due'); }).join('') + '</ul></div>';
+    }).join('') || '<p class="muted">ไม่มีรายการตามตาราง ณ อายุครรภ์นี้</p>';
+    h += section('due', 'ต้องทำวันนี้', L.due.length, dueInner);
+    if (L.ifthen.length) {
+      var nGroups = uniq(L.ifthen.map(function (e) { return e.condKey || e.item.cond; })).length;
+      h += '<section class="sec" id="sec-ifthen"><div class="sec-head"><h2>ถ้ามีภาวะเหล่านี้ ต้องทำเพิ่มวันนี้</h2><span class="count">' + nGroups + ' ภาวะ</span></div><p class="sec-lead">ทบทวนว่าผู้มาฝากครรภ์มีภาวะใดหรือไม่ ถ้ามีให้กด "มีภาวะนี้" รายการจะย้ายขึ้นไปอยู่ในสิ่งที่ต้องทำ</p>' + ifthenHTML(L.ifthen) + '</section>';
+    }
+    h += apptHTML(out);
+    h += section('soon', 'เตรียมไว้สำหรับนัด ANC ครั้งถัดไป', L.soon.length,
+      L.soon.length ? '<ul class="tasks">' + L.soon.map(function (e) { return taskHTML(e, 'soon'); }).join('') + '</ul>' : '<p class="muted">ไม่มีรายการใหม่ที่เริ่มก่อนนัด ANC ครั้งถัดไป</p>',
+      out.apptAnc.weeks != null ? 'รายการที่จะถึงช่วงเวลาภายในวันนัด ANC ครั้งถัดไป (GA ' + gaText(out.ancGaDays) + ')' : '');
+    if (out.first) {
+      if (L.missed.length) h += section('missed', 'เลยช่วงตามตาราง', L.missed.length, '<ul class="tasks">' + L.missed.map(function (e) { return taskHTML(e, 'missed'); }).join('') + '</ul>',
+        'มาฝากครรภ์ครั้งแรกช้ากว่าช่วงของรายการเหล่านี้ พิจารณาร่วมกับแพทย์ผู้ดูแลว่ายังทำได้หรือไม่');
+    } else if (L.verify.length) {
+      h += '<details class="sec-verify" id="sec-verify"><summary><h2>ควรทำไปแล้ว ตรวจในสมุดฝากครรภ์ว่าครบ</h2><span class="count">' + L.verify.length + ' รายการ</span></summary>' +
+        groupByCat(L.verify).map(function (g) { return '<div class="cat"><h3>' + esc(g[0].name) + '<span class="count">' + g[1].length + '</span></h3><ul class="tasks">' + g[1].map(function (e) { return taskHTML(e, 'verify'); }).join('') + '</ul></div>'; }).join('') + '</details>';
+    }
+    var openVerify = $('#sec-verify') && $('#sec-verify').open;
+    el.innerHTML = h;
+    if (openVerify && $('#sec-verify')) $('#sec-verify').open = true;
+  }
+
+  function renderTimeline(out) {
+    var line = $('#tlToday');
+    if (out.ok && out.gaW >= RULES.TABLE_FIRST_WEEK && out.gaW <= RULES.TABLE_LAST_WEEK) {
+      line.hidden = false;
+      line.style.left = (LABEL_W + (out.gaDays / 7 - RULES.TABLE_FIRST_WEEK) * WEEK_W) + 'px';
+      $('#tlTodayLbl').textContent = 'วันนี้ ' + out.gaW + '+' + out.gaD;
+    } else line.hidden = true;
+    var due = {};
+    if (out.ok && out.lists) out.lists.due.forEach(function (e) { due[e.item.id] = 1; (e.item.children || []).forEach(function (c) { due[c] = 1; }); });
+    (out.visits || []).forEach(function (n) { due['v' + n] = 1; });
+    if (out.ok && out.apptAnc && out.apptAnc.kind === 'fu') due.appt = 1;
+    var fl = out.flags || state.flags;
+    $$('#tlTable tr.tl-row').forEach(function (tr) {
+      var it = itemById[tr.getAttribute('data-id')];
+      tr.classList.toggle('is-due', !!due[tr.getAttribute('data-id')]);
+      tr.classList.toggle('cond-off', !!(it && it.cond && !fl[it.cond]));
+    });
+    $$('#tlTable th.wk').forEach(function (th) { th.classList.toggle('is-now', !!out.ok && +th.getAttribute('data-wk') === out.gaW); });
+  }
+  function scrollTimelineToToday() {
+    var sc = $('#tlScroll'), line = $('#tlToday');
+    if (!sc || line.hidden) return;
+    var x = parseFloat(line.style.left) || 0;
+    sc.scrollLeft = Math.max(0, x - LABEL_W - sc.clientWidth * 0.25);
+  }
+
+  function setRes(id, r, empty) {
+    var el = $(id);
+    if (!r) { el.className = 'result is-empty'; el.textContent = empty; return; }
+    var cls = r.status === 'abn' ? 'is-abn' : (r.status === 'pending' ? 'is-pending' : 'is-ok');
+    var tag = r.status === 'abn' ? 'ผิดปกติ' : (r.status === 'pending' ? 'รอข้อมูล' : 'ปกติ');
+    el.className = 'result ' + cls;
+    el.innerHTML = '<span class="rtag">' + tag + '</span>' + esc(r.text);
+  }
+  function renderLabs(lab) {
+    setRes('#res-anemia', lab.res.anemia, 'กรอก Hct หรือ Hb');
+    setRes('#res-thal', lab.res.thal, 'กรอก MCV, DCIP หรือ Hct ของภรรยา');
+    setRes('#res-gct', lab.res.gct, 'กรอกค่า 50 g-GCT');
+    setRes('#res-ogtt', lab.res.ogtt, 'กรอกค่า OGTT ที่มี');
+    setRes('#res-rh', lab.res.rh, 'เลือก Rh ของภรรยา');
+    setRes('#res-nipt', lab.res.nipt, 'เลือกผล NIPT ถ้ามี');
+    setRes('#res-syph', lab.res.syph, 'เลือกผล ถ้ามี');
+    var abn = (lab.res.ogtt && lab.res.ogtt.abnKeys) || [];
+    ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
+  }
+
+  function syncInputs() {
+    $('#examDate').value = state.examStr; $('#lmp').value = state.lmpStr; $('#edc').value = state.edcStr;
+    $('#gaW').value = state.gaW; $('#gaD').value = state.gaD;
+    $$('[data-mode]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === state.mode)); });
+    $$('[data-modepanel]').forEach(function (p) { p.hidden = p.getAttribute('data-modepanel') !== state.mode; });
+    $$('[data-first]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.first != null && String(+state.first) === b.getAttribute('data-first'))); });
+    $$('input[name="dt"]').forEach(function (r) { r.checked = r.value === state.dt; });
+    $$('[data-lab]').forEach(function (i) { i.value = state.labs[i.getAttribute('data-lab')]; });
+    $$('[data-labtoggle]').forEach(function (b) { b.setAttribute('aria-pressed', String(state.labs[b.getAttribute('data-labtoggle')] === b.getAttribute('data-val'))); });
+    $('#l-thalAtRisk').checked = !!state.labs.thalAtRisk;
+  }
+
+  function render() {
+    var b = buildInput();
+    var out = evaluate(b.input);
+    lastOut = { out: out, input: b.input };
+    var lab = out.lab || interpretLabs(state.labs, null);
+    renderHints(b);
+    renderHero(out, b);
+    renderFlags(lab);
+    renderTodo(out);
+    renderTimeline(out);
+    renderLabs(lab);
+    $('#segFirst').classList.toggle('is-required', state.first == null && out.ok);
+    var rib = $('#ribbon');
+    rib.hidden = !state.example;
+    $('#ribbonText').textContent = state.edited
+      ? 'ข้อมูลบางส่วนยังมาจากเคสตัวอย่าง เช่น ภาวะที่ติ๊กไว้ กด "เริ่มเคสใหม่" เพื่อล้างทั้งหมดก่อนใช้กับผู้ป่วยจริง'
+      : 'กำลังแสดงเคสตัวอย่าง: ฝากครรภ์ครั้งแรกที่ GA 22+6 wk เคยผ่าตัดคลอด';
+  }
+
+  /* ---------- สรุปสำหรับคัดลอก ---------- */
+  function summaryText() {
+    var o = lastOut.out, inp = lastOut.input, L = [];
+    if (!o.ok || o.needFirst) return '';
+    L.push('สรุปการฝากครรภ์ (ไม่มีข้อมูลระบุตัวผู้ป่วย)');
+    L.push('วันที่ตรวจ ' + fmtThai(inp.examDay) + ' | GA ' + o.gaW + '+' + o.gaD + ' wk | EDC ' + fmtThai(o.edc) + ' | ' + (o.first ? 'ฝากครรภ์ครั้งแรก' : 'มาตามนัด'));
+    var fl = FLAGS.filter(function (f) { return o.flags[f.id]; }).map(function (f) { return f.label; });
+    if (fl.length) L.push('ภาวะที่ติ๊ก: ' + fl.join(', '));
+    L.push(''); L.push('ต้องทำวันนี้:');
+    o.lists.due.forEach(function (e) { L.push((state.done[e.item.id] ? '[x] ' : '[ ] ') + e.item.name); });
+    if (o.lists.missed.length) { L.push(''); L.push('เลยช่วงตามตาราง:'); o.lists.missed.forEach(function (e) { L.push('- ' + e.item.name + ' (' + winText(e) + ')'); }); }
+    if (o.lists.soon.length) { L.push(''); L.push('เตรียมสำหรับนัด ANC ครั้งถัดไป:'); o.lists.soon.forEach(function (e) { L.push('- ' + e.item.name + ' (เริ่ม ' + e.from + ' wk)'); }); }
+    L.push('');
+    if (o.first && o.apptResults) L.push('นัดฟังผล Lab: ' + rangeText(o.resultsDayMin, o.resultsDayMax) + ' (' + o.apptResults.text + ')');
+    if (o.apptAnc.weeks != null) L.push('นัด ANC ครั้งถัดไป: ' + fmtThai(o.ancDay) + ' GA ' + gaText(o.ancGaDays) + ' (' + o.apptAnc.text + ')');
+    else L.push('นัด ANC ครั้งถัดไป: ' + o.apptAnc.text);
+    L.push('อ้างอิง ANC timeline 2568 รพ.พิจิตร | เครื่องมือช่วยตัดสินใจ ไม่ใช่การวินิจฉัย');
+    return L.join('\n');
+  }
+  function copySummary() {
+    var text = summaryText(), msg = $('#copyMsg'), fb = $('#copyFallback');
+    if (!text) return;
+    var fallback = function () { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); msg.textContent = 'คัดลอกอัตโนมัติไม่ได้ ข้อความถูกเลือกไว้แล้ว กด Ctrl+C'; };
+    try {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
+      navigator.clipboard.writeText(text).then(function () { fb.hidden = true; msg.textContent = 'คัดลอกแล้ว'; }, fallback);
+    } catch (err) { fallback(); }
+  }
+
+  /* ---------- แท็บ ---------- */
+  var TABS = ['todo', 'timeline', 'labs', 'sources'];
+  function selectTab(name, focus) {
+    if (TABS.indexOf(name) < 0) name = 'todo';
+    TABS.forEach(function (t) {
+      var on = t === name, b = $('#tab-' + t);
+      b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
+      $('#panel-' + t).hidden = !on;
+    });
+    if (focus) $('#tab-' + name).focus();
+    if (name === 'timeline') scrollTimelineToToday();
+    try { if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name); } catch (err) { /* frame อาจไม่ยอม */ }
+  }
+
+  /* ---------- เหตุการณ์ ---------- */
+  function wire() {
+    [['#examDate', 'examStr'], ['#lmp', 'lmpStr'], ['#edc', 'edcStr']].forEach(function (p) {
+      $(p[0]).addEventListener('input', function (e) { state[p[1]] = e.target.value; markEdited(); render(); });
+    });
+    $('#gaW').addEventListener('input', function (e) { state.gaW = e.target.value.trim(); markEdited(); render(); });
+    $('#gaD').addEventListener('input', function (e) { state.gaD = e.target.value.trim(); markEdited(); render(); });
+    $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); markEdited(); syncInputs(); render(); }); });
+    $$('[data-first]').forEach(function (b) { b.addEventListener('click', function () { state.first = b.getAttribute('data-first') === '1'; markEdited(); syncInputs(); render(); }); });
+    $('.rail').addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.matches('[data-flag]')) { state.flags[t.getAttribute('data-flag')] = t.checked; markEdited(); render(); }
+      else if (t.name === 'dt') { state.dt = t.value; markEdited(); render(); }
+    });
+    $$('[data-lab]').forEach(function (i) { i.addEventListener('input', function () { state.labs[i.getAttribute('data-lab')] = i.value.trim(); markEdited(); render(); }); });
+    $$('[data-labtoggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-labtoggle'), v = b.getAttribute('data-val');
+        state.labs[k] = state.labs[k] === v ? '' : v; markEdited(); syncInputs(); render();
+      });
+    });
+    $('#l-thalAtRisk').addEventListener('change', function (e) { state.labs.thalAtRisk = e.target.checked; markEdited(); render(); });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-action],[data-setfirst],[data-setflag],[data-goto],[data-row]');
+      if (!t) return;
+      if (t.hasAttribute('data-action')) {
+        var a = t.getAttribute('data-action');
+        if (a === 'new') { state = blankState(); syncInputs(); render(); selectTab('todo'); $('#lmp').focus(); }
+        else if (a === 'example') { state = exampleState(); syncInputs(); render(); selectTab('todo'); }
+        else if (a === 'copy') copySummary();
+        else if (a === 'clearlabs') { state.labs = blankLabs(); markEdited(); syncInputs(); render(); }
+      } else if (t.hasAttribute('data-setfirst')) { state.first = t.getAttribute('data-setfirst') === '1'; markEdited(); syncInputs(); render(); }
+      else if (t.hasAttribute('data-setflag')) { state.flags[t.getAttribute('data-setflag')] = true; markEdited(); render(); }
+      else if (t.hasAttribute('data-goto')) { e.preventDefault(); selectTab(t.getAttribute('data-goto')); window.scrollTo(0, 0); }
+      else if (t.hasAttribute('data-row')) {
+        var d = $('#d-' + t.getAttribute('data-row'));
+        if (d) { d.hidden = !d.hidden; t.setAttribute('aria-expanded', String(!d.hidden)); }
+      }
+    });
+    $('#todoBody').addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.matches('[data-done]')) { state.done[t.getAttribute('data-done')] = t.checked; var li = t.closest('.task'); if (li) li.classList.toggle('is-done', t.checked); }
+    });
+    TABS.forEach(function (name, i) {
+      var b = $('#tab-' + name);
+      b.addEventListener('click', function () { selectTab(name); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length], true); }
+      });
+    });
+    window.addEventListener('hashchange', function () { selectTab(location.hash.slice(1)); });
+    var inFrame = true;
+    try { inFrame = window.self !== window.top; } catch (err) { inFrame = true; }
+    var pb = $('#btnPrint');
+    pb.hidden = inFrame;
+    pb.addEventListener('click', function () { try { selectTab('todo'); window.print(); } catch (err) { /* พิมพ์ไม่ได้ในกรอบนี้ */ } });
+  }
+
+  $('#versionPill').textContent = 'ร่างสำหรับการเรียนการสอน ' + DATA_VERSION;
+  buildFlags(); buildRuler(); buildTimeline(); buildSources(); wire(); syncInputs(); render();
+  try { if (window.matchMedia('(max-width: 980px)').matches) $$('details.fgroup').forEach(function (d) { d.open = false; }); } catch (err) { /* เปิดไว้ทั้งหมด */ }
+  selectTab(location.hash.slice(1) || 'todo');
+})();
+</script>
+</body>
+</html>
