@@ -106,6 +106,13 @@ details.fgroup>summary::after{content:"แสดง";font-size:.8125rem;color:va
 details.fgroup[open]>summary::after{content:"ซ่อน"}
 .gcount{font:600 .8125rem/1 var(--font-display);color:var(--on-plum);background:var(--plum);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
 .gcount:empty{display:none}
+button.gcount{border:0;cursor:pointer}
+button.gcount:hover,button.gcount[aria-expanded="true"]{background:var(--plum-strong)}
+.gc-wrap{display:inline}
+.gc-pop{font:400 .875rem/1.5 var(--font-body,inherit);color:inherit;text-transform:none;letter-spacing:0}
+.gc-pop b{display:block;margin-top:6px}
+.gc-pop b:first-child{margin-top:0}
+.gc-pop ul{margin:2px 0 0;padding-left:18px}
 .group .ghint{font-size:.8125rem;color:var(--muted);margin-bottom:8px}
 .group .ghint.is-pending{color:var(--late)}
 .field{margin-top:10px}
@@ -437,17 +444,17 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
     </section>
 
     <details class="group fgroup" open>
-      <summary><h2>กลุ่มเสี่ยงร่วม<span class="gcount" id="gc-corisk"></span></h2></summary>
+      <summary><h2>กลุ่มเสี่ยงร่วม<span class="finfo gc-wrap"><button type="button" class="gcount gc-btn" id="gc-corisk" data-gc="corisk" aria-expanded="false" aria-controls="gp-corisk" aria-label="ดูสิ่งที่ต้องทำจากข้อที่ติ๊ก"></button><span class="finfo-pop gc-pop" id="gp-corisk" role="tooltip" hidden></span></span></h2></summary>
       <p class="ghint">มีข้อใดข้อหนึ่ง เริ่ม NST ตั้งแต่ 32 wk</p>
       <div class="checks" id="flags-corisk"></div>
     </details>
     <details class="group fgroup" open>
-      <summary><h2>กลุ่มเสี่ยงที่ต้องคัดกรองหรือป้องกันเพิ่ม<span class="gcount" id="gc-risk"></span></h2></summary>
+      <summary><h2>กลุ่มเสี่ยงที่ต้องคัดกรองหรือป้องกันเพิ่ม<span class="finfo gc-wrap"><button type="button" class="gcount gc-btn" id="gc-risk" data-gc="risk" aria-expanded="false" aria-controls="gp-risk" aria-label="ดูสิ่งที่ต้องทำจากข้อที่ติ๊ก"></button><span class="finfo-pop gc-pop" id="gp-risk" role="tooltip" hidden></span></span></h2></summary>
       <p class="ghint">แอปติ๊กให้จากแท็บ <a href="#hx" data-goto="hx">ซักประวัติและประเมินความเสี่ยง</a> ตามแบบประเมินของ รพ. หรือติ๊กเองตามดุลยพินิจแพทย์</p>
       <div class="checks" id="flags-risk"></div>
     </details>
     <details class="group fgroup" open>
-      <summary><h2>ประวัติและอาการ<span class="gcount" id="gc-hx"></span></h2></summary>
+      <summary><h2>ประวัติและอาการ<span class="finfo gc-wrap"><button type="button" class="gcount gc-btn" id="gc-hx" data-gc="hx" aria-expanded="false" aria-controls="gp-hx" aria-label="ดูสิ่งที่ต้องทำจากข้อที่ติ๊ก"></button><span class="finfo-pop gc-pop" id="gp-hx" role="tooltip" hidden></span></span></h2></summary>
       <div class="checks" id="flags-hx"></div>
       <fieldset class="dt">
         <legend>ประวัติวัคซีน dT</legend>
@@ -457,7 +464,7 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
       </fieldset>
     </details>
     <details class="group fgroup" open>
-      <summary><h2>จากผล Lab และอัลตราซาวด์<span class="gcount" id="gc-lab"></span></h2></summary>
+      <summary><h2>จากผล Lab และอัลตราซาวด์<span class="finfo gc-wrap"><button type="button" class="gcount gc-btn" id="gc-lab" data-gc="lab" aria-expanded="false" aria-controls="gp-lab" aria-label="ดูสิ่งที่ต้องทำจากข้อที่ติ๊ก"></button><span class="finfo-pop gc-pop" id="gp-lab" role="tooltip" hidden></span></span></h2></summary>
       <p class="ghint">ติ๊กเอง หรือกรอกผลในแท็บ <a href="#labs" data-goto="labs">Investigation</a> แล้วแอปติ๊กให้</p>
       <div class="checks" id="flags-lab"></div>
     </details>
@@ -572,8 +579,10 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
         </article>
 
         <article class="lab-card" aria-labelledby="lh-rh">
-          <h3 id="lh-rh">หมู่เลือด Rh</h3>
+          <h3 id="lh-rh">หมู่เลือด ABO และ Rh</h3>
           <div class="lab-inputs">
+            <div class="lab-field full"><span class="flabel" id="lb-abo">ABO ภรรยา</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-abo"><button type="button" data-labtoggle="abo" data-val="A" aria-pressed="false">A</button><button type="button" data-labtoggle="abo" data-val="B" aria-pressed="false">B</button><button type="button" data-labtoggle="abo" data-val="AB" aria-pressed="false">AB</button><button type="button" data-labtoggle="abo" data-val="O" aria-pressed="false">O</button></div></div>
             <div class="lab-field"><span class="flabel" id="lb-rhw">ภรรยา</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-rhw"><button type="button" data-labtoggle="rhW" data-val="+" aria-pressed="false">Rh+</button><button type="button" data-labtoggle="rhW" data-val="-" aria-pressed="false">Rh-</button></div></div>
             <div class="lab-field"><span class="flabel" id="lb-rhh">สามี</span>
@@ -591,6 +600,18 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
           <p class="rule-src">ผล NIPT เสี่ยงสูงนำไปสู่ Amniocentesis 16-20 wk รพ. ไม่ใช้ Quad test แล้ว</p>
         </article>
 
+        <article class="lab-card" aria-labelledby="lh-inf">
+          <h3 id="lh-inf">Anti-HIV และ HBsAg</h3>
+          <div class="lab-inputs">
+            <div class="lab-field full"><span class="flabel" id="lb-hiv">Anti-HIV ภรรยา</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hiv"><button type="button" data-labtoggle="hiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hiv" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="lab-field full"><span class="flabel" id="lb-hhiv">Anti-HIV สามี</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hhiv"><button type="button" data-labtoggle="hhiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hhiv" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="lab-field full"><span class="flabel" id="lb-hbsag">HBsAg ภรรยา</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hbsag"><button type="button" data-labtoggle="hbsag" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hbsag" data-val="+" aria-pressed="false">positive</button></div></div>
+          </div>
+          <div class="result" id="res-inf"></div>
+        </article>
         <article class="lab-card" aria-labelledby="lh-syph">
           <h3 id="lh-syph">Syphilis Ab (CMIA / TPHA)</h3>
           <div class="lab-field"><span class="flabel" id="lb-syph">ผล</span>
@@ -758,6 +779,7 @@ function F() { return { mode: 'first', from: 4, to: 12, band: 'v1', label: 'ฝ�
 function W(from, to, band, label) { return { mode: 'window', from: from, to: to, band: band || 'v23', label: label || '' }; }
 function M(from, to, band, label) { return { mode: 'mark', from: from, to: to, band: band, label: label || '' }; }
 
+var ASA_DOSE = 'Aspirin (81 mg) 2 tab PO OD เริ่ม GA 12 wk หยุดช่วง GA 34-36 wk เมื่อไม่มีข้อห้าม';
 var ITEMS = [
   /* ANC ซักประวัติ */
   { id: 'r14', row: 14, cat: 'hx', name: 'ประวัติส่วนตัว การเจ็บป่วย ประวัติทางสูติกรรม ศัลยกรรม อายุรกรรม ครอบครัว ประจำเดือน การคุมกำเนิด จิตเวช สารเสพติด การใช้ความรุนแรงในครอบครัว', spans: [F()] },
@@ -900,7 +922,6 @@ var FLAGS = [
   { id: 'growthFU', g: 'lab', label: 'ต้องติดตามการเติบโตทารกด้วยอัลตราซาวด์' }
 ];
 
-var ASA_DOSE = 'Aspirin (81 mg) 2 tab PO OD เริ่ม GA 12 wk หยุดช่วง GA 34-36 wk เมื่อไม่มีข้อห้าม';
 var CRITERIA = {
   dm: { summary: 'แบบประเมินความเสี่ยงต่อภาวะเบาหวานระหว่างตั้งครรภ์ของ รพ.พิจิตร: High risk factor อย่างน้อย 1 ข้อ', hospital: { intro: 'ครั้งที่ 1 High risk factor (≥ 1 ข้อ):', items: ['ดัชนีมวลกาย BMI ≥ 25', 'อายุ ≥ 35 ปี', 'ญาติสายตรงเป็น DM (พ่อ แม่ พี่ น้อง)', 'ตรวจพบน้ำตาลในปัสสาวะ', 'เคยเป็นเบาหวานขณะตั้งครรภ์', 'ครรภ์แฝด หรือเคยคลอดบุตรน้ำหนัก ≥ 4,000 g หรือมีประวัติทารกตายคลอด'],
     action: 'ครั้งที่ 2 ตรวจทุกคนที่ GA 24-28 wk ถ้าครั้งแรกเคยผิดปกติให้ตรวจ 100 g OGTT ในกรณี 50 g GCT ≥ 250 mg% ให้นัดตรวจ FBS, 1 hr PP และ HbA1c ได้เลย' }, national: { src: 'hb', intro: 'ปัจจัยเสี่ยงเบาหวานขณะตั้งครรภ์ตามคู่มือกรมอนามัย มีอย่างน้อย 1 ข้อ:', items: [
@@ -1233,6 +1254,11 @@ function interpretLabs(L, gaW) {
   } else if (L.rhW === '+') R.res.rh = { status: 'ok', text: 'ภรรยา Rh+: ไม่เข้าเงื่อนไขในตาราง' };
   if (L.nipt === 'high') { R.res.nipt = { status: 'abn', text: 'NIPT เสี่ยงสูง: Amniocentesis 16-20 wk' }; R.flags.downHigh = true; }
   else if (L.nipt === 'low') R.res.nipt = { status: 'ok', text: 'NIPT เสี่ยงต่ำ' };
+  var inf = [], infAbn = false;
+  [['hiv', 'Anti-HIV ภรรยา'], ['hhiv', 'Anti-HIV สามี'], ['hbsag', 'HBsAg ภรรยา']].forEach(function (x) {
+    if (L[x[0]] === '+') { inf.push(x[1] + ' positive: ' + (x[0] === 'hbsag' ? 'ประเมิน HBeAg และ LFT เพื่อประเมินการให้ TAF ต่อไป' : 'ประเมินและดูแลรักษาต่อไป')); infAbn = true; } else if (L[x[0]] === '-') inf.push(x[1] + ' negative');
+  });
+  if (inf.length) R.res.inf = { status: infAbn ? 'abn' : 'ok', text: inf.join('\n') };
   if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' };
   else if (L.syph === '-') R.res.syph = { status: 'ok', text: 'Syphilis Ab negative' };
   return R;
@@ -1416,7 +1442,7 @@ function evaluate(inp) {
   var catById = {}; CATS.forEach(function (c) { catById[c.id] = c; });
   var lastOut = null;
 
-  function blankLabs() { return { gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
+  function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
   function blankState() {
     var t = todayDayNum();
     return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, done: {} };
@@ -1694,9 +1720,29 @@ function evaluate(inp) {
   function gaText(days) { return weekOf(days) + '+' + (days % 7); }
   function rangeText(a, b) { return a === b ? fmtThai(a) : fmtThai(a) + ' ถึง ' + fmtThai(b); }
 
+  var activeFlags = {};
+  function spanTxt(sp) { return sp.mode === 'first' ? 'ฝากครรภ์ครั้งแรก' : (sp.from === sp.to ? 'GA ' + sp.from + ' wk' : 'GA ' + sp.from + '-' + sp.to + ' wk'); }
+  function flagTodo(f) {
+    var L = [];
+    if (f.g === 'corisk') L.push('NST ตั้งแต่ GA ' + RULES.NST_START_CORISK + ' wk');
+    if (f.id === 'gdm' || f.id === 'overtDM') L.push(itemById.dDMFU.name + ' (ไม่ต้องคัดกรองเบาหวานซ้ำ)');
+    ITEMS.forEach(function (it) { if (it.cond === f.id) L.push(it.name + ' (' + it.spans.map(spanTxt).join(', ') + ')'); });
+    if (f.info) L.push(f.info);
+    return L;
+  }
+  function gcHTML(g) {
+    var h = '';
+    FLAGS.forEach(function (f) {
+      if (f.g !== g || !activeFlags[f.id]) return;
+      var L = flagTodo(f);
+      h += '<b>' + esc(f.label) + '</b>' + (L.length ? '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<ul><li>ดูในแท็บสิ่งที่ต้องทำ</li></ul>');
+    });
+    return h;
+  }
   function renderFlags(lab, risk) {
     var counts = {}, hxf = (risk && risk.flags) || {};
-    FLAGS.forEach(function (f) { if (state.flags[f.id] || lab.flags[f.id] || hxf[f.id]) counts[f.g] = (counts[f.g] || 0) + 1; });
+    activeFlags = {};
+    FLAGS.forEach(function (f) { if (state.flags[f.id] || lab.flags[f.id] || hxf[f.id]) { counts[f.g] = (counts[f.g] || 0) + 1; activeFlags[f.id] = true; } });
     ['corisk', 'risk', 'hx', 'lab'].forEach(function (g) { $('#gc-' + g).textContent = counts[g] ? String(counts[g]) : ''; });
     FLAGS.forEach(function (f) {
       var cb = $('#f-' + f.id); if (!cb) return;
@@ -1860,6 +1906,7 @@ function evaluate(inp) {
     setRes('#res-rh', lab.res.rh, 'เลือก Rh ของภรรยา');
     setRes('#res-nipt', lab.res.nipt, 'เลือกผล NIPT ถ้ามี');
     setRes('#res-syph', lab.res.syph, 'เลือกผล ถ้ามี');
+    setRes('#res-inf', lab.res.inf, 'เลือกผล ถ้ามี');
     var abn = (lab.res.ogtt && lab.res.ogtt.abnKeys) || [];
     ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
   }
@@ -1975,17 +2022,27 @@ function evaluate(inp) {
       state.hx[t.getAttribute('data-hx')] = t.type === 'checkbox' ? t.checked : t.value.trim();
       markEdited(); render();
     };
-    var closeInfo = function (w) { var bt = w.querySelector('.finfo-btn'), pp = w.querySelector('.finfo-pop'); pp.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
+    var closeInfo = function (w) { var bt = w.querySelector('.finfo-btn,.gc-btn'), pp = w.querySelector('.finfo-pop'); pp.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
+    var openInfo = function (w) {
+      var bt = w.querySelector('.finfo-btn,.gc-btn'), pp = w.querySelector('.finfo-pop');
+      if (bt.hasAttribute('data-gc')) { pp.innerHTML = gcHTML(bt.getAttribute('data-gc')); if (!pp.innerHTML) return; }
+      closeAllInfo(w); pp.hidden = false; bt.setAttribute('aria-expanded', 'true');
+      var r = bt.getBoundingClientRect(), pw = Math.min(bt.hasAttribute('data-gc') ? 320 : 260, window.innerWidth - 16);
+      pp.style.width = pw + 'px'; pp.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8)) + 'px'; pp.style.top = (r.bottom - 2) + 'px';
+    };
     var closeAllInfo = function (except) { $$('.finfo').forEach(function (w) { if (w !== except) closeInfo(w); }); };
     document.addEventListener('click', function (e) {
-      var bt = e.target.closest('.finfo-btn'), w = e.target.closest('.finfo');
-      if (bt) { var pp = w.querySelector('.finfo-pop'), open = pp.hidden; closeAllInfo(w); pp.hidden = !open; bt.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open) { var r = bt.getBoundingClientRect(), pw = Math.min(260, window.innerWidth - 16); pp.style.width = pw + 'px'; pp.style.left = Math.max(8, Math.min(r.left, window.innerWidth - pw - 8)) + 'px'; pp.style.top = (r.bottom - 2) + 'px'; }
-        return; }
+      var bt = e.target.closest('.finfo-btn,.gc-btn'), w = e.target.closest('.finfo');
+      if (bt) { e.preventDefault(); if (w.querySelector('.finfo-pop').hidden || e.detail === 0 || !bt.hasAttribute('data-gc')) { if (w.querySelector('.finfo-pop').hidden) openInfo(w); else closeInfo(w); } return; }
+      if (w) { e.preventDefault(); return; }
       if (!w) closeAllInfo();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAllInfo(); });
     window.addEventListener('scroll', function () { closeAllInfo(); }, true);
+    document.addEventListener('pointerover', function (e) {
+      var bt = e.target.closest && e.target.closest('.gc-btn');
+      if (bt && e.pointerType !== 'touch' && bt.textContent) { var w = bt.closest('.finfo'); if (w.querySelector('.finfo-pop').hidden) openInfo(w); }
+    });
     document.addEventListener('pointerout', function (e) {
       var w = e.target.closest && e.target.closest('.finfo');
       if (!w || e.pointerType === 'touch' || (e.relatedTarget && w.contains(e.relatedTarget))) return;
