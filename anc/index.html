@@ -233,6 +233,8 @@ details.more summary{cursor:pointer;color:var(--plum-strong);font-size:.875rem;f
 .pending{color:var(--late)}
 a.src{font-size:.8125rem;white-space:nowrap}
 .muted{color:var(--muted)}
+#sec-appt{background:#fff6e0;border:2px solid #e0a526;border-radius:14px;padding:14px 16px 12px;box-shadow:0 2px 10px rgba(180,120,0,.12)}
+#sec-appt .sec-head h2{color:#7a4a00}
 .appts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .appt{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:2px 16px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--soon);border-radius:8px;padding:10px 12px}
 .appt.is-res{border-left-color:var(--plum)}
@@ -301,6 +303,7 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .pz-wife{background:#fdf0f4;border:1px solid #f3d3df}
 .pz-hus{background:#eef4fb;border:1px solid #cfe0f1}
 .pzone .lab-sub{font-weight:700}
+.lab-inputs .result.full{grid-column:1/-1}
 .lab-hint{font-size:.875rem;color:var(--muted)}
 .lab-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
 .lab-card h3{font-size:1.05rem;font-weight:600}
@@ -526,7 +529,7 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
     </section>
 
     <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
-      <p class="lead">ตารางเดียวกับ Excel ANC timeline 2568 แถวที่ไฮไลต์คือสิ่งที่ต้องทำ ณ อายุครรภ์นี้ แถวจางคือรายการตามเงื่อนไขที่ยังไม่ได้ติ๊ก กดชื่อแถวเพื่อดูหมายเหตุ</p>
+      <p class="lead">ตาราง ANC timeline 2568 ของ รพ.พิจิตร แถวที่ไฮไลต์คือสิ่งที่ต้องทำ ณ อายุครรภ์นี้ แถวจางคือรายการตามเงื่อนไขที่ยังไม่ได้ติ๊ก กดชื่อแถวเพื่อดูหมายเหตุ</p>
       <div class="legend" id="legend"></div>
       <div class="tl-scroll" id="tlScroll">
         <div class="tl-inner">
@@ -537,7 +540,7 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
     </section>
 
     <section class="panel" id="panel-labs" role="tabpanel" aria-labelledby="tab-labs" hidden>
-      <p class="lead">กรอกเฉพาะผลที่มี แอปแปลผลตามเกณฑ์ในตาราง Excel แล้วติ๊กภาวะในแถบซ้ายและอัปเดตสิ่งที่ต้องทำให้</p>
+      <p class="lead">กรอกเฉพาะผลที่มี แอปแปลผลตามเกณฑ์ของ รพ.พิจิตร แล้วติ๊กภาวะในแถบซ้ายและอัปเดตสิ่งที่ต้องทำให้</p>
       <div class="lab-grid">
         <article class="lab-card" aria-labelledby="lh-cbc">
           <h3 id="lh-cbc">CBC และ DCIP</h3>
@@ -601,21 +604,22 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
         </article>
 
         <article class="lab-card" aria-labelledby="lh-inf">
-          <h3 id="lh-inf">Anti-HIV และ HBsAg</h3>
+          <h3 id="lh-inf">Serology</h3>
           <div class="lab-inputs">
             <div class="lab-field full"><span class="flabel" id="lb-hiv">Anti-HIV ภรรยา</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hiv"><button type="button" data-labtoggle="hiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hiv" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-hiv"></div>
             <div class="lab-field full"><span class="flabel" id="lb-hhiv">Anti-HIV สามี</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hhiv"><button type="button" data-labtoggle="hhiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hhiv" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-hhiv"></div>
             <div class="lab-field full"><span class="flabel" id="lb-hbsag">HBsAg ภรรยา</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hbsag"><button type="button" data-labtoggle="hbsag" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hbsag" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-hbsag"></div>
           </div>
-          <div class="result" id="res-inf"></div>
-        </article>
-        <article class="lab-card" aria-labelledby="lh-syph">
-          <h3 id="lh-syph">Syphilis Ab (CMIA / TPHA)</h3>
-          <div class="lab-field"><span class="flabel" id="lb-syph">ผล</span>
+          <div class="lab-inputs">
+          <div class="lab-field full"><span class="flabel" id="lb-syph">Syphilis Ab (CMIA / TPHA)</span>
             <div class="seg seg-sm" role="group" aria-labelledby="lb-syph"><button type="button" data-labtoggle="syph" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="syph" data-val="+" aria-pressed="false">positive</button></div></div>
+          </div>
           <div class="result" id="res-syph"></div>
         </article>
         <article class="lab-card" aria-labelledby="lh-tvcl">
@@ -845,12 +849,12 @@ var ITEMS = [
   { id: 'r54', row: 54, parent: 'r51', cat: 'lab', name: 'DCIP', spans: [F()] },
   { id: 'r55', row: 55, parent: 'r51', cat: 'lab', name: 'Anti-HIV', spans: [F()] },
   { id: 'r56', row: 56, parent: 'r51', cat: 'lab', name: 'HBsAg', spans: [F()] },
-  { id: 'r57', row: 57, parent: 'r51', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [F()], note: 'ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' },
+  { id: 'r57', row: 57, parent: 'r51', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [F()], note: 'หาก Positive - ประเมินผู้ป่วย ตรวจ RPR titer และ พิจารณารักษาซิฟิลิส จากนั้นติดตาม RPR titer 1-3 เดือน เพื่อดูแนวโน้ม' },
   { id: 'r58', row: 58, parent: 'r51', cat: 'lab', name: 'Blood group ABO, Rh', spans: [F()], note: 'กรณีภรรยา Rh- สามี Rh+ พิจารณาให้ immunoglobulin GA 28-32 wk' },
   { id: 'r59', row: 59, cat: 'lab', name: 'ผล LAB ครั้งที่ 2', spans: [W(28, 32, 'v45')], children: ['r60', 'r61', 'r62'],
     note: 'หรือ 29-34 wk หรือห่างจาก Lab 1 อย่างน้อย 3 เดือน (delay ได้กรณี late ANC)' },
   { id: 'r60', row: 60, parent: 'r59', cat: 'lab', name: 'CBC for Hb/Hct', spans: [W(28, 32, 'v45')] },
-  { id: 'r61', row: 61, parent: 'r59', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [W(28, 32, 'v45')], note: 'ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' },
+  { id: 'r61', row: 61, parent: 'r59', cat: 'lab', name: 'Syphilis Ab (CMIA / TPHA)', spans: [W(28, 32, 'v45')], note: 'หากเป็นเคสที่มีหลักฐานชัดเจนว่าเคยรักษาซิฟิลิสมาแล้ว จะยังคงมี Syphilis Ab Positive (ให้ดู RPR titer เป็นหลัก ว่ามีการเพิ่มขึ้นหรือไม่)' },
   { id: 'r62', row: 62, parent: 'r59', cat: 'lab', name: 'Anti-HIV', spans: [W(28, 32, 'v45')] },
   { id: 'dANTID', derived: true, fromRow: 58, cat: 'lab', name: 'พิจารณาให้ immunoglobulin (ภรรยา Rh- สามี Rh+)', spans: [W(28, 32)], cond: 'rhNeg',
     note: 'กรณีภรรยา Rh- สามี Rh+ พิจารณาให้ immunoglobulin GA 28-32 wk' },
@@ -858,7 +862,7 @@ var ITEMS = [
   { id: 'r64', row: 64, cat: 'lab', name: 'Hb typing/PCR ยืนยันคู่เสี่ยงทารกในครรภ์', spans: [W(14, 20, 'v23')], cond: 'thalBoth',
     note: 'กรณี DCIP positive, MCV < 80 fL, Hct < 33%', why: [WHY_THAL] },
   { id: 'r65', row: 65, cat: 'lab', name: 'UA: protein, sugar, bacteria', spans: [F(), W(28, 32, 'v45')] },
-  { id: 'r66', row: 66, cat: 'lab', name: 'Urine substance/strip', spans: [F()], every: true, note: 'ทุกครั้งของการฝากครรภ์' },
+  { id: 'r66', row: 66, cat: 'lab', name: 'Urine strip', spans: [F()], every: true, note: 'ทุกครั้งของการฝากครรภ์' },
   { id: 'r67', row: 67, cat: 'lab', name: '50 g-GCT กลุ่มเสี่ยงสูง', spans: [F(), W(24, 28, 'v23')], cond: 'dmRisk', gctReplace: true, dmScreen: true,
     note: '50 g-GCT > 140 นัดทำ 100 g-OGTT ต่อ (เกณฑ์ FBS, 1hr, 2hr, 3hr = 95, 180, 155, 140)', decision: DEC_GCT },
   { id: 'dDMFU', derived: true, fromRow: 43, cat: 'lab', name: 'ตรวจติดตามระดับน้ำตาล: FBS, 1 hr PP หรือพิจารณา HbA1c (น้ำตาลสะสม)', spans: [W(4, 42)], special: 'dmfu',
@@ -1019,7 +1023,7 @@ var MINI_NOTE = [
   { ga: 'GA 34-36 wk', from: 34, to: 36, items: [{ t: 'U/S Growth' }] },
   { ga: 'GA 37-38 wk', from: 37, to: 38, items: [{ t: 'NST' }] },
   { ga: 'GA 39-40 wk', from: 39, to: 40, items: [{ t: 'NST' }, { t: 'U/S Growth น้ำคร่ำ รก' }] },
-  { ga: 'Other', items: [{ t: 'dT' }, { t: 'ตรวจฟัน' }, { t: 'Influenza Vaccine' }, { t: 'aP Vaccine / Tdap Vaccine' }] }
+  { ga: 'Other', items: [{ t: 'dT', dtRecentSkip: true }, { t: 'ตรวจฟัน' }, { t: 'Influenza Vaccine' }, { t: 'aP Vaccine / Tdap Vaccine' }] }
 ];
 /* แนวทางการให้บริการฝากครรภ์ 8 ครั้ง: ข้อความตามไฟล์ "ANC 8 ครั้ง สรุป.docx" */
 var ANC8 = [
@@ -1254,12 +1258,11 @@ function interpretLabs(L, gaW) {
   } else if (L.rhW === '+') R.res.rh = { status: 'ok', text: 'ภรรยา Rh+: ไม่เข้าเงื่อนไขในตาราง' };
   if (L.nipt === 'high') { R.res.nipt = { status: 'abn', text: 'NIPT เสี่ยงสูง: Amniocentesis 16-20 wk' }; R.flags.downHigh = true; }
   else if (L.nipt === 'low') R.res.nipt = { status: 'ok', text: 'NIPT เสี่ยงต่ำ' };
-  var inf = [], infAbn = false;
-  [['hiv', 'Anti-HIV ภรรยา'], ['hhiv', 'Anti-HIV สามี'], ['hbsag', 'HBsAg ภรรยา']].forEach(function (x) {
-    if (L[x[0]] === '+') { inf.push(x[1] + ' positive: ' + (x[0] === 'hbsag' ? 'ประเมิน HBeAg และ LFT เพื่อประเมินการให้ TAF ต่อไป' : 'ประเมินและดูแลรักษาต่อไป')); infAbn = true; } else if (L[x[0]] === '-') inf.push(x[1] + ' negative');
+  [['hiv', 'Anti-HIV ภรรยา', 'ประเมินและดูแลรักษาต่อไป'], ['hhiv', 'Anti-HIV สามี', 'ประเมินและดูแลรักษาต่อไป'], ['hbsag', 'HBsAg ภรรยา', 'ประเมิน HBeAg และ LFT เพื่อประเมินการให้ TAF ต่อไป']].forEach(function (x) {
+    if (L[x[0]] === '+') R.res[x[0]] = { status: 'abn', text: x[1] + ' positive: ' + x[2] };
+    else if (L[x[0]] === '-') R.res[x[0]] = { status: 'ok', text: x[1] + ' negative' };
   });
-  if (inf.length) R.res.inf = { status: infAbn ? 'abn' : 'ok', text: inf.join('\n') };
-  if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ติดตามที่ 4 และ 6 เดือนจนเป็นลบ' };
+  if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ประเมินผู้ป่วย, ส่ง RPR titer และ พิจารณารักษาซิฟิลิส จากนั้นติดตาม RPR titer ที่ 1-3 เดือน เพื่อดูแนวโน้ม' };
   else if (L.syph === '-') R.res.syph = { status: 'ok', text: 'Syphilis Ab negative' };
   return R;
 }
@@ -1324,6 +1327,7 @@ function flagLabel(id) {
 function itemState(it, c) {
   var dmDx = !!(c.flags.gdm || c.flags.overtDM);
   if (it.dmScreen && dmDx) return { kind: 'none' };
+  if (it.id === 'r74' && c.dt === 'complete') return { kind: 'none' };
   if (it.special === 'dmfu') return dmDx ? { kind: 'due', reasons: ['วินิจฉัย GDM หรือ overt DM แล้ว'], notes: [] } : { kind: 'none' };
   var condOk = !it.cond || !!c.flags[it.cond];
   var reasons = [], notes = [], due = false, pastFirst = false, pastWins = [], futureWins = [];
@@ -1353,8 +1357,7 @@ function itemState(it, c) {
     notes.push({ t: 'alert', s: 'เลยเวลาเริ่ม ASA ตามตาราง (ช้าสุด GA 28 wk) ถ้าเริ่มไว้แล้วให้ต่อได้ถึง 36 wk' });
   }
   if (it.id === 'r74') {
-    if (c.dt === 'complete') notes.push({ t: 'info', s: 'เข็มล่าสุดไม่เกิน 10 ปี: ไม่ต้องฉีด dT ในครรภ์นี้' });
-    else if (c.dt === 'incomplete') notes.push({ t: 'info', s: 'ไม่เคยฉีด หรือฉีดไม่ครบ 3 เข็ม: ฉีด dT IM 1 course ที่ 0, 4 สัปดาห์ และ 6-12 เดือน' });
+    if (c.dt === 'incomplete') notes.push({ t: 'info', s: 'ไม่เคยฉีด หรือฉีดไม่ครบ 3 เข็ม: ฉีด dT IM 1 course ที่ 0, 4 สัปดาห์ และ 6-12 เดือน' });
     else notes.push({ t: 'info', s: 'ไม่ทราบ หรือเข็มล่าสุดเกิน 10 ปี: น่าจะต้องฉีด dT IM booster 1 เข็มในครรภ์นี้ ฉีดได้ตั้งแต่ฝากครรภ์ครั้งแรก' });
   }
   if (it.natUpdate) notes.push({ t: 'alert', s: 'แนวทางชาติปี 2569 ต่างจาก Excel ดูรายละเอียดในแท็บไทม์ไลน์ทั้งครรภ์' });
@@ -1547,7 +1550,7 @@ function evaluate(inp) {
     var inRow = function (r) { return gaW != null && r.from != null && gaW >= r.from && gaW <= r.to; };
     $('#miniNote').innerHTML = MINI_NOTE.map(function (r) {
       return '<div class="' + (inRow(r) ? 'is-now' : '') + '"><span>' + esc(r.ga) + '</span><span>' + r.items.map(function (i) {
-        var skip = i.need && !flags[i.need];
+        var skip = (i.need && !flags[i.need]) || (i.dtRecentSkip && state.dt === 'complete');
         return '☐ ' + (skip ? '<s>' + esc(i.t) + '</s>' : esc(i.t));
       }).join('<br>') + '</span></div>';
     }).join('');
@@ -1602,7 +1605,7 @@ function evaluate(inp) {
       ? '<button type="button" class="rowbtn" data-row="' + it.id + '" aria-expanded="false" aria-controls="d-' + it.id + '">' + inner + '<span class="rmore" aria-hidden="true">i</span></button>'
       : '<span class="rowbtn">' + inner + '</span>';
     var html = '<tr class="tl-row k-' + kind + '" data-id="' + it.id + '"><th scope="row" class="rowh">' + label + '</th>' + rowCells(it.spans) + '</tr>';
-    if (hasMore) html += '<tr class="tl-detail" id="d-' + it.id + '" hidden><td colspan="40"><div class="tl-detail-in">' + detailBody(it) + '<p class="rowref">Excel แถว ' + it.row + '</p></div></td></tr>';
+    if (hasMore) html += '<tr class="tl-detail" id="d-' + it.id + '" hidden><td colspan="40"><div class="tl-detail-in">' + detailBody(it) + '</div></td></tr>';
     return html;
   }
   function buildTimeline() {
@@ -1811,7 +1814,7 @@ function evaluate(inp) {
         '<span class="appt-ga">GA ' + esc(gaText(out.ancGaDays)) + (out.ancVisits && out.ancVisits.length ? ' ตรงกับช่วงนัดครั้งที่ ' + esc(out.ancVisits.join(' หรือ ')) : '') + '</span></div>' +
         '<div class="appt-why">' + esc(a.text) + '</div></li>';
     } else {
-      rows += '<li class="appt is-anc"><div class="appt-what">นัด ANC ครั้งถัดไป</div><div class="appt-when">' + esc(a.text) + '</div><div class="appt-why"><span class="rowref">Excel แถว ' + a.row + '</span></div></li>';
+      rows += '<li class="appt is-anc"><div class="appt-what">นัด ANC ครั้งถัดไป</div><div class="appt-when">' + esc(a.text) + '</div><div class="appt-why"></div></li>';
     }
     return '<section class="sec" id="sec-appt"><div class="sec-head"><h2>การนัดหมาย</h2></div><ul class="appts">' + rows + '</ul>' +
       '<p class="sec-lead appt-rule">หลักการนัด ANC: GA ไม่เกิน 27 wk นัดทุก 4 สัปดาห์ GA 28-36 wk ทุก 2 สัปดาห์ ตั้งแต่ 37 wk ทุกสัปดาห์ นับจากวันที่ตรวจ</p></section>';
@@ -1873,7 +1876,7 @@ function evaluate(inp) {
     $$('#tlTable tr.tl-row').forEach(function (tr) {
       var it = itemById[tr.getAttribute('data-id')];
       tr.classList.toggle('is-due', !!due[tr.getAttribute('data-id')]);
-      tr.classList.toggle('cond-off', !!(it && it.cond && !fl[it.cond]));
+      tr.classList.toggle('cond-off', !!(it && ((it.cond && !fl[it.cond]) || (it.id === 'r74' && state.dt === 'complete'))));
     });
     $$('#tlTable th.wk').forEach(function (th) { th.classList.toggle('is-now', !!out.ok && +th.getAttribute('data-wk') === out.gaW); });
   }
@@ -1885,11 +1888,11 @@ function evaluate(inp) {
   }
 
   function setRes(id, r, empty) {
-    var el = $(id);
-    if (!r) { el.className = 'result is-empty'; el.textContent = empty; return; }
+    var el = $(id), full = el.classList.contains('full') ? ' full' : '';
+    if (!r) { el.className = 'result is-empty' + full; el.textContent = empty; return; }
     var cls = r.status === 'abn' ? 'is-abn' : (r.status === 'pending' ? 'is-pending' : 'is-ok');
     var tag = r.status === 'abn' ? 'ผิดปกติ' : (r.status === 'pending' ? 'รอข้อมูล' : 'ปกติ');
-    el.className = 'result ' + cls;
+    el.className = 'result ' + cls + full;
     el.innerHTML = '<span class="rtag">' + tag + '</span>' + esc(r.text);
   }
   function renderLabs(lab) {
@@ -1906,7 +1909,9 @@ function evaluate(inp) {
     setRes('#res-rh', lab.res.rh, 'เลือก Rh ของภรรยา');
     setRes('#res-nipt', lab.res.nipt, 'เลือกผล NIPT ถ้ามี');
     setRes('#res-syph', lab.res.syph, 'เลือกผล ถ้ามี');
-    setRes('#res-inf', lab.res.inf, 'เลือกผล ถ้ามี');
+    setRes('#res-hiv', lab.res.hiv, 'เลือกผล ถ้ามี');
+    setRes('#res-hhiv', lab.res.hhiv, 'เลือกผล ถ้ามี');
+    setRes('#res-hbsag', lab.res.hbsag, 'เลือกผล ถ้ามี');
     var abn = (lab.res.ogtt && lab.res.ogtt.abnKeys) || [];
     ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
   }
