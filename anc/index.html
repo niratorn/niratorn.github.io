@@ -248,6 +248,11 @@ a.src{font-size:.8125rem;white-space:nowrap}
 @media (max-width:760px){#btnPrint{display:none!important}}
 #sec-appt{background:#fff6e0;border:2px solid #e0a526;border-radius:14px;padding:14px 16px 12px;box-shadow:0 2px 10px rgba(180,120,0,.12)}
 #sec-appt .sec-head h2{color:#7a4a00}
+.cat-med{background:var(--good-soft);border:2px solid var(--good);border-radius:14px;padding:12px 14px 6px;margin:10px 0}
+.cat-med h3{color:var(--ink);font-weight:600}
+.tdose{margin:4px 0 2px;font-size:.9375rem;font-weight:600;color:var(--good)}
+.tdose-inline{font-weight:600;color:var(--good)}
+.med-prompt{font-size:.9375rem;font-weight:600;margin:2px 0 8px;color:var(--ink)}
 .appts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .appt{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,1fr);gap:2px 16px;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--soon);border-radius:8px;padding:10px 12px}
 .appt.is-res{border-left-color:var(--plum)}
@@ -955,8 +960,8 @@ var ITEMS = [
   /* ยาบำรุงครรภ์ */
   { id: 'r80', row: 80, cat: 'med', name: 'Folic acid 5 mg', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')] },
   { id: 'r81', row: 81, cat: 'med', name: 'Vitamin B6, Dimenhydrinate', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')], cond: 'nausea', note: 'กรณีคลื่นไส้ เวียน' },
-  { id: 'r82', row: 82, cat: 'med', name: 'Triferdine, Calcium', spans: [W(14, 42, 'v23')], why: [WHY_SUPP] },
-  { id: 'r83', row: 83, cat: 'med', name: 'Ferrous fumarate', spans: [W(4, 42, 'v1')], cond: 'anemia', note: 'add ferrous, กรณี Hct < 33%, Hb < 11' },
+  { id: 'r82', row: 82, cat: 'med', name: 'Triferdine, Calcium', spans: [W(14, 42, 'v23')], why: [WHY_SUPP], dose: ['Triferdine 1x1 po hs', 'Calcium 1x1 po pc เช้า'] },
+  { id: 'r83', row: 83, cat: 'med', name: 'Ferrous fumarate', dose: ['Ferrous fumarate (200 mg) 2x1 po pc เย็น'], spans: [W(4, 42, 'v1')], cond: 'anemia', note: 'add ferrous, กรณี Hct < 33%, Hb < 11' },
   { id: 'r84', row: 84, cat: 'med', name: 'Fish Oil', spans: [W(4, 42, 'opt')], optional: true },
   /* ตั้งครรภ์เกินกำหนด */
   { id: 'r86', row: 86, cat: 'post', name: 'อายุครรภ์เต็มกำหนด วางแผนการคลอด + U/S ประเมินน้ำคร่ำ เมื่อ GA 40 wk หรือมากกว่า', spans: [W(40, 42, 'v68')], note: 'ตั้งแต่ 40 wk' },
@@ -1295,7 +1300,7 @@ function interpretLabs(L, gaW) {
   if (hct != null || hb != null) {
     var low = (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW);
     R.res.anemia = low
-      ? { status: 'abn', text: 'ซีดตามเกณฑ์ (Hct < 33% หรือ Hb < 11): เพิ่ม Ferrous fumarate' }
+      ? { status: 'abn', text: 'ซีดตามเกณฑ์ (Hct < 33% หรือ Hb < 11): เพิ่ม Ferrous fumarate (200 mg) 2x1 po pc เย็น' }
       : { status: 'ok', text: 'ไม่เข้าเกณฑ์ซีด (Hct < 33% หรือ Hb < 11)' };
     if (low) R.flags.anemia = true;
   }
@@ -1863,6 +1868,7 @@ function evaluate(inp) {
     return '<li class="task k-' + kind + (done ? ' is-done' : '') + '">' +
       '<input type="checkbox" class="tcheck" data-done="' + it.id + '"' + (done ? ' checked' : '') + ' aria-label="' + verb + ': ' + esc(it.name) + '">' +
       '<div class="task-body"><div class="task-title">' + (it.group ? '<span class="tgroup">' + esc(it.group) + '</span>' : '') + esc(it.name) + '</div>' + kids +
+      (it.dose ? '<p class="tdose">วิธีทาน: ' + it.dose.map(esc).join(' | ') + '</p>' : '') +
       '<div class="task-meta">' + chips.join('') + '</div>' + notes + '</div></li>';
   }
   function groupByCat(list) {
@@ -1883,7 +1889,7 @@ function evaluate(inp) {
       var label = k === 'corisk' ? 'เป็นกลุ่มเสี่ยงร่วม (twins, overt DM, GDM, CHT, IUGR, โรคประจำตัวรุนแรง)' : flagLabel(k);
       var btn = k === 'corisk' ? '<span class="muted" style="font-size:.875rem">ติ๊กภาวะในแถบซ้าย</span>' : '<button type="button" class="btn btn-small" data-setflag="' + k + '">มีภาวะนี้</button>';
       return '<li class="ifthen"><div class="ifthen-head"><span>ถ้า<b> ' + esc(label) + '</b></span>' + btn + '</div><ul class="ifthen-items">' +
-        groups[k].map(function (e) { return '<li>' + esc(e.item.name) + ' <span class="chip">' + esc(uniq(e.reasons || []).join(', ')) + '</span></li>'; }).join('') + '</ul></li>';
+        groups[k].map(function (e) { return '<li>' + esc(e.item.name) + (e.item.dose ? ' <span class="tdose-inline">' + e.item.dose.map(function (d) { return esc(d.indexOf(e.item.name) === 0 ? d.slice(e.item.name.length).trim() : d); }).join(', ') + '</span>' : '') + ' <span class="chip">' + esc(uniq(e.reasons || []).join(', ')) + '</span></li>'; }).join('') + '</ul></li>';
     }).join('') + '</ul>';
   }
 
@@ -1924,7 +1930,10 @@ function evaluate(inp) {
     out.skip.forEach(function (s) { h += '<div class="banner is-warn"><b>' + esc(s.item.name) + '</b> ช่วง ' + s.from + '-' + s.to + ' wk จะหมดก่อนนัด ANC ครั้งถัดไป</div>'; });
     h += '<div class="todo-tools no-print"><button class="btn" type="button" data-action="copy">คัดลอกสรุปไปวางในเวชระเบียน</button><span class="hint" id="copyMsg" role="status"></span></div><textarea id="copyFallback" class="copy-fallback no-print" hidden readonly aria-label="ข้อความสรุปสำหรับคัดลอก"></textarea>';
     var dueInner = groupByCat(L.due).map(function (g) {
-      return '<div class="cat"><h3>' + esc(g[0].name) + '<span class="count">' + g[1].length + '</span></h3><ul class="tasks">' + g[1].map(function (e) { return taskHTML(e, 'due'); }).join('') + '</ul></div>';
+      var med = g[0].id === 'med';
+      return '<div class="cat' + (med ? ' cat-med' : '') + '"><h3>' + esc(g[0].name) + '<span class="count">' + g[1].length + '</span></h3>' +
+        (med ? '<p class="med-prompt">ตรวจสอบการทานยา: ผู้ป่วยทานยาได้ไหม ทานถูกตามที่แพทย์สั่งหรือไม่ และทบทวนวิธีทานยาตามปกติ</p>' : '') +
+        '<ul class="tasks">' + g[1].map(function (e) { return taskHTML(e, 'due'); }).join('') + '</ul></div>';
     }).join('') || '<p class="muted">ไม่มีรายการตามตาราง ณ อายุครรภ์นี้</p>';
     h += section('due', 'ต้องทำวันนี้', L.due.length, dueInner);
     if (L.ifthen.length) {
