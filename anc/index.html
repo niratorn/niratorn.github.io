@@ -320,6 +320,9 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .lead{color:var(--muted);max-width:70ch;margin-bottom:12px}
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;align-items:start}
 .thal-card{grid-column:1/-1}
+.tas-card{grid-column:span 2}
+@media (max-width:760px){.tas-card{grid-column:auto}}
+.tas-list{display:grid;gap:2px}
 .thal-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 24px}
 .thal-col{display:grid;gap:10px;align-content:start}
 .pzone{display:grid;gap:10px;border-radius:10px;padding:10px 12px}
@@ -628,27 +631,48 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 
         <article class="lab-card" aria-labelledby="lh-inf">
           <h3 id="lh-inf">Serology</h3>
+          <div class="pzone pz-wife">
+          <div class="lab-sub">ภรรยา</div>
           <div class="lab-inputs">
-            <div class="lab-field full"><span class="flabel" id="lb-hiv">Anti-HIV ภรรยา</span>
+            <div class="lab-field full"><span class="flabel" id="lb-hiv">Anti-HIV</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hiv"><button type="button" data-labtoggle="hiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hiv" data-val="+" aria-pressed="false">positive</button></div></div>
             <div class="result full" id="res-hiv"></div>
-            <div class="lab-field full"><span class="flabel" id="lb-hhiv">Anti-HIV สามี</span>
-              <div class="seg seg-sm" role="group" aria-labelledby="lb-hhiv"><button type="button" data-labtoggle="hhiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hhiv" data-val="+" aria-pressed="false">positive</button></div></div>
-            <div class="result full" id="res-hhiv"></div>
-            <div class="lab-field full"><span class="flabel" id="lb-hbsag">HBsAg ภรรยา</span>
+            <div class="lab-field full"><span class="flabel" id="lb-hbsag">HBsAg</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hbsag"><button type="button" data-labtoggle="hbsag" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hbsag" data-val="+" aria-pressed="false">positive</button></div></div>
             <div class="result full" id="res-hbsag"></div>
+            <div class="lab-field full"><span class="flabel" id="lb-syph">Syphilis Ab (CMIA / TPHA)</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-syph"><button type="button" data-labtoggle="syph" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="syph" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-syph"></div>
           </div>
+          </div>
+          <div class="pzone pz-hus">
+          <div class="lab-sub">สามี</div>
           <div class="lab-inputs">
-          <div class="lab-field full"><span class="flabel" id="lb-syph">Syphilis Ab (CMIA / TPHA)</span>
-            <div class="seg seg-sm" role="group" aria-labelledby="lb-syph"><button type="button" data-labtoggle="syph" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="syph" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="lab-field full"><span class="flabel" id="lb-hhiv">Anti-HIV</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hhiv"><button type="button" data-labtoggle="hhiv" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hhiv" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-hhiv"></div>
+            <div class="lab-field full"><span class="flabel" id="lb-hsyph">Syphilis Ab (CMIA / TPHA)</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hsyph"><button type="button" data-labtoggle="hsyph" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hsyph" data-val="+" aria-pressed="false">positive</button></div></div>
+            <div class="result full" id="res-hsyph"></div>
           </div>
-          <div class="result" id="res-syph"></div>
+          </div>
         </article>
         <article class="lab-card" aria-labelledby="lh-tvcl">
           <h3 id="lh-tvcl">ความยาวปากมดลูก (TVCL)</h3>
           <div class="lab-inputs"><div class="lab-field"><label for="l-tvcl">TVCL (มม.)</label><input id="l-tvcl" data-hx="tvcl" type="number" inputmode="decimal" step="1" min="0" max="80"></div></div>
           <p class="rule-src">TVCL &lt; 25 มม. = ปากมดลูกสั้น ผลประเมินแสดงในแท็บซักประวัติและประเมินความเสี่ยง</p>
+        </article>
+        <article class="lab-card tas-card" aria-labelledby="lh-tas">
+          <h3 id="lh-tas">การอัลตราซาวด์หน้าท้อง (TAS)</h3>
+          <div class="tas-list">
+            <label class="check" for="tas-1"><input type="checkbox" id="tas-1"><span>1 จำนวนของทารก (Number of fetus)</span></label>
+            <label class="check" for="tas-2"><input type="checkbox" id="tas-2"><span>2 ท่าของเด็ก (Presentation)</span></label>
+            <label class="check" for="tas-3"><input type="checkbox" id="tas-3"><span>3 การเต้นของหัวใจทารก (Fetal heart beat)</span></label>
+            <label class="check" for="tas-4"><input type="checkbox" id="tas-4"><span>4 อายุครรภ์ (Parameter/Biometry) + น้ำหนักตัว (Estimated fetal weight)</span></label>
+            <label class="check" for="tas-5"><input type="checkbox" id="tas-5"><span>5 ความพิการ (Fetal anomaly)</span></label>
+            <label class="check" for="tas-6"><input type="checkbox" id="tas-6"><span>6 น้ำคร่ำ (Amniotic fluid level)</span></label>
+            <label class="check" for="tas-7"><input type="checkbox" id="tas-7"><span>7 ตำแหน่งรก (Placental location)</span></label>
+          </div>
         </article>
         <article class="lab-card thal-card" id="thalCard" aria-labelledby="lh-thal" hidden>
           <h3 id="lh-thal">ธาลัสซีเมีย: Hb typing และ PCR</h3>
@@ -661,6 +685,8 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
             <div class="lab-field"><label for="l-hbE">Hb E (%)</label><input id="l-hbE" data-lab="hbE" type="number" inputmode="decimal" step="0.1" min="0" max="100"></div>
             <div class="lab-field full"><span class="flabel" id="lb-hbOther">พบ Hb ผิดปกติชนิดอื่น (เช่น F, Bart's, H, CS)</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hbOther"><button type="button" data-labtoggle="hbOther" data-val="yes" aria-pressed="false">พบ</button></div></div>
+            <div class="lab-field full" id="f-bdna" hidden><span class="flabel" id="lb-bdna">Beta thalassemia DNA</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-bdna"><button type="button" data-labtoggle="bdna" data-val="b0" aria-pressed="false">Beta 0</button><button type="button" data-labtoggle="bdna" data-val="b+" aria-pressed="false">Beta +</button><button type="button" data-labtoggle="bdna" data-val="neg" aria-pressed="false">Negative</button></div></div>
             <div class="lab-field full"><span class="flabel" id="lb-pcr">PCR α-thalassemia 1</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-pcr"><button type="button" data-labtoggle="pcr" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="pcr" data-val="+" aria-pressed="false">positive</button></div></div>
           </div>
@@ -673,6 +699,8 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
             <div class="lab-field"><label for="l-hhbE">Hb E (%)</label><input id="l-hhbE" data-lab="hhbE" type="number" inputmode="decimal" step="0.1" min="0" max="100"></div>
             <div class="lab-field full"><span class="flabel" id="lb-hhbOther">พบ Hb ผิดปกติชนิดอื่น (เช่น F, Bart's, H, CS)</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hhbOther"><button type="button" data-labtoggle="hhbOther" data-val="yes" aria-pressed="false">พบ</button></div></div>
+            <div class="lab-field full" id="f-hbdna" hidden><span class="flabel" id="lb-hbdna">Beta thalassemia DNA</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="lb-hbdna"><button type="button" data-labtoggle="hbdna" data-val="b0" aria-pressed="false">Beta 0</button><button type="button" data-labtoggle="hbdna" data-val="b+" aria-pressed="false">Beta +</button><button type="button" data-labtoggle="hbdna" data-val="neg" aria-pressed="false">Negative</button></div></div>
             <div class="lab-field full"><span class="flabel" id="lb-hpcr">PCR α-thalassemia 1</span>
               <div class="seg seg-sm" role="group" aria-labelledby="lb-hpcr"><button type="button" data-labtoggle="hpcr" data-val="-" aria-pressed="false">negative</button><button type="button" data-labtoggle="hpcr" data-val="+" aria-pressed="false">positive</button></div></div>
           </div>
@@ -1168,7 +1196,7 @@ function thalCarrier(p) {
   var typed = p.a2 != null || p.e != null || p.other;
   if (!mcvKnown && !dcipKnown && !typed && !p.pcr) return null;
   var lowMcv = mcvKnown && p.mcv < RULES.MCV_LOW, dcipPos = p.dcip === '+';
-  var c = { beta: false, e: false, homoE: false, alpha: 'unknown', lines: [], status: 'pending', screenNeg: false, typed: typed };
+  var c = { beta: false, betaType: '', e: false, homoE: false, alpha: 'unknown', lines: [], status: 'pending', screenNeg: false, typed: typed };
   if (!typed) {
     if (lowMcv) c.lines.push('MCV < 80 fL: อาจเป็น Beta-0 carrier, Beta-E carrier หรือ Alpha-1 carrier');
     if (dcipPos) c.lines.push('DCIP positive: อาจเป็น Hb E (Beta-E carrier) หรือ Hb ผิดปกติอื่น');
@@ -1186,7 +1214,11 @@ function thalCarrier(p) {
       else if (eSum < RULES.HBE_TRAIT_MIN) { c.lines.push('Hb E + A2 = ' + eSum + '% (< 25%): Beta-E carrier สงสัย Alpha-1 carrier ร่วม (หรือขาดธาตุเหล็ก)'); c.alpha = 'suspect'; }
       else c.lines.push('Hb E + A2 = ' + eSum + '%: อยู่นอกเกณฑ์ในแผนภูมิ ปรึกษาแพทย์ผู้เชี่ยวชาญ');
     } else if (p.a2 != null && p.a2 > RULES.HBA2_BETA) {
-      c.beta = true; c.lines.push('Hb A2 ' + p.a2 + '% (> 3.5%): Beta carrier (แยก Beta-0 หรือ Beta+ ได้จาก Beta thalassemia DNA) ยังไม่ทราบ Alpha-1 ร่วม');
+      c.beta = true; c.a2High = true; c.lines.push('Hb A2 ' + p.a2 + '% (> 3.5%): Beta carrier ยังไม่ทราบ Alpha-1 ร่วม');
+      if (p.bdna === 'b0') { c.betaType = '0'; c.lines.push('Beta thalassemia DNA: Beta-0 carrier'); }
+      else if (p.bdna === 'b+') { c.betaType = '+'; c.lines.push('Beta thalassemia DNA: Beta+ carrier'); }
+      else if (p.bdna === 'neg') { c.betaType = 'neg'; c.beta = false; c.lines.push('Beta thalassemia DNA negative: ไม่เป็น Beta thalassemia carrier'); }
+      else c.dnaAt = c.lines.length;
       if (c.alpha === 'unknown') c.alpha = 'suspect';
     } else if (p.a2 != null && !p.other) {
       if (lowMcv) { c.lines.push('Hb typing ปกติ (Hb A2 ≤ 3.5%) และ MCV < 80 fL: สงสัย Alpha-1 carrier'); c.alpha = 'suspect'; }
@@ -1201,17 +1233,23 @@ function thalCarrier(p) {
 }
 /* จับคู่ภรรยาและสามี: โรคธาลัสซีเมียชนิดรุนแรง 3 ชนิดตาม CPG (Hb Bart's hydrops fetalis, beta-thal major, beta-thal/Hb E) */
 function thalCouple(w, h) {
+  var bt = function (t) { return t === '0' ? 'Beta-0' : t === '+' ? 'Beta+' : 'DNA negative'; };
   var risks = [], pend = [];
-  if (w.beta && h.beta) risks.push('Beta-thalassemia major');
+  var notes = [];
+  if (w.beta && h.beta) {
+    if (w.betaType === '+' && h.betaType === '+') notes.push('Beta+/Beta+: ตาม Thalassemia CPG ไม่จัดเป็นเบต้า-ธาลัสซีเมียชนิดรุนแรง');
+    else risks.push('Beta-thalassemia major' + (w.betaType && h.betaType ? ' (' + bt(w.betaType) + '/' + bt(h.betaType) + ')' : ' (รอผล Beta thalassemia DNA)'));
+  }
   if ((w.beta && h.e) || (w.e && h.beta)) risks.push('Beta-thalassemia/Hb E disease');
   if (w.alpha === 'yes' && h.alpha === 'yes') risks.push("Hb Bart's hydrops fetalis");
   else if ((w.alpha === 'yes' || w.alpha === 'suspect') && (h.alpha === 'yes' || h.alpha === 'suspect')) pend.push("Hb Bart's hydrops fetalis (รอผล PCR α-thalassemia 1)");
-  if (risks.length) return { status: 'abn', text: 'คู่เสี่ยงต่อ ' + risks.join(', ') + (pend.length ? '\nและอาจเสี่ยง ' + pend.join(', ') : '') + '\nส่งตรวจวินิจฉัยก่อนคลอด' };
-  if (pend.length) return { status: 'pending', text: 'อาจเป็นคู่เสี่ยง ' + pend.join(', ') };
+  var nt = notes.length ? '\n' + notes.join('\n') : '';
+  if (risks.length) return { status: 'abn', text: 'คู่เสี่ยงต่อ ' + risks.join(', ') + (pend.length ? '\nและอาจเสี่ยง ' + pend.join(', ') : '') + '\nส่งตรวจวินิจฉัยก่อนคลอด' + nt };
+  if (pend.length) return { status: 'pending', text: 'อาจเป็นคู่เสี่ยง ' + pend.join(', ') + nt };
   var clear = function (x) { return x.status === 'ok'; };
   var alphaBoth = w.alpha !== 'no' && h.alpha !== 'no';
-  if (clear(w) || clear(h) || (w.typed && h.typed && !alphaBoth)) return { status: 'ok', text: 'ไม่เป็นคู่เสี่ยงโรคธาลัสซีเมียชนิดรุนแรงจากผลที่กรอก' };
-  return { status: 'pending', text: 'ยังสรุปคู่เสี่ยงไม่ได้ กรอก Hb typing หรือผล PCR เพิ่ม' };
+  if (clear(w) || clear(h) || (w.typed && h.typed && !alphaBoth)) return { status: 'ok', text: 'ไม่เป็นคู่เสี่ยงโรคธาลัสซีเมียชนิดรุนแรงจากผลที่กรอก' + nt };
+  return { status: 'pending', text: 'ยังสรุปคู่เสี่ยงไม่ได้ กรอก Hb typing หรือผล PCR เพิ่ม' + nt };
 }
 
 function interpretLabs(L, gaW) {
@@ -1252,8 +1290,16 @@ function interpretLabs(L, gaW) {
       : { status: 'ok', text: 'ไม่เข้าเกณฑ์ซีด (Hct < 33% หรือ Hb < 11)' };
     if (low) R.flags.anemia = true;
   }
-  R.res.carrierW = thalCarrier({ mcv: mcv, dcip: L.dcip, a: num(L.hbA), a2: num(L.hbA2), e: num(L.hbE), other: L.hbOther === 'yes', pcr: L.pcr });
-  R.res.carrierH = thalCarrier({ mcv: num(L.hmcv), dcip: L.hdcip, a: num(L.hhbA), a2: num(L.hhbA2), e: num(L.hhbE), other: L.hhbOther === 'yes', pcr: L.hpcr });
+  R.res.carrierW = thalCarrier({ mcv: mcv, dcip: L.dcip, a: num(L.hbA), a2: num(L.hbA2), e: num(L.hbE), other: L.hbOther === 'yes', pcr: L.pcr, bdna: L.bdna });
+  R.res.carrierH = thalCarrier({ mcv: num(L.hmcv), dcip: L.hdcip, a: num(L.hhbA), a2: num(L.hhbA2), e: num(L.hhbE), other: L.hhbOther === 'yes', pcr: L.hpcr, bdna: L.hbdna });
+  /* ขั้นตอน Beta thalassemia DNA แสดงเมื่อคู่สมรสเป็น Beta carrier หรือมี Hb E ด้วย (ผู้ใช้ยืนยัน 18 ธ.ค. 2569) */
+  [[R.res.carrierW, R.res.carrierH, L.bdna], [R.res.carrierH, R.res.carrierW, L.hbdna]].forEach(function (x) {
+    var me = x[0], mate = x[1];
+    if (!me || !me.a2High) return;
+    var mateBeta = !!(mate && ((mate.a2High && mate.betaType !== 'neg') || mate.e));
+    me.showDna = mateBeta || !!x[2];
+    if (mateBeta && me.dnaAt != null) me.lines.splice(me.dnaAt, 0, 'ส่งตรวจ Beta thalassemia DNA เพื่อแยก Beta-0 หรือ Beta+');
+  });
   if (R.res.carrierW && R.res.carrierH) {
     R.res.couple = thalCouple(R.res.carrierW, R.res.carrierH);
     if (R.res.couple.status === 'abn') R.flags.thalAtRisk = true;
@@ -1285,8 +1331,10 @@ function interpretLabs(L, gaW) {
     if (L[x[0]] === '+') R.res[x[0]] = { status: 'abn', text: x[1] + ' positive: ' + x[2] };
     else if (L[x[0]] === '-') R.res[x[0]] = { status: 'ok', text: x[1] + ' negative' };
   });
-  if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ประเมินผู้ป่วย, ส่ง RPR titer และ พิจารณารักษาซิฟิลิส จากนั้นติดตาม RPR titer ที่ 1-3 เดือน เพื่อดูแนวโน้ม' };
+  if (L.syph === '+') R.res.syph = { status: 'abn', text: 'Syphilis Ab positive: ประเมินผู้ป่วย, ส่ง RPR titer และ พิจารณารักษาซิฟิลิส จากนั้นติดตาม RPR titer ที่ 1-3 เดือน เพื่อดูแนวโน้ม\n\nหากเป็นเคสที่มีหลักฐานชัดเจนว่าเคยรักษาซิฟิลิสมาแล้ว จะยังคงมี Syphilis Ab Positive (ให้ดู RPR titer เป็นหลัก ว่ามีการเพิ่มขึ้นหรือไม่)' };
   else if (L.syph === '-') R.res.syph = { status: 'ok', text: 'Syphilis Ab negative' };
+  if (L.hsyph === '+') R.res.hsyph = { status: 'abn', text: 'Syphilis Ab สามี positive: ประเมินผู้ป่วย, ส่ง RPR titer และ พิจารณารักษาซิฟิลิส จากนั้นติดตาม RPR titer ที่ 3-6 เดือน เพื่อดูแนวโน้ม\n\nหากเป็นเคสที่มีหลักฐานชัดเจนว่าเคยรักษาซิฟิลิสมาแล้ว จะยังคงมี Syphilis Ab Positive (ให้ดู RPR titer เป็นหลัก ว่ามีการเพิ่มขึ้นหรือไม่)' };
+  else if (L.hsyph === '-') R.res.hsyph = { status: 'ok', text: 'Syphilis Ab สามี negative' };
   return R;
 }
 
@@ -1471,7 +1519,7 @@ function evaluate(inp) {
   var catById = {}; CATS.forEach(function (c) { catById[c.id] = c; });
   var lastOut = null;
 
-  function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
+  function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', hsyph: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', bdna: '', hbdna: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
   function blankState() {
     var t = todayDayNum();
     return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, done: {} };
@@ -1927,17 +1975,20 @@ function evaluate(inp) {
   function renderLabs(lab) {
     setRes('#res-anemia', lab.res.anemia, 'กรอก Hct หรือ Hb');
     setRes('#res-thal', lab.res.thal, 'กรอก MCV, DCIP หรือ Hct ของภรรยา');
-    var cr = function (c) { return c ? { status: c.status, text: c.lines.join('\n') } : null; };
+    var cr = function (c) { return c ? { status: c.status, text: c.lines.join('\n\n') } : null; };
     setRes('#res-carrierW', cr(lab.res.carrierW), 'กรอก MCV, DCIP หรือผล Hb typing ของภรรยา');
     setRes('#res-carrierH', cr(lab.res.carrierH), 'กรอก MCV, DCIP หรือผล Hb typing ของสามี');
     setRes('#res-couple', lab.res.couple, 'ต้องมีผลของทั้งภรรยาและสามี');
-    var L = state.labs, typed = ['hbA', 'hbA2', 'hbE', 'hbOther', 'pcr', 'hhbA', 'hhbA2', 'hhbE', 'hhbOther', 'hpcr'].some(function (k) { return L[k] != null && L[k] !== ''; });
+    var L = state.labs, typed = ['hbA', 'hbA2', 'hbE', 'hbOther', 'pcr', 'bdna', 'hhbA', 'hhbA2', 'hhbE', 'hhbOther', 'hpcr', 'hbdna'].some(function (k) { return L[k] != null && L[k] !== ''; });
+    $('#f-bdna').hidden = !(lab.res.carrierW && lab.res.carrierW.showDna);
+    $('#f-hbdna').hidden = !(lab.res.carrierH && lab.res.carrierH.showDna);
     $('#thalCard').hidden = !((lab.res.thal && lab.res.thal.status === 'abn') || typed || L.thalAtRisk);
     setRes('#res-gct', lab.res.gct, 'กรอกค่า 50 g-GCT');
     setRes('#res-ogtt', lab.res.ogtt, 'กรอกค่า OGTT ที่มี');
     setRes('#res-rh', lab.res.rh, 'เลือก Rh ของภรรยา');
     setRes('#res-nipt', lab.res.nipt, 'เลือกผล NIPT ถ้ามี');
     setRes('#res-syph', lab.res.syph, 'เลือกผล ถ้ามี');
+    setRes('#res-hsyph', lab.res.hsyph, 'เลือกผล ถ้ามี');
     setRes('#res-hiv', lab.res.hiv, 'เลือกผล ถ้ามี');
     setRes('#res-hhiv', lab.res.hhiv, 'เลือกผล ถ้ามี');
     setRes('#res-hbsag', lab.res.hbsag, 'เลือกผล ถ้ามี');
