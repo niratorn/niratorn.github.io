@@ -4,6 +4,8 @@ repo นี้ทำงานอย่างเดียว คือรับ�
 
 นอกจากนี้ยังเก็บแอป ANC Navigator ไว้ในโฟลเดอร์ `anc/` เปิดได้ที่ `https://niratorn.github.io/anc/` ไฟล์ต้นฉบับอยู่ที่ `D:\Phichithospital\Research CDS for pregnant women\index.html` ให้แก้ที่ต้นฉบับแล้วคัดลอกมาทับ `anc/index.html` อย่าแก้ในโฟลเดอร์นี้โดยตรง
 
+โหมด Quiz อยู่ที่ `anc/quiz/` เปิดได้ที่ `https://niratorn.github.io/anc/quiz/` คะแนน คำถาม และเฉลยอยู่ที่ระบบเก็บคะแนนบน Netlify (โปรเจกต์ `pch-anc-quiz`) ไม่ได้อยู่ใน repo นี้ เพราะไฟล์ทุกไฟล์ในนี้เปิดอ่านได้สาธารณะ ต้นฉบับของทั้งสองส่วนอยู่ในโฟลเดอร์ `quiz` และ `quiz-backend` ข้าง `index.html` ต้นฉบับ
+
 ที่อยู่ของ GitHub Pages แยกตัวพิมพ์เล็กใหญ่ เว็บ OBdating จึงเปิดได้ที่ `https://niratorn.github.io/OBdating/` เท่านั้น เมื่อมี repo นี้ คนที่พิมพ์ `/obdating` หรือ `/OBDATING` หรือสะกดตัวพิมพ์แบบอื่น จะถูกพาไปที่ `/OBdating/` เอง
 
 ## ทำงานอย่างไร
