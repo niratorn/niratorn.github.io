@@ -297,7 +297,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     function go(s) { S = s; shown = ''; render(); if (!refresh) refresh = loop(function () { return host({ action: 'poll' }); }, function (x) { if (x.denied) { pin = null; keep('pin', null); login('กรุณาใส่รหัสผู้สอนอีกครั้ง'); return; } if (shown === 'login' || shown === 'history' || acting) return; S = x; render(); }, function () { return !S ? 3000 : { lobby: 1500, question: 1000, post: 5000 }[S.phase] || 15000; }); }
     function act(action, btn) {
       if (acting) return; acting = true; if (btn) btn.disabled = true;
-      host({ action: action, sid: S && S.sid, from: S && S.phase + ':' + S.q }).then(function (s) { S = s; net(''); shown = ''; render(); }, function (e) { net(errText(e)); if (btn) btn.disabled = false; }).finally(function () { acting = false; });
+      host({ action: action, sid: S && S.sid, from: S && S.phase + ':' + S.q }).then(function (s) { S = s; net(''); shown = ''; render(); }, function (e) { net(errText(e)); if (btn) btn.disabled = false; }).finally(function () { acting = false; if (refresh) refresh(); });
     }
     function btn(text, action, cls) { var b = h('button.btn.' + (cls || 'pri'), { type: 'button', on: { click: function () { act(action, b); } } }, text); return b; }
     // กดสองครั้งเพื่อยืนยัน ใช้กับคำสั่งที่ปิดห้องเดิม
