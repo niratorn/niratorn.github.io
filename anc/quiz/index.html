@@ -314,7 +314,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       if (fresh) {
         music.set(null);
         put(stage, h('div.lobby', null, qr(), h('div', null, h('h2.big', null, 'Pretest: Timing of delivery'), h('p.sub', null, '5 ข้อ ข้อละ 30 วินาที ตอบถูกและเร็วได้คะแนนมาก'), h('p.count', { id: 'cnt' }), h('p.sub', null, 'คนในห้อง'), h('div.names', { id: 'names' }))),
-          h('div.bar', null, h('div.bar', null, h('button.btn.ghost', { type: 'button', on: { click: function (e) { var p = e.target.textContent === 'เล่นเพลงรอ'; music.set(p ? 'lobby' : null, 0); e.target.textContent = p ? 'หยุดเพลงรอ' : 'เล่นเพลงรอ'; } } }, 'เล่นเพลงรอ'), histBtn()), btn('เริ่ม Pretest', 'start')));
+          h('div.bar', null, h('div.bar', null, h('button.btn.ghost', { type: 'button', on: { click: function (e) { var p = e.target.textContent === 'เล่นเพลงรอ'; music.set(p ? 'lobby' : null, 0); e.target.textContent = p ? 'หยุดเพลงรอ' : 'เล่นเพลงรอ'; } } }, 'เล่นเพลงรอ'), histBtn(), sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new')), btn('เริ่ม Pretest', 'start')));
       }
       $('#cnt').textContent = S.players.length;
       put($('#names'), S.players.map(function (n) { return h('span', null, n); }));
@@ -351,7 +351,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     function reveal(fresh) {
       if (!fresh) return;
       music.set(null); music.reveal(); setTimeout(function () { if (S.phase === 'reveal') music.set('lobby', 0); }, 1100);
-      put(stage, h('div.bar', null, h('h2', null, 'เฉลยข้อ ' + (S.q + 1)), btn(S.q + 1 < S.total ? 'ข้อต่อไป' : 'ประกาศผู้ชนะ', 'next')),
+      put(stage, h('div.bar', null, h('h2', null, 'เฉลยข้อ ' + (S.q + 1)), h('div.bar', null, sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new'), btn(S.q + 1 < S.total ? 'ข้อต่อไป' : 'ประกาศผู้ชนะ', 'next'))),
         h('div.split', null,
           h('div', null, h('div.opts', null, S.question.choices.map(function (c, i) { return opt('div', i, c, i === S.answer ? 'win' : 'off', h('em', null, S.dist[i] + ' คน')); })), h('p.why', null, S.why)),
           h('div', null, h('h2.big', null, 'คะแนนสูงสุด'), board())));
@@ -360,7 +360,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       if (!fresh) return;
       music.set(null); music.win();
       var b = S.board.slice(0, 3), order = [b[1], b[0], b[2]], pos = [2, 1, 3];
-      put(stage, h('div.bar', null, h('h2', null, 'ผู้ชนะ Pretest'), btn('เปิด Posttest', 'post')),
+      put(stage, h('div.bar', null, h('h2', null, 'ผู้ชนะ Pretest'), h('div.bar', null, sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new'), btn('เปิด Posttest', 'post'))),
         h('div.podium', null, order.map(function (r, i) { return r ? h('div.pod.r' + pos[i], null, h('strong', null, r.name), h('div', null, h('b', null, r.rank), h('span', null, r.pts.toLocaleString('en-US') + ' คะแนน'), h('br'), 'ถูก ' + r.ok + ' จาก 5 ข้อ')) : h('div'); })),
         h('p.sub', null, 'สอนก่อนได้เลย คะแนนเก็บไว้แล้ว เมื่อพร้อมจึงกดเปิด Posttest'));
     }
