@@ -223,12 +223,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     function boot() {
       if (!ac) {
         var C = window.AudioContext || window.webkitAudioContext; if (!C) return false;
+        // iPhone ปิดเสียงเว็บตามสวิตช์เงียบ เว้นแต่บอกว่าเป็นการเล่นเพลง
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
         ac = new C(); out = ac.createGain(); out.gain.value = on ? .5 : 0;
         var cp = ac.createDynamicsCompressor(); out.connect(cp); cp.connect(ac.destination);
         noise = ac.createBuffer(1, ac.sampleRate * .4, ac.sampleRate);
         var d = noise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       }
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') { var p = ac.resume(); if (p && p.catch) p.catch(function () {}); }
       return true;
     }
     function hz(n) { return 220 * Math.pow(2, n / 12); }
@@ -267,6 +269,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         for (var i = 0; i < 44; i++) hiss(t + i * .068, .06, .05 + i * .006, 1200);
         setTimeout(function () { hiss(ac.currentTime, .4, .4, 3000); chord([[3, 7, 10], [3, 7, 10], [3, 7, 10], [8, 12, 15], [10, 14, 17], [15, 19, 22]], .17, .75, 'sawtooth', .13); }, 3000);
       },
+      // iPhone ยอมให้เริ่มเสียงเฉพาะตอนแตะจอ และหยุดเสียงเมื่อสลับแท็บ
+      unlock: function () { boot(); },
+      wake: function () { if (ac) boot(); },
       isOn: function () { return on; },
       toggle: function () { on = !on; keep('mute', on ? null : '1'); if (boot()) out.gain.value = on ? .5 : 0; return on; }
     };
@@ -281,6 +286,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     if (!document.documentElement.requestFullscreen) bF.hidden = true;
     function label() { bS.textContent = music.isOn() ? 'ปิดเสียง' : 'เปิดเสียง'; }
     label(); put(app, top([bS, bF]), stage);
+    ['touchend', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, music.unlock, true); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) music.wake(); });
     var host = function (o) { return call('host', Object.assign({ pin: pin }, o)); };
 
     function login(msg) {
@@ -297,7 +304,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     function go(s) { S = s; shown = ''; render(); if (!refresh) refresh = loop(function () { return host({ action: 'poll' }); }, function (x) { if (x.denied) { pin = null; keep('pin', null); login('กรุณาใส่รหัสผู้สอนอีกครั้ง'); return; } if (shown === 'login' || shown === 'history' || acting) return; S = x; render(); }, function () { return !S ? 3000 : { lobby: 1500, question: 1000, post: 5000 }[S.phase] || 15000; }); }
     function act(action, btn) {
       if (acting) return; acting = true; if (btn) btn.disabled = true;
-      host({ action: action, sid: S && S.sid, from: S && S.phase + ':' + S.q }).then(function (s) { S = s; net(''); shown = ''; render(); }, function (e) { net(errText(e)); if (btn) btn.disabled = false; }).finally(function () { acting = false; });
+      host({ action: action, sid: S && S.sid, from: S && S.phase + ':' + S.q }).then(function (s) { S = s; net(''); shown = ''; render(); }, function (e) { net(errText(e)); if (btn) btn.disabled = false; }).finally(function () { acting = false; if (refresh) refresh(); });
     }
     function btn(text, action, cls) { var b = h('button.btn.' + (cls || 'pri'), { type: 'button', on: { click: function () { act(action, b); } } }, text); return b; }
     // กดสองครั้งเพื่อยืนยัน ใช้กับคำสั่งที่ปิดห้องเดิม
