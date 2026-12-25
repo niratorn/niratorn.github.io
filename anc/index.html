@@ -483,6 +483,18 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 @media (max-width:760px){.quiz-link{width:100%;font-size:1.0625rem;padding:9px 16px}}
 @media (max-width:760px){.qr-box{display:none}}
 @media print{.qr-box{display:none}}
+/* Christmas banner: sits in the empty top right of the masthead, a row of its own on phones. Remove .xmas after the season. */
+.masthead{position:relative}
+.xmas{border:1px solid var(--rule);position:absolute;top:16px;right:24px;width:min(675px,calc(100% - 230px));height:104px;overflow:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#14233F,#2B3E63 78%,#E9F1FA 79%,#fff)}
+.xmas-tree{height:96px;width:auto;flex:none;align-self:flex-end;margin-bottom:4px}
+.xmas-text{position:relative;z-index:1;font:700 2.6rem/1.1 var(--font-display);color:#FFE08A;white-space:nowrap;margin-bottom:16px;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.snow{position:absolute;left:0;right:0;top:-120px;height:240px;pointer-events:none}
+.s1{background:radial-gradient(circle at 86px 23px,#fff 1px,transparent 1.7px),radial-gradient(circle at 105px 87px,#fff 1px,transparent 1.7px),radial-gradient(circle at 16px 13px,#fff 1px,transparent 1.7px),radial-gradient(circle at 141px 16px,#fff 1px,transparent 1.7px),radial-gradient(circle at 97px 78px,#fff 1px,transparent 1.7px),radial-gradient(circle at 18px 68px,#fff 1px,transparent 1.7px),radial-gradient(circle at 58px 8px,#fff 1px,transparent 1.7px);background-size:190px 120px;opacity:.75}
+.s2{background:radial-gradient(circle at 26px 59px,#fff 1.7px,transparent 2.4px),radial-gradient(circle at 111px 12px,#fff 1.7px,transparent 2.4px),radial-gradient(circle at 65px 15px,#fff 1.7px,transparent 2.4px),radial-gradient(circle at 145px 58px,#fff 1.7px,transparent 2.4px),radial-gradient(circle at 19px 109px,#fff 1.7px,transparent 2.4px);background-size:230px 120px;opacity:.85}
+.s3{background:radial-gradient(circle at 67px 32px,#fff 2.5px,transparent 3.2px),radial-gradient(circle at 35px 77px,#fff 2.5px,transparent 3.2px),radial-gradient(circle at 207px 10px,#fff 2.5px,transparent 3.2px);background-size:270px 120px;opacity:.95}
+@media (prefers-reduced-motion: no-preference){.s1{animation:snowfall 11s linear infinite}.s2{animation:snowfall 7.5s linear infinite}.s3{animation:snowfall 5s linear infinite}}
+@keyframes snowfall{from{transform:translateY(0)}to{transform:translateY(120px)}}
+@media (max-width:760px){.xmas{position:relative;top:auto;right:auto;width:100%;height:76px;gap:12px}.xmas-tree{height:70px}.xmas-text{font-size:1.75rem;margin-bottom:12px}}
 </style>
 </head>
 <body>
@@ -496,6 +508,11 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
     <h1>PCH ANC guide</h1>
     <p>ช่วยตัดสินใจเมื่อหญิงตั้งครรภ์มาฝากครรภ์ ตามตาราง ANC timeline 2568 โรงพยาบาลพิจิตร</p>
   </div>
+  </div>
+  <div class="xmas no-print" role="img" aria-label="Merry X Mas">
+    <svg class="xmas-tree" viewBox="0 0 150 116" aria-hidden="true"><g transform="translate(-6 38) scale(0.68)"><rect x="44" y="98" width="12" height="14" rx="2" fill="#7A4B2A"/><path d="M50 52L88 101H12z" fill="#164E35"/><path d="M50 32L80 76H20z" fill="#1A5B3E"/><path d="M50 12L71 50H29z" fill="#1F6A48"/></g><g transform="translate(92 46) scale(0.6)"><rect x="44" y="98" width="12" height="14" rx="2" fill="#7A4B2A"/><path d="M50 52L88 101H12z" fill="#164E35"/><path d="M50 32L80 76H20z" fill="#1A5B3E"/><path d="M50 12L71 50H29z" fill="#1F6A48"/></g><g transform="translate(25 2) scale(1)"><rect x="44" y="98" width="12" height="14" rx="2" fill="#7A4B2A"/><path d="M50 52L88 101H12z" fill="#1F7540"/><path d="M50 32L80 76H20z" fill="#278C4D"/><path d="M50 12L71 50H29z" fill="#2FA35B"/><circle cx="44" cy="38" r="3.6" fill="#FF6B6B"/><circle cx="57" cy="45" r="3.6" fill="#FFD54A"/><circle cx="37" cy="60" r="3.6" fill="#6EC6FF"/><circle cx="52" cy="64" r="3.6" fill="#FF6B6B"/><circle cx="66" cy="68" r="3.6" fill="#FFD54A"/><circle cx="29" cy="86" r="3.6" fill="#FFD54A"/><circle cx="46" cy="90" r="3.6" fill="#6EC6FF"/><circle cx="61" cy="87" r="3.6" fill="#FF6B6B"/><circle cx="74" cy="93" r="3.6" fill="#6EC6FF"/><path d="M50 0l3.6 8.4 9.1.8-6.9 6 2.1 8.9L50 19.4l-7.9 4.7 2.1-8.9-6.9-6 9.1-.8z" fill="#FFD54A"/></g></svg>
+    <span class="xmas-text" aria-hidden="true">Merry X Mas</span>
+    <i class="snow s1" aria-hidden="true"></i><i class="snow s2" aria-hidden="true"></i><i class="snow s3" aria-hidden="true"></i>
   </div>
   <a class="btn btn-primary quiz-link no-print" href="quiz/">โหมด Quiz</a>
   <div class="mast-side">
@@ -831,7 +848,7 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 
 <script id="anc-data">
 /* ===== ข้อมูล: ทุกช่วงอายุครรภ์และทุกเกณฑ์มาจาก 3.2 ANC timeline 2568.1.xlsx เว้นแต่ระบุแหล่งอื่น ===== */
-var DATA_VERSION = 'v0.6 (18 ธ.ค. 2569)';
+var DATA_VERSION = 'v1.0 วันที่ 25 ธ.ค 69';
 
 var RULES = {
   TABLE_FIRST_WEEK: 4,
