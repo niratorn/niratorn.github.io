@@ -222,6 +222,11 @@ fieldset.dt legend{font-size:.875rem;font-weight:500;padding:0;margin-bottom:2px
 .tod-t tr.rg-pih td{background:#FBE6D6}.tod-t tr.rg-gdm td{background:#E3F3E3}.tod-t tr.rg-cx td{background:#DDEBFA}
 .tod-t tr.rg-pih .bt,.tod-t tr.rg-gdm .bt,.tod-t tr.rg-cx .bt{background:transparent}
 .tod-t tr.rg-pih td:first-child{box-shadow:inset 5px 0 0 #D9733A}.tod-t tr.rg-gdm td:first-child{box-shadow:inset 5px 0 0 #2E9A47}.tod-t tr.rg-cx td:first-child{box-shadow:inset 5px 0 0 #2F6FC2}
+.tod-top{display:flex;align-items:center;gap:12px 24px}
+.tod-top .lead{flex:0 1 70ch;margin-bottom:0}
+.tod-slides{flex:1 0 auto;display:flex;justify-content:center}
+.tod-slides .btn{font-size:1.125rem;padding:12px 24px;text-decoration:none;white-space:nowrap}
+@media (max-width:760px){.tod-top{flex-direction:column;align-items:stretch}.tod-top .lead{flex:none}.tod-slides .btn{width:100%;font-size:1rem}}
 .tod-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.875rem}
 .rg-key{display:inline-flex;align-items:center;gap:6px}
 .rg-key i{width:16px;height:16px;border-radius:4px;display:inline-block}
@@ -801,7 +806,10 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
     </section>
 
     <section class="panel" id="panel-tod" role="tabpanel" aria-labelledby="tab-tod" hidden>
-      <p class="lead">อายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ การฝากครรภ์มีจุดสิ้นสุดเสมอ แพทย์ต้องตัดสินใจให้คลอด กรอบเส้นประสีดำ คือ ช่วง GA 34 ถึง 36 wk (Late preterm) ซึ่งเป็นกรอบที่ช่วยในการจำ สำหรับ GA 34 และ 37 wk<span class="tod-swipe"> เลื่อนตารางซ้ายขวาเพื่อดูให้ครบ</span></p>
+      <div class="tod-top">
+        <p class="lead">อายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ การฝากครรภ์มีจุดสิ้นสุดเสมอ แพทย์ต้องตัดสินใจให้คลอด กรอบเส้นประสีดำ คือ ช่วง GA 34 ถึง 36 wk (Late preterm) ซึ่งเป็นกรอบที่ช่วยในการจำ สำหรับ GA 34 และ 37 wk<span class="tod-swipe"> เลื่อนตารางซ้ายขวาเพื่อดูให้ครบ</span></p>
+        <div class="tod-slides no-print"><a class="btn btn-primary" href="https://docs.google.com/presentation/d/1TxdNbqjAXtTIZfmU7LaOrAa0KdjPz6ZrNMTwCGrWLgo/edit?usp=sharing" target="_blank" rel="noopener noreferrer">สไลด์ประกอบการสอน</a></div>
+      </div>
       <div class="tod-legend" id="todLegend"></div>
       <div class="tod-scroll"><div class="tod-wrap" id="todWrap"><table class="tod-t" id="todTable"></table><div class="memo-box" data-from="34" data-to="36"></div></div></div>
       <div class="tod-notes" id="todNotes"></div>
