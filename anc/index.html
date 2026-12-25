@@ -430,6 +430,35 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 16px}
 .crit-card summary{cursor:pointer;font-weight:600;color:var(--plum-strong)}
 .crit-card .crit-body{font-size:.95rem;margin-top:8px}
+.crit-lead{font-size:.875rem;color:var(--muted)}
+.crit-n{font:600 .75rem var(--font-display);border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--late-soft);color:var(--late);white-space:nowrap}
+.crit-item{vertical-align:top;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:6px;padding:3px 6px;margin:1px 0;cursor:pointer}
+.crit-item:not(.is-on):not(:disabled)>span{text-decoration:underline dotted var(--muted);text-underline-offset:4px}
+.crit-item:hover:not(:disabled){background:var(--plum-soft)}
+.crit-item:disabled{opacity:.5;cursor:default}
+.crit-item.is-on{background:var(--late-soft);color:var(--late);font-weight:600;box-shadow:inset 0 0 0 1px var(--late)}
+.crit-item.is-on>span::before{content:"✓ "}
+.crit-parts .crit-item{vertical-align:baseline}
+.crit-row{display:flex;align-items:center;gap:8px}
+.crit-row .crit-item{flex:none;max-width:62%}
+/* กล่องข้อความสูง 0 ในการจัดวาง จึงไม่ดันบรรทัดอื่นลง */
+.crit-slot{flex:1;min-width:0;height:0;display:flex;align-items:center}
+/* สำเนาที่มองไม่เห็นของข้อความแบบ highlight จองขนาดไว้ก่อน บรรทัดอื่นจึงไม่ขยับเมื่อถูก highlight */
+.crit-item{display:inline-grid}
+.crit-item>span,.crit-item::after{grid-area:1/1}
+.crit-item::after{content:"✓ " attr(data-t);font-weight:600;visibility:hidden}
+.crit-note{font-size:.8125rem;line-height:1.3;color:var(--late);background:var(--surface);border:1px dashed var(--late);border-radius:6px;padding:1px 7px}
+.crit-note:empty{display:none}
+.auto-wrap{position:relative;display:block}
+/* ป้ายอยู่ในช่องกรอกชิดขวา จึงไม่ดันเนื้อหาอื่น */
+.auto-tag{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;font-size:.6875rem;color:var(--late);pointer-events:none;white-space:nowrap}
+.auto-tag[hidden]{display:none}
+input.is-auto{appearance:textfield;-moz-appearance:textfield}
+input.is-auto::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input.is-auto{border-color:var(--late);border-style:dashed}
+.is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+#panel-hx{overflow-anchor:none}
+@media (max-width:760px){.crit-item{padding:7px 8px;min-width:36px}.crit-row{gap:5px;min-height:38px}.crit-note{font-size:.6875rem;line-height:1.25;padding:1px 5px}}
 .hx-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:grid;gap:6px}
 .hx-card h3{font-size:1.05rem;font-weight:600}
 .hx-card h4{font:600 .875rem var(--font-display);color:var(--plum-strong);margin:8px 0 0}
@@ -1225,6 +1254,19 @@ var CRITERIA = {
     score: { text: 'Preterm prediction score ยังไม่ได้ใช้: ระบบคะแนนที่ตีพิมพ์มี 12 ระบบ (Creasy ถูกประเมินบ่อยที่สุด) ค่า LR+ กระจายตั้งแต่ 1.0 ถึง 38.8 คุณภาพหลักฐานค่อนข้างต่ำ และยังไม่พบ RCT ที่ทดสอบว่าการใช้คะแนนช่วยป้องกันการคลอดก่อนกำหนด', srcs: ['honest', 'cochrane'] } }
 };
 
+/* จับคู่ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" กับช่องในแบบซักประวัติ ลำดับตรงกับ CRITERIA[x].hospital
+   k = ช่องติ๊ก, m = เกณฑ์ตัวเลขใน critRules และ CRIT_FILL
+   ข้อที่รวมหลายช่องแยกเป็นชิ้นด้วย parts ข้อความที่ไม่มี k หรือ m เป็นคำเชื่อม */
+var CRIT_LINKS = {
+  pe: { items: [{ k: 'pPE' }, { k: 'cht' }, { k: 'odm' }, { k: 'ckd' }, { k: 'sle' }, { k: 'twin' }, { k: 'ivf' }],
+    items2: [{ m: 'g1' }, { m: 'older' }, { m: 'peBmi' }, { k: 'p10y' }, { k: 'fPE' }, { k: 'pLBW' }] },
+  dm: { items: [{ m: 'dmBmi' }, { m: 'older' }, { k: 'fDM' }, { k: 'uSugar' }, { k: 'pGDM' },
+    { parts: [{ t: 'ครรภ์แฝด', k: 'twin' }, { t: ' หรือ' }, { t: 'เคยคลอดบุตรน้ำหนัก ≥ 4,000 g', k: 'pMacro' }, { t: ' หรือ' }, { t: 'มีประวัติทารกตายคลอด', k: 'pStill' }] }] },
+  ptb: { items: [{ k: 'pPTB' }, { k: 'pLBW' }, { m: 'teenThin' }, { m: 'teenHb' }],
+    items2: [{ k: 'caries' }, { k: 'uti' }, { m: 'anemic' }, { k: 'subst' },
+      { parts: [{ t: 'โรคทางอายุรกรรม เช่น ' }, { t: 'DM', k: 'odm' }, { t: ' ' }, { t: 'HT', k: 'cht' }, { t: ' ' }, { t: 'Thyroid', k: 'thyroid' }] }] }
+};
+
 /* ซักประวัติและตรวจร่างกาย: ทุกข้อมาจาก "แบบประเมิน Preterm GDM PIH.xlsx" ของ รพ.พิจิตร
    t = แบบประเมินที่ใช้ข้อนี้ (ptb, dm, pe), sec = หมวดในหน้าซักประวัติ */
 var HX_SECS = [
@@ -1551,10 +1593,84 @@ function interpretLabs(L, gaW) {
   return R;
 }
 
-function bmiOf(hx) {
+function bmiCalc(hx) {
   var w = num(hx && hx.wt), h = num(hx && hx.ht);
   if (w == null || h == null || w <= 0 || h <= 0) return null;
   return w / ((h / 100) * (h / 100));
+}
+/* BMI: คำนวณจากน้ำหนักและส่วนสูงก่อน ถ้าไม่มีจึงใช้ BMI ที่กรอกตรง */
+function bmiOf(hx) {
+  var c = bmiCalc(hx), d = num(hx && hx.bmi);
+  return c != null ? c : (d != null && d > 0 ? d : null);
+}
+
+/* เกณฑ์ตัวเลขที่ใช้ highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ใช้ค่าตัดเดียวกับ assessRisk */
+function critRules(hx, labs) {
+  hx = hx || {}; labs = labs || {};
+  var age = num(hx.age), bmi = bmiOf(hx), hb = num(labs.hb), hct = num(labs.hct), g1 = num(hx.g) === 1;
+  var teen = g1 && age != null && age <= RULES.TEEN_AGE;
+  return {
+    g1: g1, older: age != null && age >= RULES.RISK_AGE,
+    peBmi: bmi != null && bmi >= RULES.PE_BMI, dmBmi: bmi != null && bmi >= RULES.DM_BMI,
+    teenThin: teen && bmi != null && bmi < RULES.TEEN_BMI, teenHb: teen && hb != null && hb < RULES.TEEN_HB,
+    anemic: (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW)
+  };
+}
+/* ค่าที่กรอกให้เมื่อกดเกณฑ์ตัวเลข: ค่าที่ขอบเกณฑ์พอดี f = ช่อง, v = ค่า, dir 1 = ต้อง ≥ v, -1 = ต้อง ≤ v, 0 = เท่ากับ v */
+var CRIT_FILL = (function () {
+  var below = function (x) { return Math.round((x - 0.1) * 10) / 10; };
+  var g1 = { f: 'g', v: 1, dir: 0 }, teen = { f: 'age', v: RULES.TEEN_AGE, dir: -1 };
+  return {
+    g1: [g1], older: [{ f: 'age', v: RULES.RISK_AGE, dir: 1 }],
+    dmBmi: [{ f: 'bmi', v: RULES.DM_BMI, dir: 1 }], peBmi: [{ f: 'bmi', v: RULES.PE_BMI, dir: 1 }],
+    teenThin: [g1, teen, { f: 'bmi', v: below(RULES.TEEN_BMI), dir: -1 }],
+    teenHb: [g1, teen, { f: 'hb', v: below(RULES.TEEN_HB), dir: -1 }],
+    anemic: [{ f: 'hb', v: below(RULES.HB_LOW), dir: -1 }]
+  };
+})();
+function fillFits(n, x) { return n.dir === 0 ? x === n.v : (n.dir > 0 ? x >= n.v : x <= n.v); }
+function fillNeed(m, f) { return CRIT_FILL[m].filter(function (n) { return n.f === f; })[0]; }
+/* กดเกณฑ์ตัวเลข m: กรอกค่าให้หรือเอาค่าที่กรอกให้ออก แก้ hx, labs, auto โดยตรง
+   auto[ช่อง] = เกณฑ์ที่ทำให้กรอกค่านั้น ค่าที่ผู้ใช้กรอกเองไม่ถูกเขียนทับ คืน { conflict: ช่อง } หรือ { typed: true } เมื่อไม่ได้เปลี่ยนอะไร */
+function toggleCritFill(m, hx, labs, auto) {
+  var store = function (f) { return f === 'hb' ? labs : hx; };
+  var has = function (v) { return v != null && v !== ''; };
+  var drop = function (rule) {
+    Object.keys(auto).forEach(function (f) {
+      if (auto[f].indexOf(rule) < 0) return;
+      auto[f] = auto[f].filter(function (x) { return x !== rule; });
+      if (!auto[f].length) { delete auto[f]; store(f)[f] = ''; return; }
+      var needs = auto[f].map(function (x) { return fillNeed(x, f); });
+      store(f)[f] = String(needs.filter(function (n) { return needs.every(function (o) { return fillFits(o, n.v); }); })[0].v);
+    });
+  };
+  if (critRules(hx, labs)[m]) {
+    var mine = CRIT_FILL[m].filter(function (n) { return auto[n.f]; });
+    if (!mine.length) return { typed: true };
+    drop(m);
+    if (critRules(hx, labs)[m]) mine.forEach(function (n) { (auto[n.f] || []).slice().forEach(drop); });
+    return {};
+  }
+  var userVal = function (f) {
+    if (f === 'bmi' && bmiCalc(hx) != null) return bmiCalc(hx);
+    return !auto[f] && has(store(f)[f]) ? num(store(f)[f]) : null;
+  };
+  var bad = CRIT_FILL[m].filter(function (n) { var u = userVal(n.f); return u != null && !fillFits(n, u) && !(n.f === 'bmi' && n.dir < 0 && u < RULES.TEEN_BMI) && !(n.f === 'hb' && u < (m === 'teenHb' ? RULES.TEEN_HB : RULES.HB_LOW)); })[0];
+  if (bad) return { conflict: bad.f };
+  CRIT_FILL[m].forEach(function (n) {
+    if (userVal(n.f) != null) return;
+    (auto[n.f] || []).slice().forEach(function (x) { if (!fillFits(fillNeed(x, n.f), n.v)) drop(x); });
+    auto[n.f] = (auto[n.f] || []).concat(m);
+    store(n.f)[n.f] = String(n.v);
+  });
+  return {};
+}
+/* ช่องหมวดครรภ์ก่อนไม่นำมาคิดเมื่อเป็น G1 */
+function critBlocked(link, g1) {
+  return !!(g1 && link.k && HX_ITEMS.some(function (it) { return it.id === link.k && it.sec === 'prev'; }));
+}
+function critOn(link, hx, rules) {
+  return link.k ? !!(hx && hx[link.k]) && !critBlocked(link, rules.g1) : !!rules[link.m];
 }
 
 /* ประเมิน Preterm GDM PIH ตามแบบประเมินของ รพ.พิจิตร จากข้อมูลซักประวัติ ตรวจร่างกาย และ Lab */
@@ -1735,7 +1851,7 @@ function evaluate(inp) {
   function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', hsyph: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', bdna: '', hbdna: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
   function blankState() {
     var t = todayDayNum();
-    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, done: {} };
+    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, auto: {}, done: {} };
   }
   function exampleState() {
     var s = blankState(), t = todayDayNum();
@@ -1758,14 +1874,23 @@ function evaluate(inp) {
       }).join('');
     });
   }
+  var critLinks = [];
   function critHTML(key) {
     var c = CRITERIA[key], h = '';
     if (!c) return '';
-    var list = function (arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    var btn = function (link, text) {
+      if (!link.k && !link.m) return esc(text);
+      critLinks.push({ key: key, link: link });
+      var h = '<button type="button" class="crit-item" data-crit="' + (critLinks.length - 1) + '" data-t="' + esc(text) + '"><span>' + esc(text) + '</span></button>';
+      return link.m ? '<div class="crit-row">' + h + '<span class="crit-slot"><span class="crit-note" role="status"></span></span></div>' : h;
+    };
+    var list = function (arr, links) { return '<ul>' + arr.map(function (x, i) {
+      return '<li' + (links[i].parts ? ' class="crit-parts"' : '') + '>' + (links[i].parts ? links[i].parts.map(function (p) { return btn(p, p.t); }).join('') : btn(links[i], x)) + '</li>';
+    }).join('') + '</ul>'; };
     if (c.hospital) {
       h += '<p class="is-used">เกณฑ์ที่แอปใช้ตอนนี้: แบบประเมินของ รพ.พิจิตร</p>';
-      h += '<p>' + esc(c.hospital.intro) + '</p>' + list(c.hospital.items);
-      if (c.hospital.intro2) h += '<p>' + esc(c.hospital.intro2) + '</p>' + list(c.hospital.items2);
+      h += '<p>' + esc(c.hospital.intro) + '</p>' + list(c.hospital.items, CRIT_LINKS[key].items);
+      if (c.hospital.intro2) h += '<p>' + esc(c.hospital.intro2) + '</p>' + list(c.hospital.items2, CRIT_LINKS[key].items2);
       if (c.hospital.action) h += '<p>' + esc(c.hospital.action) + '</p>';
     }
     return '<div class="crit-body">' + h + '</div>';
@@ -1780,13 +1905,13 @@ function evaluate(inp) {
     return '<div class="lab-field"><label for="hx-' + id + '">' + label + '</label><input id="hx-' + id + '" ' + (isLab ? 'data-lab="' + id + '"' : 'data-hx="' + id + '"') + ' type="number" inputmode="decimal" ' + attr + '></div>';
   }
   function buildHx() {
-    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
-      return '<details class="crit-card"><summary>' + k[1] + '</summary>' + critHTML(k[0]) + '</details>';
+    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3><p class="crit-lead">กดแต่ละข้อเพื่อติ๊กหรือกรอกค่าให้ กดซ้ำเพื่อยกเลิก</p>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
+      return '<details class="crit-card" data-critcard="' + k[0] + '"><summary>' + k[1] + '<span class="crit-n" hidden></span></summary>' + critHTML(k[0]) + '</details>';
     }).join('');
     var h = '<article class="hx-card"><h3>ข้อมูลพื้นฐานและตรวจร่างกาย</h3><div class="lab-inputs">' +
       hxNum('age', 'อายุ (ปี)', 'step="1" min="10" max="60"') + hxNum('g', 'ครรภ์ที่ (G)', 'step="1" min="1" max="20"') +
-      hxNum('wt', 'น้ำหนักวันฝากครรภ์ครั้งแรก (กก.)', 'step="0.1" min="20" max="250"') + hxNum('ht', 'ส่วนสูง (ซม.)', 'step="0.1" min="100" max="220"') +
-      '</div><p class="rule-src" id="hxBmi"></p>' +
+      hxNum('wt', 'น้ำหนักวันฝากครรภ์ครั้งแรก (กก.)', 'step="0.1" min="20" max="250"') + hxNum('ht', 'ส่วนสูง (ซม.)', 'step="0.1" min="100" max="220"') + hxNum('bmi', 'BMI (กก./ตร.ม.)', 'step="0.1" min="10" max="80"') +
+      '</div><p class="rule-src">กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ หรือกรอก BMI ตรงๆ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า</p>' +
       '<p class="rule-src">อายุ ≥ 35 ปี (GDM, PIH) BMI ≥ 25 (GDM) BMI ≥ 30 (PIH) G1 อายุ ≤ 19 ปีกับ BMI &lt; 18 หรือ Hb &lt; 10 (Preterm)</p></article>';
     HX_SECS.forEach(function (sec) {
       h += '<article class="hx-card" id="hxsec-' + sec.id + '"><h3>' + esc(sec.title) + '</h3>' + (sec.note ? '<p class="rule-src" id="hxnote-' + sec.id + '">' + esc(sec.note) + '</p>' : '') +
@@ -1802,7 +1927,6 @@ function evaluate(inp) {
   var div = function (cls, html) { return '<div class="' + cls + '">' + html + '</div>'; };
   function renderHx(risk, lab) {
     var g1 = risk.g1;
-    $('#hxBmi').textContent = risk.bmi != null ? 'BMI ' + risk.bmi.toFixed(1) + ' กก./ตร.ม.' : 'กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า';
     $('#hxsec-prev').classList.toggle('is-dim', g1);
     $$('#hxsec-prev input').forEach(function (i) { i.disabled = g1; });
     $('#hxnote-prev').textContent = g1 ? 'G1: ข้อในหมวดนี้ไม่นำมาคิด' : 'ข้ามได้ถ้าเป็นครรภ์แรก (G1)';
@@ -2259,6 +2383,63 @@ function evaluate(inp) {
     ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
   }
 
+  var FILL_LABEL = { g: ['G', ''], age: ['อายุ', ' ปี'], bmi: ['BMI', ''], hb: ['Hb', ''] };
+  function fillText(f) { return (FILL_LABEL[f][0] + ' ' + (f === 'hb' ? state.labs.hb : state.hx[f]) + FILL_LABEL[f][1]).replace(/ /g, '\u00a0'); }
+  /* ช่องที่แอปกรอกให้จากเกณฑ์: แสดงค่าและป้ายให้รู้ว่าไม่ใช่ค่าจริงของผู้ป่วย */
+  function renderAuto() {
+    var calc = bmiCalc(state.hx), bmi = $('#hx-bmi');
+    bmi.readOnly = calc != null;
+    if (calc != null) bmi.value = calc.toFixed(1);
+    else if (document.activeElement !== bmi) bmi.value = state.hx.bmi || '';
+    [['g', '#hx-g'], ['age', '#hx-age'], ['bmi', '#hx-bmi'], ['hb', '#l-hb']].forEach(function (x) {
+      var i = $(x[1]), tag = i.parentNode.querySelector('.auto-tag'), on = !!state.auto[x[0]];
+      if (!tag) {
+        var wrap = document.createElement('span'); wrap.className = 'auto-wrap';
+        i.parentNode.insertBefore(wrap, i); wrap.appendChild(i);
+        tag = document.createElement('span'); tag.className = 'auto-tag'; tag.textContent = 'ค่าจากเกณฑ์'; i.insertAdjacentElement('afterend', tag); }
+      tag.hidden = !on; i.classList.toggle('is-auto', on);
+    });
+  }
+  /* highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ที่ตรงกับข้อมูล และเปิดการ์ดเมื่อเริ่มมีข้อที่ตรง */
+  function renderCrit() {
+    var rules = critRules(state.hx, state.labs), count = {};
+    $$('#hxCrit [data-crit]').forEach(function (b) {
+      var c = critLinks[+b.getAttribute('data-crit')], on = critOn(c.link, state.hx, rules);
+      b.classList.toggle('is-on', on);
+      b.disabled = critBlocked(c.link, rules.g1);
+      if (c.link.k) b.setAttribute('aria-pressed', String(on));
+      if (c.link.m) {
+        var filled = on ? CRIT_FILL[c.link.m].filter(function (n) { return state.auto[n.f]; }) : [];
+        b.nextElementSibling.firstChild.textContent = filled.length ? 'ระบบกรอกให้\u00a0: ' + filled.map(function (n) { return fillText(n.f); }).join(', ') : '';
+      }
+      if (on) count[c.key] = (count[c.key] || 0) + 1;
+    });
+    $$('#hxCrit [data-critcard]').forEach(function (d) {
+      var n = count[d.getAttribute('data-critcard')] || 0, el = d.querySelector('.crit-n');
+      if (n && el.hidden) d.open = true;
+      el.hidden = !n; el.textContent = n ? 'ตรง ' + n + ' ข้อ' : '';
+    });
+  }
+  var targetTimer = null;
+  function markTarget(el) {
+    $$('.is-target').forEach(function (x) { x.classList.remove('is-target'); });
+    clearTimeout(targetTimer);
+    el.classList.add('is-target');
+    targetTimer = setTimeout(function () { el.classList.remove('is-target'); }, 2500);
+  }
+  function useCrit(b) {
+    var link = critLinks[+b.getAttribute('data-crit')].link, top = b.getBoundingClientRect().top, res = {};
+    if (link.k) state.hx[link.k] = !state.hx[link.k];
+    else res = toggleCritFill(link.m, state.hx, state.labs, state.auto);
+    if (!res.conflict && !res.typed) markEdited();
+    syncInputs(); render();
+    if (res.conflict) b.nextElementSibling.firstChild.textContent = 'ไม่แก้ค่าเดิม : ' + (res.conflict === 'bmi' ? 'BMI ' + bmiOf(state.hx).toFixed(1) : fillText(res.conflict));
+    if (res.typed) b.nextElementSibling.firstChild.textContent = 'มาจากค่าที่กรอกเอง';
+    /* ผลประเมินด้านบนยาวขึ้นหรือสั้นลง เลื่อนชดเชยให้ข้อที่กดอยู่ที่เดิม */
+    window.scrollBy(0, b.getBoundingClientRect().top - top);
+    if (link.k) markTarget($('#hx-' + link.k).closest('.check'));
+  }
+
   function syncInputs() {
     $('#examDate').value = state.examStr; $('#lmp').value = state.lmpStr; $('#edc').value = state.edcStr;
     $('#gaW').value = state.gaW; $('#gaD').value = state.gaD;
@@ -2282,6 +2463,7 @@ function evaluate(inp) {
     var risk = out.risk || assessRisk(state.hx, state.labs);
     renderFlags(lab, risk);
     renderHx(risk, lab);
+    renderAuto(); renderCrit();
     renderChecklists(out);
     renderTodo(out);
     renderTimeline(out);
@@ -2413,6 +2595,7 @@ function evaluate(inp) {
     $$('[data-lab]').forEach(function (i) {
       i.addEventListener('input', function () {
         var k = i.getAttribute('data-lab');
+        delete state.auto[k];
         state.labs[k] = i.value.trim();
         $$('[data-lab="' + k + '"]').forEach(function (o) { if (o !== i) o.value = i.value; });
         markEdited(); render();
@@ -2420,7 +2603,9 @@ function evaluate(inp) {
     });
     var hxUpdate = function (e) {
       var t = e.target; if (!t.matches('[data-hx]')) return;
+      delete state.auto[t.getAttribute('data-hx')];
       state.hx[t.getAttribute('data-hx')] = t.type === 'checkbox' ? t.checked : t.value.trim();
+      if (state.auto.bmi && bmiCalc(state.hx) != null) { delete state.auto.bmi; state.hx.bmi = ''; }
       markEdited(); render();
     };
     var closeInfo = function (w) { var bt = w.querySelector('.finfo-btn,.gc-btn'), pp = w.querySelector('.finfo-pop'); pp.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
@@ -2449,6 +2634,7 @@ function evaluate(inp) {
       if (!w || e.pointerType === 'touch' || (e.relatedTarget && w.contains(e.relatedTarget))) return;
       closeInfo(w);
     });
+    $('#hxCrit').addEventListener('click', function (e) { var b = e.target.closest('[data-crit]'); if (b) useCrit(b); });
     $('#hxForm').addEventListener('input', hxUpdate);
     $('#panel-labs').addEventListener('input', hxUpdate);
     $('#hxForm').addEventListener('change', function (e) { if (e.target.type === 'checkbox') hxUpdate(e); });
@@ -2467,7 +2653,7 @@ function evaluate(inp) {
         if (a === 'new') { state = blankState(); syncInputs(); render(); selectTab('todo'); $('#lmp').focus(); }
         else if (a === 'example') { state = exampleState(); syncInputs(); render(); selectTab('todo'); }
         else if (a === 'copy') copySummary();
-        else if (a === 'clearlabs') { state.labs = blankLabs(); markEdited(); syncInputs(); render(); }
+        else if (a === 'clearlabs') { state.labs = blankLabs(); delete state.auto.hb; markEdited(); syncInputs(); render(); }
       } else if (t.hasAttribute('data-setfirst')) { state.first = t.getAttribute('data-setfirst') === '1'; markEdited(); syncInputs(); render(); }
       else if (t.hasAttribute('data-setflag')) { state.flags[t.getAttribute('data-setflag')] = true; markEdited(); render(); }
       else if (t.hasAttribute('data-goto')) { e.preventDefault(); selectTab(t.getAttribute('data-goto')); window.scrollTo(0, 0); }
