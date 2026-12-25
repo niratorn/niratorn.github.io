@@ -52,10 +52,10 @@ input[type=text],input[type=password],select{width:100%;min-height:48px;padding:
 .bar h2,.big{font-size:clamp(1.5rem,2.6vw,3rem)}
 .sub{color:var(--on-stage-2);font-size:clamp(1rem,1.4vw,1.625rem)}
 .lobby{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3.5vw,64px);align-items:center}
-.qr{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(12px,1.4vw,24px);text-align:center;width:min(56vh,40vw)}
+.qr{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(8px,.9vw,18px);text-align:center;width:min(calc(100vh - clamp(265px,35vh,380px)),44vw)}
 .qr svg{display:block;width:100%;height:auto}
-.qr p{font:600 clamp(.95rem,1.25vw,1.4rem)/1.35 var(--fd);overflow-wrap:anywhere}
-.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-height:38vh;overflow:auto;align-content:flex-start}
+.qr p{font:600 clamp(.95rem,1.25vw,1.5rem)/1.35 var(--fd);white-space:nowrap}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;max-height:34vh;overflow:auto;align-content:flex-start}
 .names span{background:var(--stage-2);border-radius:999px;padding:4px 18px;font:600 clamp(1rem,1.35vw,1.5rem)/1.5 var(--fd)}
 .count{font:700 clamp(3rem,7vw,8rem)/1 var(--fd);color:var(--gold);font-variant-numeric:tabular-nums}
 .qcard{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(10px,min(2vw,2.4vh),36px) clamp(16px,2vw,36px);white-space:pre-line;font:500 clamp(1.1rem,min(2.25vw,3.7vh),2.75rem)/1.45 var(--fb)}
@@ -93,8 +93,8 @@ input[type=text],input[type=password],select{width:100%;min-height:48px;padding:
 .pod.r1 div{background:var(--gold);color:#33101F;height:min(46vh,420px)}.pod.r2 div{height:min(33vh,300px)}.pod.r3 div{height:min(23vh,210px)}
 .pod.r3{animation-delay:.4s}.pod.r2{animation-delay:1.6s}.pod.r1{animation-delay:3s}
 @keyframes rise{from{opacity:0;transform:translateY(80px)}}
-.post{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:start}
-.post .qr{width:min(38vh,26vw)}
+.post{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:stretch}
+.post .side{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-width:0}.post .side .scroll{max-height:46vh}
 .nums{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,72px)}
 .nums b{display:block;font:700 clamp(2.5rem,5vw,6rem)/1.1 var(--fd);font-variant-numeric:tabular-nums}
 .nums .g b{color:var(--gold)}
@@ -115,12 +115,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .host .stage .panel .btn{border-color:var(--rule)}
 .net{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2A1D25;color:#fff;border-radius:999px;padding:8px 20px;font-weight:600;z-index:9;max-width:92vw;text-align:center}
 @media (max-width:820px){
-  .lobby,.split,.post{grid-template-columns:1fr}.qr,.post .qr{width:min(100%,340px);margin:0 auto}.lobby{align-items:start}.opts{grid-template-columns:1fr}
+  .lobby,.split,.post{grid-template-columns:1fr}.qr{width:min(100%,340px);margin:0 auto}.lobby{align-items:start}.opts{grid-template-columns:1fr}
   .topics .t{grid-template-columns:1fr}
   .top{padding:8px 12px;gap:8px}.top .mode{font-size:1.125rem}.top a{font-size:.8125rem}.top .btn{padding:6px 9px;font-size:.8125rem}
 }
 
-.latecomer{display:flex;align-items:center;gap:16px}.latecomer .qr{width:clamp(120px,20vh,220px);padding:8px;margin:0}.latecomer .qr p{display:none}
+.latecomer{display:flex;align-items:center;gap:16px}.latecomer .qr{flex:none;width:clamp(120px,20vh,220px);padding:8px;margin:0}.latecomer .qr p{display:none}
 
 /* ---- จอนักเรียน ---- */
 .play main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:18px 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
@@ -153,7 +153,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <body>
 <div id="app"></div>
 <div class="net" id="net" role="status" hidden></div>
-<template id="qrT"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code เข้าเล่น Quiz"><rect x="-4" y="-4" width="37" height="37" fill="#fff"/><path fill="#000" d="M0 0h7v1h-7zM9 0h3v1h-3zM13 0h1v1h-1zM15 0h2v1h-2zM18 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h3v1h-3zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM14 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h5v1h-5zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h2v1h-2zM13 5h1v1h-1zM15 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h3v1h-3zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h2v1h-2zM24 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM16 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h3v1h-3zM18 10h1v1h-1zM20 10h5v1h-5zM26 10h3v1h-3zM0 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h5v1h-5zM23 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h3v1h-3zM15 12h3v1h-3zM21 12h2v1h-2zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h3v1h-3zM13 13h1v1h-1zM16 13h1v1h-1zM20 13h3v1h-3zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM4 14h3v1h-3zM10 14h3v1h-3zM14 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h2v1h-2zM1 15h4v1h-4zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h7v1h-7zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h1v1h-1zM3 16h4v1h-4zM9 16h1v1h-1zM12 16h2v1h-2zM17 16h7v1h-7zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM22 18h3v1h-3zM27 18h2v1h-2zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h6v1h-6zM17 19h2v1h-2zM20 19h6v1h-6zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h3v1h-3zM10 20h2v1h-2zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h5v1h-5zM8 21h5v1h-5zM16 21h2v1h-2zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM11 22h3v1h-3zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM16 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h4v1h-4zM15 24h3v1h-3zM20 24h5v1h-5zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h4v1h-4zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h4v1h-4zM17 27h1v1h-1zM19 27h2v1h-2zM22 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM14 28h1v1h-1zM16 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM27 28h2v1h-2z"/></svg></template>
+<template id="qrT"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code เข้าเล่น Quiz"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#000" d="M0 0h7v1h-7zM9 0h3v1h-3zM13 0h1v1h-1zM15 0h2v1h-2zM18 0h2v1h-2zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h3v1h-3zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM10 3h3v1h-3zM14 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM15 4h5v1h-5zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h2v1h-2zM13 5h1v1h-1zM15 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM11 7h1v1h-1zM13 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h3v1h-3zM15 8h1v1h-1zM17 8h1v1h-1zM19 8h2v1h-2zM24 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM10 9h2v1h-2zM16 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM0 10h2v1h-2zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h3v1h-3zM18 10h1v1h-1zM20 10h5v1h-5zM26 10h3v1h-3zM0 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h2v1h-2zM15 11h1v1h-1zM17 11h5v1h-5zM23 11h1v1h-1zM27 11h1v1h-1zM2 12h1v1h-1zM5 12h5v1h-5zM11 12h3v1h-3zM15 12h3v1h-3zM21 12h2v1h-2zM25 12h1v1h-1zM27 12h2v1h-2zM0 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h3v1h-3zM13 13h1v1h-1zM16 13h1v1h-1zM20 13h3v1h-3zM25 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM4 14h3v1h-3zM10 14h3v1h-3zM14 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h2v1h-2zM1 15h4v1h-4zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h7v1h-7zM22 15h2v1h-2zM25 15h1v1h-1zM27 15h1v1h-1zM3 16h4v1h-4zM9 16h1v1h-1zM12 16h2v1h-2zM17 16h7v1h-7zM25 16h1v1h-1zM27 16h2v1h-2zM1 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM25 17h2v1h-2zM28 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM5 18h2v1h-2zM9 18h1v1h-1zM14 18h1v1h-1zM17 18h1v1h-1zM22 18h3v1h-3zM27 18h2v1h-2zM1 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM10 19h6v1h-6zM17 19h2v1h-2zM20 19h6v1h-6zM27 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM5 20h3v1h-3zM10 20h2v1h-2zM14 20h1v1h-1zM17 20h1v1h-1zM20 20h5v1h-5zM8 21h5v1h-5zM16 21h2v1h-2zM19 21h2v1h-2zM24 21h1v1h-1zM26 21h3v1h-3zM0 22h7v1h-7zM11 22h3v1h-3zM18 22h3v1h-3zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM12 23h1v1h-1zM16 23h3v1h-3zM20 23h1v1h-1zM24 23h2v1h-2zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h4v1h-4zM15 24h3v1h-3zM20 24h5v1h-5zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM9 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM23 25h2v1h-2zM26 25h3v1h-3zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h2v1h-2zM11 26h4v1h-4zM17 26h1v1h-1zM19 26h1v1h-1zM23 26h3v1h-3zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h4v1h-4zM17 27h1v1h-1zM19 27h2v1h-2zM22 27h3v1h-3zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h1v1h-1zM14 28h1v1h-1zM16 28h2v1h-2zM20 28h1v1h-1zM23 28h1v1h-1zM27 28h2v1h-2z"/></svg></template>
 <noscript>หน้านี้ต้องเปิดใช้ JavaScript</noscript>
 <script>
 (function () {
@@ -216,7 +216,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   function top(tools) {
     return h('header.top', null, h('a', { href: '../' }, 'PCH ANC guide'), h('h1.mode', null, 'โหมด Quiz'), h('div.tools', null, tools || []));
   }
-  function qr(caption) { var d = h('div.qr'); d.append($('#qrT').content.cloneNode(true)); d.append(h('p', null, caption || 'สแกนเพื่อเข้าเล่น')); d.append(h('p', null, 'niratorn.github.io/anc/quiz')); return d; }
+  function qr() { var d = h('div.qr'); d.append($('#qrT').content.cloneNode(true)); d.append(h('p', null, 'niratorn.github.io/anc/quiz')); return d; }
 
   // ---------- เพลง: สร้างเสียงในเครื่องด้วย Web Audio ไม่ใช้ไฟล์เพลงของใคร ----------
   var music = (function () {
@@ -322,7 +322,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     function lobby(fresh) {
       if (fresh) {
         music.set(null);
-        put(stage, h('div.lobby', null, qr(), h('div', null, h('h2.big', null, 'Pretest: Timing of delivery'), h('p.sub', null, '5 ข้อ ข้อละ 30 วินาที ตอบถูกและเร็วได้คะแนนมาก'), h('p.count', { id: 'cnt' }), h('p.sub', null, 'คนในห้อง'), h('div.names', { id: 'names' }))),
+        put(stage, h('div.lobby', null, qr(), h('div', null, h('h2.big', null, 'Pretest: Timing of delivery'), h('p.sub', null, 'สแกน QR Code เพื่อเข้าเล่น'), h('p.sub', null, '5 ข้อ ข้อละ 30 วินาที ตอบถูกและเร็วได้คะแนนมาก'), h('p.count', { id: 'cnt' }), h('p.sub', null, 'คนในห้อง'), h('div.names', { id: 'names' }))),
           h('div.bar', null, h('div.bar', null, h('button.btn.ghost', { type: 'button', on: { click: function (e) { var p = e.target.textContent === 'เล่นเพลงรอ'; music.set(p ? 'lobby' : null, 0); e.target.textContent = p ? 'หยุดเพลงรอ' : 'เล่นเพลงรอ'; } } }, 'เล่นเพลงรอ'), histBtn(), sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new')), btn('เริ่ม Pretest', 'start')));
       }
       $('#cnt').textContent = S.players.length;
@@ -371,7 +371,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       var b = S.board.slice(0, 3), order = [b[1], b[0], b[2]], pos = [2, 1, 3];
       put(stage, h('div.bar', null, h('h2', null, 'ผู้ชนะ Pretest'), h('div.bar', null, sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new'), btn('เปิด Posttest', 'post'))),
         h('div.podium', null, order.map(function (r, i) { return r ? h('div.pod.r' + pos[i], null, h('strong', null, r.name), h('div', null, h('b', null, r.rank), h('span', null, r.pts.toLocaleString('en-US') + ' คะแนน'), h('br'), 'ถูก ' + r.ok + ' จาก 5 ข้อ')) : h('div'); })),
-        h('div.bar', null, h('p.sub', null, 'สอนก่อนได้เลย คะแนนเก็บไว้แล้ว เมื่อพร้อมจึงกดเปิด Posttest'), h('div.latecomer', null, h('p.sub', null, 'เพิ่งมาถึง สแกนทำ Pretest ได้เลย'), qr(' '))));
+        h('div.bar', null, h('p.sub', null, 'สอนก่อนได้เลย คะแนนเก็บไว้แล้ว เมื่อพร้อมจึงกดเปิด Posttest'), h('div.latecomer', null, h('p.sub', null, 'เพิ่งมาถึง สแกนทำ Pretest ได้เลย'), qr())));
     }
     function stats(R) {
       var both = R.rows.filter(function (r) { return r.pre != null && r.post != null; }), n = both.length;
@@ -402,7 +402,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
         music.set(null); showRows = false;
         var tog = h('button.btn.ghost', { type: 'button', on: { click: function () { showRows = !showRows; tog.textContent = showRows ? 'ซ่อนรายคน' : 'ดูรายคน'; post(false); } } }, 'ดูรายคน');
         put(stage, h('div.bar', null, h('h2', null, done ? 'สรุปผลก่อนและหลังเรียน' : 'Posttest: ทำบนมือถือได้เลย'), h('p.sub', { id: 'prog' })),
-          h(done ? 'div' : 'div.post', null, done ? null : qr('ปิดหน้าไปแล้ว สแกนด้วยเครื่องเดิม เพิ่งมาถึงก็สแกนได้ จะได้ทำ Pretest ก่อน'), h('div', { id: 'sum' })),
+          h(done ? 'div' : 'div.post', null, done ? null : qr(), done ? h('div', { id: 'sum' }) : h('div.side', null, h('div', null, h('p.sub', null, 'ปิดหน้าไปแล้ว สแกนด้วยเครื่องเดิม'), h('p.sub', null, 'เพิ่งมาถึง สแกนได้เลย จะได้ทำ Pretest ก่อน')), h('div', { id: 'sum' }))),
           h('div.bar', { style: 'margin-top:auto' }, h('div.bar', null, tog, h('button.btn.ghost', { type: 'button', on: { click: function () { csv(S.results); } } }, 'ดาวน์โหลดคะแนน (CSV)'), done ? btn('เปิดรับ Posttest ต่อ', 'post', 'ghost') : null, done ? histBtn() : null, done ? sure('เปิดห้องใหม่', 'กดอีกครั้งเพื่อเปิดห้องใหม่', 'new') : null), done ? null : btn('ปิดรับและสรุปผล', 'done')));
       }
       $('#prog').textContent = 'ทำครบแล้ว ' + R.rows.filter(function (r) { return r.postDone === 5; }).length + ' จาก ' + R.rows.length + ' คน';
