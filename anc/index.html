@@ -430,6 +430,16 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 16px}
 .crit-card summary{cursor:pointer;font-weight:600;color:var(--plum-strong)}
 .crit-card .crit-body{font-size:.95rem;margin-top:8px}
+.crit-lead{font-size:.875rem;color:var(--muted)}
+.crit-n{font:600 .75rem var(--font-display);border-radius:999px;padding:1px 8px;margin-left:6px;background:var(--late-soft);color:var(--late);white-space:nowrap}
+.crit-item{vertical-align:top;font:inherit;color:inherit;text-align:left;background:none;border:0;border-radius:6px;padding:3px 6px;margin:1px 0;cursor:pointer;text-decoration:underline dotted var(--muted);text-underline-offset:4px}
+.crit-item:hover:not(:disabled){background:var(--plum-soft)}
+.crit-item:disabled{opacity:.5;cursor:default;text-decoration:none}
+.crit-item.is-on{background:var(--late-soft);color:var(--late);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px var(--late)}
+.crit-item.is-on::before{content:"✓ "}
+.is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+#panel-hx{overflow-anchor:none}
+@media (max-width:760px){.crit-item{padding:7px 8px;min-width:36px}}
 .hx-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:grid;gap:6px}
 .hx-card h3{font-size:1.05rem;font-weight:600}
 .hx-card h4{font:600 .875rem var(--font-display);color:var(--plum-strong);margin:8px 0 0}
@@ -1225,6 +1235,19 @@ var CRITERIA = {
     score: { text: 'Preterm prediction score ยังไม่ได้ใช้: ระบบคะแนนที่ตีพิมพ์มี 12 ระบบ (Creasy ถูกประเมินบ่อยที่สุด) ค่า LR+ กระจายตั้งแต่ 1.0 ถึง 38.8 คุณภาพหลักฐานค่อนข้างต่ำ และยังไม่พบ RCT ที่ทดสอบว่าการใช้คะแนนช่วยป้องกันการคลอดก่อนกำหนด', srcs: ['honest', 'cochrane'] } }
 };
 
+/* จับคู่ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" กับช่องในแบบซักประวัติ ลำดับตรงกับ CRITERIA[x].hospital
+   k = ช่องติ๊ก, f = ช่องกรอกเรียงตามที่ควรกรอก (lab:x = ช่องในแท็บ Investigation), m = กฎใน critRules
+   ข้อที่รวมหลายช่องแยกเป็นชิ้นด้วย parts ข้อความที่ไม่มี k หรือ f เป็นคำเชื่อม */
+var CRIT_LINKS = {
+  pe: { items: [{ k: 'pPE' }, { k: 'cht' }, { k: 'odm' }, { k: 'ckd' }, { k: 'sle' }, { k: 'twin' }, { k: 'ivf' }],
+    items2: [{ f: ['g'], m: 'g1' }, { f: ['age'], m: 'older' }, { f: ['wt', 'ht'], m: 'peBmi' }, { k: 'p10y' }, { k: 'fPE' }, { k: 'pLBW' }] },
+  dm: { items: [{ f: ['wt', 'ht'], m: 'dmBmi' }, { f: ['age'], m: 'older' }, { k: 'fDM' }, { k: 'uSugar' }, { k: 'pGDM' },
+    { parts: [{ t: 'ครรภ์แฝด', k: 'twin' }, { t: ' หรือ' }, { t: 'เคยคลอดบุตรน้ำหนัก ≥ 4,000 g', k: 'pMacro' }, { t: ' หรือ' }, { t: 'มีประวัติทารกตายคลอด', k: 'pStill' }] }] },
+  ptb: { items: [{ k: 'pPTB' }, { k: 'pLBW' }, { f: ['g', 'age', 'wt', 'ht'], m: 'teenThin' }, { f: ['g', 'age', 'lab:hb'], m: 'teenHb' }],
+    items2: [{ k: 'caries' }, { k: 'uti' }, { f: ['lab:hct', 'lab:hb'], m: 'anemic' }, { k: 'subst' },
+      { parts: [{ t: 'โรคทางอายุรกรรม เช่น ' }, { t: 'DM', k: 'odm' }, { t: ' ' }, { t: 'HT', k: 'cht' }, { t: ' ' }, { t: 'Thyroid', k: 'thyroid' }] }] }
+};
+
 /* ซักประวัติและตรวจร่างกาย: ทุกข้อมาจาก "แบบประเมิน Preterm GDM PIH.xlsx" ของ รพ.พิจิตร
    t = แบบประเมินที่ใช้ข้อนี้ (ptb, dm, pe), sec = หมวดในหน้าซักประวัติ */
 var HX_SECS = [
@@ -1557,6 +1580,26 @@ function bmiOf(hx) {
   return w / ((h / 100) * (h / 100));
 }
 
+/* เกณฑ์ตัวเลขที่ใช้ highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ใช้ค่าตัดเดียวกับ assessRisk */
+function critRules(hx, labs) {
+  hx = hx || {}; labs = labs || {};
+  var age = num(hx.age), bmi = bmiOf(hx), hb = num(labs.hb), hct = num(labs.hct), g1 = num(hx.g) === 1;
+  var teen = g1 && age != null && age <= RULES.TEEN_AGE;
+  return {
+    g1: g1, older: age != null && age >= RULES.RISK_AGE,
+    peBmi: bmi != null && bmi >= RULES.PE_BMI, dmBmi: bmi != null && bmi >= RULES.DM_BMI,
+    teenThin: teen && bmi != null && bmi < RULES.TEEN_BMI, teenHb: teen && hb != null && hb < RULES.TEEN_HB,
+    anemic: (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW)
+  };
+}
+/* ช่องหมวดครรภ์ก่อนไม่นำมาคิดเมื่อเป็น G1 */
+function critBlocked(link, g1) {
+  return !!(g1 && link.k && HX_ITEMS.some(function (it) { return it.id === link.k && it.sec === 'prev'; }));
+}
+function critOn(link, hx, rules) {
+  return link.k ? !!(hx && hx[link.k]) && !critBlocked(link, rules.g1) : !!rules[link.m];
+}
+
 /* ประเมิน Preterm GDM PIH ตามแบบประเมินของ รพ.พิจิตร จากข้อมูลซักประวัติ ตรวจร่างกาย และ Lab */
 function assessRisk(hx, labs) {
   hx = hx || {}; labs = labs || {};
@@ -1758,14 +1801,22 @@ function evaluate(inp) {
       }).join('');
     });
   }
+  var critLinks = [];
   function critHTML(key) {
     var c = CRITERIA[key], h = '';
     if (!c) return '';
-    var list = function (arr) { return '<ul>' + arr.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
+    var btn = function (link, text) {
+      if (!link.k && !link.f) return esc(text);
+      critLinks.push({ key: key, link: link });
+      return '<button type="button" class="crit-item" data-crit="' + (critLinks.length - 1) + '">' + esc(text) + '</button>';
+    };
+    var list = function (arr, links) { return '<ul>' + arr.map(function (x, i) {
+      return '<li>' + (links[i].parts ? links[i].parts.map(function (p) { return btn(p, p.t); }).join('') : btn(links[i], x)) + '</li>';
+    }).join('') + '</ul>'; };
     if (c.hospital) {
       h += '<p class="is-used">เกณฑ์ที่แอปใช้ตอนนี้: แบบประเมินของ รพ.พิจิตร</p>';
-      h += '<p>' + esc(c.hospital.intro) + '</p>' + list(c.hospital.items);
-      if (c.hospital.intro2) h += '<p>' + esc(c.hospital.intro2) + '</p>' + list(c.hospital.items2);
+      h += '<p>' + esc(c.hospital.intro) + '</p>' + list(c.hospital.items, CRIT_LINKS[key].items);
+      if (c.hospital.intro2) h += '<p>' + esc(c.hospital.intro2) + '</p>' + list(c.hospital.items2, CRIT_LINKS[key].items2);
       if (c.hospital.action) h += '<p>' + esc(c.hospital.action) + '</p>';
     }
     return '<div class="crit-body">' + h + '</div>';
@@ -1780,8 +1831,8 @@ function evaluate(inp) {
     return '<div class="lab-field"><label for="hx-' + id + '">' + label + '</label><input id="hx-' + id + '" ' + (isLab ? 'data-lab="' + id + '"' : 'data-hx="' + id + '"') + ' type="number" inputmode="decimal" ' + attr + '></div>';
   }
   function buildHx() {
-    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
-      return '<details class="crit-card"><summary>' + k[1] + '</summary>' + critHTML(k[0]) + '</details>';
+    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3><p class="crit-lead">กดแต่ละข้อเพื่อติ๊ก หรือไปที่ช่องกรอก</p>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
+      return '<details class="crit-card" data-critcard="' + k[0] + '"><summary>' + k[1] + '<span class="crit-n" hidden></span></summary>' + critHTML(k[0]) + '</details>';
     }).join('');
     var h = '<article class="hx-card"><h3>ข้อมูลพื้นฐานและตรวจร่างกาย</h3><div class="lab-inputs">' +
       hxNum('age', 'อายุ (ปี)', 'step="1" min="10" max="60"') + hxNum('g', 'ครรภ์ที่ (G)', 'step="1" min="1" max="20"') +
@@ -2259,6 +2310,51 @@ function evaluate(inp) {
     ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
   }
 
+  /* highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ที่ตรงกับข้อมูล และเปิดการ์ดเมื่อเริ่มมีข้อที่ตรง */
+  function renderCrit() {
+    var rules = critRules(state.hx, state.labs), count = {};
+    $$('#hxCrit [data-crit]').forEach(function (b) {
+      var c = critLinks[+b.getAttribute('data-crit')], on = critOn(c.link, state.hx, rules);
+      b.classList.toggle('is-on', on);
+      b.disabled = critBlocked(c.link, rules.g1);
+      if (c.link.k) b.setAttribute('aria-pressed', String(on));
+      if (on) count[c.key] = (count[c.key] || 0) + 1;
+    });
+    $$('#hxCrit [data-critcard]').forEach(function (d) {
+      var n = count[d.getAttribute('data-critcard')] || 0, el = d.querySelector('.crit-n');
+      if (n && el.hidden) d.open = true;
+      el.hidden = !n; el.textContent = n ? 'ตรง ' + n + ' ข้อ' : '';
+    });
+  }
+  var targetTimer = null;
+  function markTarget(el) {
+    $$('.is-target').forEach(function (x) { x.classList.remove('is-target'); });
+    clearTimeout(targetTimer);
+    el.classList.add('is-target');
+    targetTimer = setTimeout(function () { el.classList.remove('is-target'); }, 2500);
+  }
+  function useCrit(b) {
+    var link = critLinks[+b.getAttribute('data-crit')].link;
+    if (link.k) {
+      var box = $('#hx-' + link.k), top = b.getBoundingClientRect().top;
+      state.hx[link.k] = box.checked = !box.checked;
+      markEdited(); render();
+      /* ผลประเมินด้านบนยาวขึ้นหรือสั้นลง เลื่อนชดเชยให้ข้อที่กดอยู่ที่เดิม */
+      window.scrollBy(0, b.getBoundingClientRect().top - top);
+      markTarget(box.closest('.check'));
+      return;
+    }
+    /* เกณฑ์ตัวเลข: ไม่เติมค่าให้ พาไปช่องแรกที่ยังว่าง */
+    var val = function (f) { return f.indexOf('lab:') === 0 ? state.labs[f.slice(4)] : state.hx[f]; };
+    var f = link.f.filter(function (x) { return val(x) == null || val(x) === ''; })[0] || link.f[0];
+    var isLab = f.indexOf('lab:') === 0;
+    if (isLab) selectTab('labs');
+    var inp = $(isLab ? '#l-' + f.slice(4) : '#hx-' + f);
+    inp.focus({ preventScroll: true });
+    inp.scrollIntoView({ block: 'center' });
+    markTarget(inp);
+  }
+
   function syncInputs() {
     $('#examDate').value = state.examStr; $('#lmp').value = state.lmpStr; $('#edc').value = state.edcStr;
     $('#gaW').value = state.gaW; $('#gaD').value = state.gaD;
@@ -2282,6 +2378,7 @@ function evaluate(inp) {
     var risk = out.risk || assessRisk(state.hx, state.labs);
     renderFlags(lab, risk);
     renderHx(risk, lab);
+    renderCrit();
     renderChecklists(out);
     renderTodo(out);
     renderTimeline(out);
@@ -2449,6 +2546,7 @@ function evaluate(inp) {
       if (!w || e.pointerType === 'touch' || (e.relatedTarget && w.contains(e.relatedTarget))) return;
       closeInfo(w);
     });
+    $('#hxCrit').addEventListener('click', function (e) { var b = e.target.closest('[data-crit]'); if (b) useCrit(b); });
     $('#hxForm').addEventListener('input', hxUpdate);
     $('#panel-labs').addEventListener('input', hxUpdate);
     $('#hxForm').addEventListener('change', function (e) { if (e.target.type === 'checkbox') hxUpdate(e); });
