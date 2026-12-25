@@ -437,6 +437,11 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-item:disabled{opacity:.5;cursor:default;text-decoration:none}
 .crit-item.is-on{background:var(--late-soft);color:var(--late);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px var(--late)}
 .crit-item.is-on::before{content:"✓ "}
+.crit-parts .crit-item{vertical-align:baseline}
+.crit-note{display:block;font-size:.8125rem;color:var(--muted);padding:0 6px}
+.crit-note:empty{display:none}
+.auto-tag{font-size:.75rem;color:var(--late)}
+input.is-auto{border-color:var(--late);border-style:dashed}
 .is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
 #panel-hx{overflow-anchor:none}
 @media (max-width:760px){.crit-item{padding:7px 8px;min-width:36px}}
@@ -1236,15 +1241,15 @@ var CRITERIA = {
 };
 
 /* จับคู่ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" กับช่องในแบบซักประวัติ ลำดับตรงกับ CRITERIA[x].hospital
-   k = ช่องติ๊ก, f = ช่องกรอกเรียงตามที่ควรกรอก (lab:x = ช่องในแท็บ Investigation), m = กฎใน critRules
-   ข้อที่รวมหลายช่องแยกเป็นชิ้นด้วย parts ข้อความที่ไม่มี k หรือ f เป็นคำเชื่อม */
+   k = ช่องติ๊ก, m = เกณฑ์ตัวเลขใน critRules และ CRIT_FILL
+   ข้อที่รวมหลายช่องแยกเป็นชิ้นด้วย parts ข้อความที่ไม่มี k หรือ m เป็นคำเชื่อม */
 var CRIT_LINKS = {
   pe: { items: [{ k: 'pPE' }, { k: 'cht' }, { k: 'odm' }, { k: 'ckd' }, { k: 'sle' }, { k: 'twin' }, { k: 'ivf' }],
-    items2: [{ f: ['g'], m: 'g1' }, { f: ['age'], m: 'older' }, { f: ['wt', 'ht'], m: 'peBmi' }, { k: 'p10y' }, { k: 'fPE' }, { k: 'pLBW' }] },
-  dm: { items: [{ f: ['wt', 'ht'], m: 'dmBmi' }, { f: ['age'], m: 'older' }, { k: 'fDM' }, { k: 'uSugar' }, { k: 'pGDM' },
+    items2: [{ m: 'g1' }, { m: 'older' }, { m: 'peBmi' }, { k: 'p10y' }, { k: 'fPE' }, { k: 'pLBW' }] },
+  dm: { items: [{ m: 'dmBmi' }, { m: 'older' }, { k: 'fDM' }, { k: 'uSugar' }, { k: 'pGDM' },
     { parts: [{ t: 'ครรภ์แฝด', k: 'twin' }, { t: ' หรือ' }, { t: 'เคยคลอดบุตรน้ำหนัก ≥ 4,000 g', k: 'pMacro' }, { t: ' หรือ' }, { t: 'มีประวัติทารกตายคลอด', k: 'pStill' }] }] },
-  ptb: { items: [{ k: 'pPTB' }, { k: 'pLBW' }, { f: ['g', 'age', 'wt', 'ht'], m: 'teenThin' }, { f: ['g', 'age', 'lab:hb'], m: 'teenHb' }],
-    items2: [{ k: 'caries' }, { k: 'uti' }, { f: ['lab:hct', 'lab:hb'], m: 'anemic' }, { k: 'subst' },
+  ptb: { items: [{ k: 'pPTB' }, { k: 'pLBW' }, { m: 'teenThin' }, { m: 'teenHb' }],
+    items2: [{ k: 'caries' }, { k: 'uti' }, { m: 'anemic' }, { k: 'subst' },
       { parts: [{ t: 'โรคทางอายุรกรรม เช่น ' }, { t: 'DM', k: 'odm' }, { t: ' ' }, { t: 'HT', k: 'cht' }, { t: ' ' }, { t: 'Thyroid', k: 'thyroid' }] }] }
 };
 
@@ -1574,10 +1579,15 @@ function interpretLabs(L, gaW) {
   return R;
 }
 
-function bmiOf(hx) {
+function bmiCalc(hx) {
   var w = num(hx && hx.wt), h = num(hx && hx.ht);
   if (w == null || h == null || w <= 0 || h <= 0) return null;
   return w / ((h / 100) * (h / 100));
+}
+/* BMI: คำนวณจากน้ำหนักและส่วนสูงก่อน ถ้าไม่มีจึงใช้ BMI ที่กรอกตรง */
+function bmiOf(hx) {
+  var c = bmiCalc(hx), d = num(hx && hx.bmi);
+  return c != null ? c : (d != null && d > 0 ? d : null);
 }
 
 /* เกณฑ์ตัวเลขที่ใช้ highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ใช้ค่าตัดเดียวกับ assessRisk */
@@ -1591,6 +1601,55 @@ function critRules(hx, labs) {
     teenThin: teen && bmi != null && bmi < RULES.TEEN_BMI, teenHb: teen && hb != null && hb < RULES.TEEN_HB,
     anemic: (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW)
   };
+}
+/* ค่าที่กรอกให้เมื่อกดเกณฑ์ตัวเลข: ค่าที่ขอบเกณฑ์พอดี f = ช่อง, v = ค่า, dir 1 = ต้อง ≥ v, -1 = ต้อง ≤ v, 0 = เท่ากับ v */
+var CRIT_FILL = (function () {
+  var below = function (x) { return Math.round((x - 0.1) * 10) / 10; };
+  var g1 = { f: 'g', v: 1, dir: 0 }, teen = { f: 'age', v: RULES.TEEN_AGE, dir: -1 };
+  return {
+    g1: [g1], older: [{ f: 'age', v: RULES.RISK_AGE, dir: 1 }],
+    dmBmi: [{ f: 'bmi', v: RULES.DM_BMI, dir: 1 }], peBmi: [{ f: 'bmi', v: RULES.PE_BMI, dir: 1 }],
+    teenThin: [g1, teen, { f: 'bmi', v: below(RULES.TEEN_BMI), dir: -1 }],
+    teenHb: [g1, teen, { f: 'hb', v: below(RULES.TEEN_HB), dir: -1 }],
+    anemic: [{ f: 'hb', v: below(RULES.HB_LOW), dir: -1 }]
+  };
+})();
+function fillFits(n, x) { return n.dir === 0 ? x === n.v : (n.dir > 0 ? x >= n.v : x <= n.v); }
+function fillNeed(m, f) { return CRIT_FILL[m].filter(function (n) { return n.f === f; })[0]; }
+/* กดเกณฑ์ตัวเลข m: กรอกค่าให้หรือเอาค่าที่กรอกให้ออก แก้ hx, labs, auto โดยตรง
+   auto[ช่อง] = เกณฑ์ที่ทำให้กรอกค่านั้น ค่าที่ผู้ใช้กรอกเองไม่ถูกเขียนทับ คืน { conflict: ช่อง } หรือ { typed: true } เมื่อไม่ได้เปลี่ยนอะไร */
+function toggleCritFill(m, hx, labs, auto) {
+  var store = function (f) { return f === 'hb' ? labs : hx; };
+  var has = function (v) { return v != null && v !== ''; };
+  var drop = function (rule) {
+    Object.keys(auto).forEach(function (f) {
+      if (auto[f].indexOf(rule) < 0) return;
+      auto[f] = auto[f].filter(function (x) { return x !== rule; });
+      if (!auto[f].length) { delete auto[f]; store(f)[f] = ''; return; }
+      var needs = auto[f].map(function (x) { return fillNeed(x, f); });
+      store(f)[f] = String(needs.filter(function (n) { return needs.every(function (o) { return fillFits(o, n.v); }); })[0].v);
+    });
+  };
+  if (critRules(hx, labs)[m]) {
+    var mine = CRIT_FILL[m].filter(function (n) { return auto[n.f]; });
+    if (!mine.length) return { typed: true };
+    drop(m);
+    if (critRules(hx, labs)[m]) mine.forEach(function (n) { (auto[n.f] || []).slice().forEach(drop); });
+    return {};
+  }
+  var userVal = function (f) {
+    if (f === 'bmi' && bmiCalc(hx) != null) return bmiCalc(hx);
+    return !auto[f] && has(store(f)[f]) ? num(store(f)[f]) : null;
+  };
+  var bad = CRIT_FILL[m].filter(function (n) { var u = userVal(n.f); return u != null && !fillFits(n, u) && !(n.f === 'bmi' && n.dir < 0 && u < RULES.TEEN_BMI) && !(n.f === 'hb' && u < (m === 'teenHb' ? RULES.TEEN_HB : RULES.HB_LOW)); })[0];
+  if (bad) return { conflict: bad.f };
+  CRIT_FILL[m].forEach(function (n) {
+    if (userVal(n.f) != null) return;
+    (auto[n.f] || []).slice().forEach(function (x) { if (!fillFits(fillNeed(x, n.f), n.v)) drop(x); });
+    auto[n.f] = (auto[n.f] || []).concat(m);
+    store(n.f)[n.f] = String(n.v);
+  });
+  return {};
 }
 /* ช่องหมวดครรภ์ก่อนไม่นำมาคิดเมื่อเป็น G1 */
 function critBlocked(link, g1) {
@@ -1778,7 +1837,7 @@ function evaluate(inp) {
   function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', hsyph: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', bdna: '', hbdna: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
   function blankState() {
     var t = todayDayNum();
-    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, done: {} };
+    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, auto: {}, done: {} };
   }
   function exampleState() {
     var s = blankState(), t = todayDayNum();
@@ -1806,12 +1865,12 @@ function evaluate(inp) {
     var c = CRITERIA[key], h = '';
     if (!c) return '';
     var btn = function (link, text) {
-      if (!link.k && !link.f) return esc(text);
+      if (!link.k && !link.m) return esc(text);
       critLinks.push({ key: key, link: link });
-      return '<button type="button" class="crit-item" data-crit="' + (critLinks.length - 1) + '">' + esc(text) + '</button>';
+      return '<button type="button" class="crit-item" data-crit="' + (critLinks.length - 1) + '">' + esc(text) + '</button>' + (link.m ? '<span class="crit-note" role="status"></span>' : '');
     };
     var list = function (arr, links) { return '<ul>' + arr.map(function (x, i) {
-      return '<li>' + (links[i].parts ? links[i].parts.map(function (p) { return btn(p, p.t); }).join('') : btn(links[i], x)) + '</li>';
+      return '<li' + (links[i].parts ? ' class="crit-parts"' : '') + '>' + (links[i].parts ? links[i].parts.map(function (p) { return btn(p, p.t); }).join('') : btn(links[i], x)) + '</li>';
     }).join('') + '</ul>'; };
     if (c.hospital) {
       h += '<p class="is-used">เกณฑ์ที่แอปใช้ตอนนี้: แบบประเมินของ รพ.พิจิตร</p>';
@@ -1831,12 +1890,12 @@ function evaluate(inp) {
     return '<div class="lab-field"><label for="hx-' + id + '">' + label + '</label><input id="hx-' + id + '" ' + (isLab ? 'data-lab="' + id + '"' : 'data-hx="' + id + '"') + ' type="number" inputmode="decimal" ' + attr + '></div>';
   }
   function buildHx() {
-    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3><p class="crit-lead">กดแต่ละข้อเพื่อติ๊ก หรือไปที่ช่องกรอก</p>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
+    $('#hxCrit').innerHTML = '<h3>เกณฑ์ที่ใช้ประเมิน</h3><p class="crit-lead">กดแต่ละข้อเพื่อติ๊กหรือกรอกค่าให้ กดซ้ำเพื่อยกเลิก</p>' + [['pe', 'เกณฑ์ครรภ์เป็นพิษ (PIH)'], ['dm', 'เกณฑ์เบาหวานขณะตั้งครรภ์ (GDM)'], ['ptb', 'เกณฑ์คลอดก่อนกำหนด (Preterm)']].map(function (k) {
       return '<details class="crit-card" data-critcard="' + k[0] + '"><summary>' + k[1] + '<span class="crit-n" hidden></span></summary>' + critHTML(k[0]) + '</details>';
     }).join('');
     var h = '<article class="hx-card"><h3>ข้อมูลพื้นฐานและตรวจร่างกาย</h3><div class="lab-inputs">' +
       hxNum('age', 'อายุ (ปี)', 'step="1" min="10" max="60"') + hxNum('g', 'ครรภ์ที่ (G)', 'step="1" min="1" max="20"') +
-      hxNum('wt', 'น้ำหนักวันฝากครรภ์ครั้งแรก (กก.)', 'step="0.1" min="20" max="250"') + hxNum('ht', 'ส่วนสูง (ซม.)', 'step="0.1" min="100" max="220"') +
+      hxNum('wt', 'น้ำหนักวันฝากครรภ์ครั้งแรก (กก.)', 'step="0.1" min="20" max="250"') + hxNum('ht', 'ส่วนสูง (ซม.)', 'step="0.1" min="100" max="220"') + hxNum('bmi', 'BMI (กก./ตร.ม.)', 'step="0.1" min="10" max="80"') +
       '</div><p class="rule-src" id="hxBmi"></p>' +
       '<p class="rule-src">อายุ ≥ 35 ปี (GDM, PIH) BMI ≥ 25 (GDM) BMI ≥ 30 (PIH) G1 อายุ ≤ 19 ปีกับ BMI &lt; 18 หรือ Hb &lt; 10 (Preterm)</p></article>';
     HX_SECS.forEach(function (sec) {
@@ -1853,7 +1912,7 @@ function evaluate(inp) {
   var div = function (cls, html) { return '<div class="' + cls + '">' + html + '</div>'; };
   function renderHx(risk, lab) {
     var g1 = risk.g1;
-    $('#hxBmi').textContent = risk.bmi != null ? 'BMI ' + risk.bmi.toFixed(1) + ' กก./ตร.ม.' : 'กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า';
+    $('#hxBmi').textContent = risk.bmi != null ? 'BMI ' + risk.bmi.toFixed(1) + ' กก./ตร.ม.' : 'กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ หรือกรอก BMI ตรงๆ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า';
     $('#hxsec-prev').classList.toggle('is-dim', g1);
     $$('#hxsec-prev input').forEach(function (i) { i.disabled = g1; });
     $('#hxnote-prev').textContent = g1 ? 'G1: ข้อในหมวดนี้ไม่นำมาคิด' : 'ข้ามได้ถ้าเป็นครรภ์แรก (G1)';
@@ -2310,6 +2369,20 @@ function evaluate(inp) {
     ['fbs', 'h1', 'h2', 'h3'].forEach(function (k) { $('#l-' + k).classList.toggle('is-abn', abn.indexOf(k) >= 0); });
   }
 
+  var FILL_LABEL = { g: ['G', ''], age: ['อายุ', ' ปี'], bmi: ['BMI', ''], hb: ['Hb', ' ในแท็บ Investigation'] };
+  function fillText(f) { return FILL_LABEL[f][0] + ' ' + (f === 'hb' ? state.labs.hb : state.hx[f]) + FILL_LABEL[f][1]; }
+  /* ช่องที่แอปกรอกให้จากเกณฑ์: แสดงค่าและป้ายให้รู้ว่าไม่ใช่ค่าจริงของผู้ป่วย */
+  function renderAuto() {
+    var calc = bmiCalc(state.hx), bmi = $('#hx-bmi');
+    bmi.readOnly = calc != null;
+    if (calc != null) bmi.value = calc.toFixed(1);
+    else if (document.activeElement !== bmi) bmi.value = state.hx.bmi || '';
+    [['g', '#hx-g'], ['age', '#hx-age'], ['bmi', '#hx-bmi'], ['hb', '#l-hb']].forEach(function (x) {
+      var i = $(x[1]), tag = i.parentNode.querySelector('.auto-tag'), on = !!state.auto[x[0]];
+      if (!tag) { tag = document.createElement('span'); tag.className = 'auto-tag'; tag.textContent = 'ค่าจากเกณฑ์'; i.insertAdjacentElement('afterend', tag); }
+      tag.hidden = !on; i.classList.toggle('is-auto', on);
+    });
+  }
   /* highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ที่ตรงกับข้อมูล และเปิดการ์ดเมื่อเริ่มมีข้อที่ตรง */
   function renderCrit() {
     var rules = critRules(state.hx, state.labs), count = {};
@@ -2318,6 +2391,10 @@ function evaluate(inp) {
       b.classList.toggle('is-on', on);
       b.disabled = critBlocked(c.link, rules.g1);
       if (c.link.k) b.setAttribute('aria-pressed', String(on));
+      if (c.link.m) {
+        var filled = on ? CRIT_FILL[c.link.m].filter(function (n) { return state.auto[n.f]; }) : [];
+        b.nextElementSibling.textContent = filled.length ? 'กรอกให้: ' + filled.map(function (n) { return fillText(n.f); }).join(', ') : '';
+      }
       if (on) count[c.key] = (count[c.key] || 0) + 1;
     });
     $$('#hxCrit [data-critcard]').forEach(function (d) {
@@ -2334,25 +2411,16 @@ function evaluate(inp) {
     targetTimer = setTimeout(function () { el.classList.remove('is-target'); }, 2500);
   }
   function useCrit(b) {
-    var link = critLinks[+b.getAttribute('data-crit')].link;
-    if (link.k) {
-      var box = $('#hx-' + link.k), top = b.getBoundingClientRect().top;
-      state.hx[link.k] = box.checked = !box.checked;
-      markEdited(); render();
-      /* ผลประเมินด้านบนยาวขึ้นหรือสั้นลง เลื่อนชดเชยให้ข้อที่กดอยู่ที่เดิม */
-      window.scrollBy(0, b.getBoundingClientRect().top - top);
-      markTarget(box.closest('.check'));
-      return;
-    }
-    /* เกณฑ์ตัวเลข: ไม่เติมค่าให้ พาไปช่องแรกที่ยังว่าง */
-    var val = function (f) { return f.indexOf('lab:') === 0 ? state.labs[f.slice(4)] : state.hx[f]; };
-    var f = link.f.filter(function (x) { return val(x) == null || val(x) === ''; })[0] || link.f[0];
-    var isLab = f.indexOf('lab:') === 0;
-    if (isLab) selectTab('labs');
-    var inp = $(isLab ? '#l-' + f.slice(4) : '#hx-' + f);
-    inp.focus({ preventScroll: true });
-    inp.scrollIntoView({ block: 'center' });
-    markTarget(inp);
+    var link = critLinks[+b.getAttribute('data-crit')].link, top = b.getBoundingClientRect().top, res = {};
+    if (link.k) state.hx[link.k] = !state.hx[link.k];
+    else res = toggleCritFill(link.m, state.hx, state.labs, state.auto);
+    if (!res.conflict && !res.typed) markEdited();
+    syncInputs(); render();
+    if (res.conflict) b.nextElementSibling.textContent = 'ไม่ได้แก้ให้ เพราะกรอก ' + (res.conflict === 'bmi' ? 'BMI ' + bmiOf(state.hx).toFixed(1) : fillText(res.conflict)) + ' ไว้แล้ว';
+    if (res.typed) b.nextElementSibling.textContent = 'มาจากค่าที่กรอกไว้ แก้ที่ช่องกรอก';
+    /* ผลประเมินด้านบนยาวขึ้นหรือสั้นลง เลื่อนชดเชยให้ข้อที่กดอยู่ที่เดิม */
+    window.scrollBy(0, b.getBoundingClientRect().top - top);
+    if (link.k) markTarget($('#hx-' + link.k).closest('.check'));
   }
 
   function syncInputs() {
@@ -2378,7 +2446,7 @@ function evaluate(inp) {
     var risk = out.risk || assessRisk(state.hx, state.labs);
     renderFlags(lab, risk);
     renderHx(risk, lab);
-    renderCrit();
+    renderAuto(); renderCrit();
     renderChecklists(out);
     renderTodo(out);
     renderTimeline(out);
@@ -2510,6 +2578,7 @@ function evaluate(inp) {
     $$('[data-lab]').forEach(function (i) {
       i.addEventListener('input', function () {
         var k = i.getAttribute('data-lab');
+        delete state.auto[k];
         state.labs[k] = i.value.trim();
         $$('[data-lab="' + k + '"]').forEach(function (o) { if (o !== i) o.value = i.value; });
         markEdited(); render();
@@ -2517,7 +2586,9 @@ function evaluate(inp) {
     });
     var hxUpdate = function (e) {
       var t = e.target; if (!t.matches('[data-hx]')) return;
+      delete state.auto[t.getAttribute('data-hx')];
       state.hx[t.getAttribute('data-hx')] = t.type === 'checkbox' ? t.checked : t.value.trim();
+      if (state.auto.bmi && bmiCalc(state.hx) != null) { delete state.auto.bmi; state.hx.bmi = ''; }
       markEdited(); render();
     };
     var closeInfo = function (w) { var bt = w.querySelector('.finfo-btn,.gc-btn'), pp = w.querySelector('.finfo-pop'); pp.hidden = true; bt.setAttribute('aria-expanded', 'false'); };
@@ -2565,7 +2636,7 @@ function evaluate(inp) {
         if (a === 'new') { state = blankState(); syncInputs(); render(); selectTab('todo'); $('#lmp').focus(); }
         else if (a === 'example') { state = exampleState(); syncInputs(); render(); selectTab('todo'); }
         else if (a === 'copy') copySummary();
-        else if (a === 'clearlabs') { state.labs = blankLabs(); markEdited(); syncInputs(); render(); }
+        else if (a === 'clearlabs') { state.labs = blankLabs(); delete state.auto.hb; markEdited(); syncInputs(); render(); }
       } else if (t.hasAttribute('data-setfirst')) { state.first = t.getAttribute('data-setfirst') === '1'; markEdited(); syncInputs(); render(); }
       else if (t.hasAttribute('data-setflag')) { state.flags[t.getAttribute('data-setflag')] = true; markEdited(); render(); }
       else if (t.hasAttribute('data-goto')) { e.preventDefault(); selectTab(t.getAttribute('data-goto')); window.scrollTo(0, 0); }
