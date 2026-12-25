@@ -1411,13 +1411,13 @@ function thalCarrier(p) {
   } else {
     c.status = 'abn';
     var eSum = p.e != null && p.e > 0 ? p.e + (p.a2 || 0) : null;
-    if (p.other) { c.lines.push('Hb typing พบ Hb ผิดปกติชนิดอื่น: สงสัย Alpha-1 carrier ร่วม หรือโรคธาลัสซีเมีย ส่ง PCR for α-thalassemia 1 และปรึกษาแพทย์ผู้เชี่ยวชาญ'); c.alpha = 'suspect'; }
+    if (p.other) { c.lines.push('Hb typing พบ Hb ผิดปกติชนิดอื่น: สงสัย Alpha-1 carrier ร่วม หรือโรคธาลัสซีเมีย ปรึกษาแพทย์ผู้เชี่ยวชาญ'); c.alpha = 'suspect'; c.unsure = true; }
     if (p.e != null && p.e >= RULES.HBE_HOMO) { c.e = true; c.homoE = true; c.lines.push('Hb E ' + p.e + '% (≥ 80%): Homozygous Hb E ยังไม่ทราบ Alpha-1 ร่วม'); if (c.alpha === 'unknown') c.alpha = 'suspect'; }
     else if (eSum != null) {
       c.e = true;
       if (eSum >= RULES.HBE_TRAIT_MIN && eSum <= RULES.HBE_TRAIT_MAX) { c.lines.push('Hb E + A2 = ' + eSum + '% (25-35%): Beta-E carrier (Hb E trait) ไม่มี Alpha-1 carrier ร่วม'); if (!p.other) c.alpha = 'no'; }
       else if (eSum < RULES.HBE_TRAIT_MIN) { c.lines.push('Hb E + A2 = ' + eSum + '% (< 25%): Beta-E carrier สงสัย Alpha-1 carrier ร่วม (หรือขาดธาตุเหล็ก)'); c.alpha = 'suspect'; }
-      else c.lines.push('Hb E + A2 = ' + eSum + '%: อยู่นอกเกณฑ์ในแผนภูมิ ปรึกษาแพทย์ผู้เชี่ยวชาญ');
+      else { c.lines.push('Hb E + A2 = ' + eSum + '%: อยู่นอกเกณฑ์ในแผนภูมิ ปรึกษาแพทย์ผู้เชี่ยวชาญ'); c.unsure = true; }
     } else if (p.a2 != null && p.a2 > RULES.HBA2_BETA) {
       c.beta = true; c.a2High = true; c.lines.push('Hb A2 ' + p.a2 + '% (> 3.5%): Beta carrier ยังไม่ทราบ Alpha-1 ร่วม');
       if (p.bdna === 'b0') { c.betaType = '0'; c.lines.push('Beta thalassemia DNA: Beta-0 carrier'); }
@@ -1429,11 +1429,11 @@ function thalCarrier(p) {
       if (lowMcv) { c.lines.push('Hb typing ปกติ (Hb A2 ≤ 3.5%) และ MCV < 80 fL: สงสัย Alpha-1 carrier'); c.alpha = 'suspect'; }
       else if (mcvKnown) { c.lines.push('Hb typing ปกติ และ MCV ≥ 80 fL: ไม่เป็น Beta carrier ไม่เป็น Alpha-1 carrier'); c.alpha = 'no'; c.status = 'ok'; }
       else c.lines.push('Hb typing ปกติ: กรอก MCV เพื่อแยก Alpha-1 carrier');
-    }
+    } else if (p.a2 == null && !p.other) { c.status = 'pending'; c.typed = false; c.lines.push('กรอก Hb A2 เพื่อแปลผล Hb typing'); }
   }
   if (p.pcr === '+') { c.alpha = 'yes'; c.status = 'abn'; c.lines.push('PCR α-thalassemia 1 positive: Alpha-1 carrier'); }
   else if (p.pcr === '-') { c.alpha = 'no'; c.lines.push('PCR α-thalassemia 1 negative'); }
-  else if (c.alpha === 'suspect') c.lines.push('ส่ง PCR for α-thalassemia 1');
+  else if (c.alpha === 'suspect') { c.pcrAt = c.lines.length; c.lines.push('ส่ง PCR for α-thalassemia 1'); }
   return c;
 }
 /* จับคู่ภรรยาและสามี: โรคธาลัสซีเมียชนิดรุนแรง 3 ชนิดตาม CPG (Hb Bart's hydrops fetalis, beta-thal major, beta-thal/Hb E) */
@@ -1453,6 +1453,8 @@ function thalCouple(w, h) {
   if (pend.length) return { status: 'pending', text: 'อาจเป็นคู่เสี่ยง ' + pend.join(', ') + nt };
   var clear = function (x) { return x.status === 'ok'; };
   var alphaBoth = w.alpha !== 'no' && h.alpha !== 'no';
+  /* Hb typing ที่แผนภูมิสรุปไม่ได้ อาจเป็นโรคที่มียีน beta: ถ้าคู่สมรสมี Hb E หรือ beta ห้ามสรุปว่าไม่เสี่ยง */
+  if ((w.unsure && (h.beta || h.e || h.unsure)) || (h.unsure && (w.beta || w.e || w.unsure))) return { status: 'pending', text: 'ยังสรุปคู่เสี่ยงไม่ได้ เพราะผล Hb typing อยู่นอกเกณฑ์ในแผนภูมิ ปรึกษาแพทย์ผู้เชี่ยวชาญ' + nt };
   if (clear(w) || clear(h) || (w.typed && h.typed && !alphaBoth)) return { status: 'ok', text: 'ไม่เป็นคู่เสี่ยงโรคธาลัสซีเมียชนิดรุนแรงจากผลที่กรอก' + nt };
   return { status: 'pending', text: 'ยังสรุปคู่เสี่ยงไม่ได้ กรอก Hb typing หรือผล PCR เพิ่ม' + nt };
 }
@@ -1498,6 +1500,11 @@ function interpretLabs(L, gaW) {
   }
   R.res.carrierW = thalCarrier({ mcv: mcv, dcip: L.dcip, a: num(L.hbA), a2: num(L.hbA2), e: num(L.hbE), other: L.hbOther === 'yes', pcr: L.pcr, bdna: L.bdna });
   R.res.carrierH = thalCarrier({ mcv: num(L.hmcv), dcip: L.hdcip, a: num(L.hhbA), a2: num(L.hhbA2), e: num(L.hhbE), other: L.hhbOther === 'yes', pcr: L.hpcr, bdna: L.hbdna });
+  /* PCR α-thalassemia 1 ใช้ยืนยันคู่เสี่ยง Hb Bart's เท่านั้น: ถ้าคู่สมรสไม่มี Alpha-1 carrier ไม่ต้องส่ง */
+  [[R.res.carrierW, R.res.carrierH, 'สามี'], [R.res.carrierH, R.res.carrierW, 'ภรรยา']].forEach(function (x) {
+    var me = x[0], mate = x[1];
+    if (me && mate && me.pcrAt != null && mate.alpha === 'no') me.lines[me.pcrAt] = 'ไม่ต้องส่ง PCR for α-thalassemia 1 เพราะ' + x[2] + 'ไม่มี Alpha-1 carrier';
+  });
   /* ขั้นตอน Beta thalassemia DNA แสดงเมื่อคู่สมรสเป็น Beta carrier หรือมี Hb E ด้วย (ผู้ใช้ยืนยัน 18 ธ.ค. 2569) */
   [[R.res.carrierW, R.res.carrierH, L.bdna], [R.res.carrierH, R.res.carrierW, L.hbdna]].forEach(function (x) {
     var me = x[0], mate = x[1];
