@@ -449,7 +449,12 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-item::after{content:"✓ " attr(data-t);font-weight:600;visibility:hidden}
 .crit-note{font-size:.8125rem;line-height:1.3;color:var(--late);background:var(--surface);border:1px dashed var(--late);border-radius:6px;padding:1px 7px}
 .crit-note:empty{display:none}
-.auto-tag{font-size:.75rem;color:var(--late)}
+.auto-wrap{position:relative;display:block}
+/* ป้ายอยู่ในช่องกรอกชิดขวา จึงไม่ดันเนื้อหาอื่น */
+.auto-tag{position:absolute;right:8px;top:0;bottom:0;display:flex;align-items:center;font-size:.6875rem;color:var(--late);pointer-events:none;white-space:nowrap}
+.auto-tag[hidden]{display:none}
+input.is-auto{appearance:textfield;-moz-appearance:textfield}
+input.is-auto::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input.is-auto{border-color:var(--late);border-style:dashed}
 .is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
 #panel-hx{overflow-anchor:none}
@@ -1906,7 +1911,7 @@ function evaluate(inp) {
     var h = '<article class="hx-card"><h3>ข้อมูลพื้นฐานและตรวจร่างกาย</h3><div class="lab-inputs">' +
       hxNum('age', 'อายุ (ปี)', 'step="1" min="10" max="60"') + hxNum('g', 'ครรภ์ที่ (G)', 'step="1" min="1" max="20"') +
       hxNum('wt', 'น้ำหนักวันฝากครรภ์ครั้งแรก (กก.)', 'step="0.1" min="20" max="250"') + hxNum('ht', 'ส่วนสูง (ซม.)', 'step="0.1" min="100" max="220"') + hxNum('bmi', 'BMI (กก./ตร.ม.)', 'step="0.1" min="10" max="80"') +
-      '</div><p class="rule-src" id="hxBmi"></p>' +
+      '</div><p class="rule-src">กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ หรือกรอก BMI ตรงๆ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า</p>' +
       '<p class="rule-src">อายุ ≥ 35 ปี (GDM, PIH) BMI ≥ 25 (GDM) BMI ≥ 30 (PIH) G1 อายุ ≤ 19 ปีกับ BMI &lt; 18 หรือ Hb &lt; 10 (Preterm)</p></article>';
     HX_SECS.forEach(function (sec) {
       h += '<article class="hx-card" id="hxsec-' + sec.id + '"><h3>' + esc(sec.title) + '</h3>' + (sec.note ? '<p class="rule-src" id="hxnote-' + sec.id + '">' + esc(sec.note) + '</p>' : '') +
@@ -1922,7 +1927,6 @@ function evaluate(inp) {
   var div = function (cls, html) { return '<div class="' + cls + '">' + html + '</div>'; };
   function renderHx(risk, lab) {
     var g1 = risk.g1;
-    $('#hxBmi').textContent = risk.bmi != null ? 'BMI ' + risk.bmi.toFixed(1) + ' กก./ตร.ม.' : 'กรอกน้ำหนักและส่วนสูง แอปคำนวณ BMI ให้ หรือกรอก BMI ตรงๆ ใช้น้ำหนักที่ชั่งวันฝากครรภ์ครั้งแรก ถ้ามีน้ำหนักก่อนตั้งครรภ์ที่เชื่อถือได้ใช้ค่านั้นดีกว่า';
     $('#hxsec-prev').classList.toggle('is-dim', g1);
     $$('#hxsec-prev input').forEach(function (i) { i.disabled = g1; });
     $('#hxnote-prev').textContent = g1 ? 'G1: ข้อในหมวดนี้ไม่นำมาคิด' : 'ข้ามได้ถ้าเป็นครรภ์แรก (G1)';
@@ -2389,7 +2393,10 @@ function evaluate(inp) {
     else if (document.activeElement !== bmi) bmi.value = state.hx.bmi || '';
     [['g', '#hx-g'], ['age', '#hx-age'], ['bmi', '#hx-bmi'], ['hb', '#l-hb']].forEach(function (x) {
       var i = $(x[1]), tag = i.parentNode.querySelector('.auto-tag'), on = !!state.auto[x[0]];
-      if (!tag) { tag = document.createElement('span'); tag.className = 'auto-tag'; tag.textContent = 'ค่าจากเกณฑ์'; i.insertAdjacentElement('afterend', tag); }
+      if (!tag) {
+        var wrap = document.createElement('span'); wrap.className = 'auto-wrap';
+        i.parentNode.insertBefore(wrap, i); wrap.appendChild(i);
+        tag = document.createElement('span'); tag.className = 'auto-tag'; tag.textContent = 'ค่าจากเกณฑ์'; i.insertAdjacentElement('afterend', tag); }
       tag.hidden = !on; i.classList.toggle('is-auto', on);
     });
   }
