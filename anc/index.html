@@ -464,6 +464,25 @@ input.is-auto{border-color:var(--late);border-style:dashed}
 .is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
 #panel-hx{overflow-anchor:none}
 @media (max-width:760px){.crit-item{padding:7px 8px;min-width:36px}.crit-row{gap:5px;min-height:38px}.crit-note{font-size:.6875rem;line-height:1.25;padding:1px 5px}}
+/* เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2 */
+#hxAnemia{margin-top:14px}
+.an-warn{font-size:.875rem;background:var(--late-soft);color:var(--late);border-radius:8px;padding:6px 10px;font-weight:600}
+.an-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 22px;align-items:start}
+.an-form,.an-out{display:grid;gap:8px;min-width:0}
+.an-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:end}
+.an-form h4,.hx-card .an-form h4{margin:4px 0 0}
+.an-pct{font:700 2.8rem/1.1 var(--font-display);color:var(--good)}
+.an-pct.is-hi{color:var(--late)}
+.an-pct.is-na{font-size:1.25rem;color:var(--muted)}
+.an-gauge{position:relative;padding:24px 0 20px;font:500 .75rem var(--font-display);color:var(--muted)}
+.an-bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--good-soft),var(--late-soft) 35%,var(--late) 75%)}
+.an-cut{position:absolute;top:18px;height:24px;border-left:2px dashed var(--ink)}
+.an-cut b{position:absolute;bottom:100%;left:-2px;white-space:nowrap;font-weight:600;color:var(--ink)}
+.an-pin{position:absolute;top:18px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.an-ticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between}
+.an-verdict{border-left:4px solid var(--rule);border-radius:0 8px 8px 0;background:var(--paper);padding:8px 12px;display:grid;gap:4px;font-size:.9375rem}
+.an-verdict.is-hi{border-color:var(--late);background:var(--late-soft)}
+.an-verdict.is-lo{border-color:var(--good);background:var(--good-soft)}
 .hx-card{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:14px;display:grid;gap:6px}
 .hx-card h3{font-size:1.05rem;font-weight:600}
 .hx-card h4{font:600 .875rem var(--font-display);color:var(--plum-strong);margin:8px 0 0}
@@ -687,7 +706,7 @@ input.is-auto{border-color:var(--late);border-style:dashed}
       <p class="lead">ซักประวัติและตรวจร่างกายครั้งเดียว แอปประเมินความเสี่ยงคลอดก่อนกำหนด เบาหวานขณะตั้งครรภ์ และครรภ์เป็นพิษ ตามแบบประเมิน Preterm GDM PIH ของ รพ.พิจิตร แล้วติ๊กกลุ่มเสี่ยงในแถบซ้ายให้ ไม่ต้องกรอกแบบประเมินแยก ป้ายท้ายแต่ละข้อบอกว่าใช้กับแบบประเมินไหน</p>
       <div class="hx-grid">
         <div id="hxForm"></div>
-        <div class="hx-side"><div id="hxResult" aria-live="polite"></div><div id="hxCrit"></div></div>
+        <div class="hx-side"><div id="hxResult" aria-live="polite"></div><div id="hxCrit"></div><div id="hxAnemia"></div></div>
       </div>
     </section>
 
@@ -742,7 +761,7 @@ input.is-auto{border-color:var(--late);border-style:dashed}
           </div>
           </div>
           <div class="result" id="res-thal"></div>
-          <p class="rule-src">ซีดเมื่อ Hct &lt; 33% หรือ Hb &lt; 11</p>
+          <p class="rule-src">ซีดเมื่อ Hct &lt; 33% (ไตรมาส 2 &lt; 32%) หรือ Hb &lt; 11</p>
         </article>
 
         <article class="lab-card" aria-labelledby="lh-dm">
@@ -914,7 +933,8 @@ var RULES = {
   TVCL_SHORT_MM: 25,           /* RTCOG OB 67-035 แผนภูมิที่ 1: TVCL < 25 มม. = ปากมดลูกสั้น (ยืนยัน 17 ธ.ค. 2569) */
   TVCL_CERCLAGE_MM: 10,        /* RTCOG OB 67-035 แผนภูมิที่ 1: ไม่เคยคลอดก่อนกำหนด ปากมดลูก < 10 มม. การเย็บผูกอาจมีประโยชน์ */
   TEEN_HB: 10,                 /* แบบประเมิน Preterm รพ.: Hb < 10 g/dL */
-  HCT_LOW: 33,                 /* Excel แถว 64 และ 83: Hct < 33% */
+  HCT_LOW: 33,                 /* Excel แถว 64 และ 83: Hct < 33% ใช้กับไตรมาส 1, 3 และการคัดกรองธาลัสซีเมีย */
+  HCT_LOW_T2: 32,              /* ยืนยัน 26 ธ.ค. 2569: ไตรมาส 2 (GA 14+0 ถึง 27+6) ซีดเมื่อ Hct < 32% */
   HB_LOW: 11,                  /* Excel แถว 83: Hb < 11 */
   MCV_LOW: 80,                 /* Excel แถว 64: MCV < 80 fL */
   /* Thalassemia CPG แผนภูมิที่ 1 (ขั้นตอนคัดกรองและยืนยันพาหะ) และการยืนยัน 18 ธ.ค. 2569 */
@@ -922,6 +942,24 @@ var RULES = {
   HBE_TRAIT_MIN: 25,           /* Hb E + A2 ≥ 25% (ถึง 35%) = Hb E trait ไม่มี alpha-thal-1 ร่วม */
   HBE_TRAIT_MAX: 35,
   HBE_HOMO: 80                 /* Hb E ≥ 80% = homozygous Hb E */
+};
+
+/* เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2: คัดลอกจาก Research Prediction Of Maternal Anemia/outputs/web_calculator/index.html
+   (Table 2 model B, ชุดพัฒนา 766 ราย, 22 พ.ย. 2569) ห้ามแก้ตัวเลขที่นี่ ให้แก้ที่ต้นฉบับแล้วคัดลอกมาใหม่ */
+var ANEMIA = {
+  intercept: 18.234840845568076,
+  coef: { hct: -0.41119762414889865, ga: -0.14081379085442872, bmi: -0.05869213781866501, g: 0.1454657179971865, mcv: -0.01822220489460744, age: -0.0015688988274841229 },
+  range: { hct: [32.0, 43.4, 'Hct', 1], ga: [5.571428571428571, 27.857142857142858, 'อายุครรภ์', 1], bmi: [12.653, 48.684, 'BMI', 1], mcv: [54.7, 98.5, 'MCV', 1], age: [13, 42, 'อายุ', 0], g: [1, 7, 'ครรภ์ที่', 0] },
+  cut: 30,                     /* จุดตัดที่เสนอ (%) */
+  t2StartWk: 14, t1MinHct: 33, t2MinHct: 32, maxGaWk: 28,   /* RTCOG OB 68-039: เกณฑ์ไม่ซีดตามไตรมาส */
+  limits: { hct: [15, 60, 'Hct ครั้งที่ 1', ' %'], mcv: [50, 120, 'MCV', ' fL'], gaw: [0, 42, 'อายุครรภ์ (สัปดาห์)', ''], gad: [0, 6, 'อายุครรภ์ (วัน)', ''], wt: [30, 200, 'น้ำหนัก', ' กก.'], ht: [130, 200, 'ส่วนสูง', ' ซม.'], age: [12, 55, 'อายุ', ' ปี'], g: [1, 20, 'ครรภ์ที่ (G)', ''] },
+  bmiLimits: [12, 60],
+  excl: {
+    twin: 'ครรภ์แฝด: แนวทาง RTCOG ให้ธาตุเหล็ก 60 ถึง 100 มก.ต่อวันอยู่แล้ว',
+    thal: 'โรคธาลัสซีเมีย: บางชนิดมีภาวะเหล็กเกิน แนวทาง RTCOG ไม่ให้ธาตุเหล็กเสริม',
+    dis: 'โรคที่ส่งผลต่อ Hct: ให้ดูแลตามโรคนั้นและดุลยพินิจของแพทย์',
+    tx: 'มีประวัติการได้รับเลือด: ค่า Hct ได้รับผลจากเลือดที่ได้ ให้ดูแลตามดุลยพินิจของแพทย์'
+  }
 };
 
 var BANDS = [
@@ -1184,7 +1222,7 @@ var ITEMS = [
   { id: 'r80', row: 80, cat: 'med', name: 'Folic acid 5 mg', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')] },
   { id: 'r81', row: 81, cat: 'med', name: 'Vitamin B6, Dimenhydrinate', spans: [W(4, 14, 'v1', 'ฝากครรภ์ครั้งแรก')], cond: 'nausea', note: 'กรณีคลื่นไส้ เวียน' },
   { id: 'r82', row: 82, cat: 'med', name: 'Triferdine, Calcium', spans: [W(14, 42, 'v23')], why: [WHY_SUPP], dose: ['Triferdine 1x1 po hs', 'Calcium 1x1 po pc เช้า'] },
-  { id: 'r83', row: 83, cat: 'med', name: 'Ferrous fumarate', dose: ['Ferrous fumarate (200 mg) 2x1 po pc เย็น'], spans: [W(4, 42, 'v1')], cond: 'anemia', note: 'add ferrous, กรณี Hct < 33%, Hb < 11' },
+  { id: 'r83', row: 83, cat: 'med', name: 'Ferrous fumarate', dose: ['Ferrous fumarate (200 mg) 2x1 po pc เย็น'], spans: [W(4, 42, 'v1')], cond: 'anemia', note: 'add ferrous, กรณี Hct < 33% (ไตรมาส 2 < 32%), Hb < 11' },
   { id: 'r84', row: 84, cat: 'med', name: 'Fish Oil', spans: [W(4, 42, 'opt')], optional: true },
   /* ตั้งครรภ์เกินกำหนด */
   { id: 'r86', row: 86, cat: 'post', name: 'อายุครรภ์เต็มกำหนด วางแผนการคลอด + U/S ประเมินน้ำคร่ำ เมื่อ GA 40 wk หรือมากกว่า', spans: [W(40, 42, 'v68')], note: 'ตั้งแต่ 40 wk' },
@@ -1204,7 +1242,7 @@ var FLAGS = [
   { id: 'ptbRisk', g: 'risk', label: 'กลุ่มเสี่ยงคลอดก่อนกำหนด', crit: 'ptb' },
   { id: 'prevCS', g: 'hx', label: 'เคยผ่าตัดคลอด (previous C/S)' },
   { id: 'nausea', g: 'hx', label: 'คลื่นไส้ เวียนศีรษะ', info: 'หากคลื่นไส้อาเจียนรุนแรง (hyperemesis gravidarum) พิจารณา admit , หากคลื่นไส้อาเจียนเล็กน้อย ให้ยา Vitamin B6, Dimenhydrinate' },
-  { id: 'anemia', g: 'lab', label: 'ซีด (Hct < 33% หรือ Hb < 11)' },
+  { id: 'anemia', g: 'lab', label: 'ซีด (Hct < 33%, ไตรมาส 2 < 32% หรือ Hb < 11)' },
   { id: 'thalBoth', g: 'lab', label: 'ภรรยาและสามีคัดกรองธาลัสซีเมียผิดปกติ' },
   { id: 'thalAtRisk', g: 'lab', label: 'คู่เสี่ยงธาลัสซีเมียชนิดรุนแรง (จาก Hb typing/PCR)' },
   { id: 'rhNeg', g: 'lab', label: 'ภรรยา Rh- สามี Rh+' },
@@ -1248,7 +1286,7 @@ var CRITERIA = {
     'ตั้งครรภ์จากการทำเด็กหลอดแก้ว (IVF)'
   ] } },
   ptb: { summary: 'เคยคลอดก่อนกำหนด (แบบประเมิน รพ. ใช้ข้อนี้กำหนด TVCL)', hospital: { intro: 'Risk factor ตามแบบประเมิน รพ.พิจิตร:', items: ['เคยคลอด GA < 37 wk (ข้อนี้กำหนด TVCL GA 16-24 wk)', 'เคยคลอดทารกน้ำหนัก < 2,500 g', 'G1 อายุ ≤ 19 ปี BMI < 18', 'G1 อายุ ≤ 19 ปี Hb < 10 g/dL'],
-    intro2: 'Screening (ควรแก้ไข):', items2: ['ฟันผุ', 'การติดเชื้อทางเดินปัสสาวะ', 'ซีด Hct < 33% หรือ Hb < 11 g/dL', 'ใช้สารเสพติด', 'โรคทางอายุรกรรม เช่น DM HT Thyroid'],
+    intro2: 'Screening (ควรแก้ไข):', items2: ['ฟันผุ', 'การติดเชื้อทางเดินปัสสาวะ', 'ซีด Hct < 33% (ไตรมาส 2 < 32%) หรือ Hb < 11 g/dL', 'ใช้สารเสพติด', 'โรคทางอายุรกรรม เช่น DM HT Thyroid'],
     action: 'ถ้าเคยคลอดก่อนกำหนด ให้ยาสอดป้องกันการคลอดก่อนกำหนด (micronized progesterone) ตาม RTCOG OB 67-035' }, decided: { text: 'เคยคลอดก่อนกำหนด' },
     refs: [
       { src: 'nice', text: 'NICE NG25: พิจารณา vaginal progesterone เมื่อเคยคลอดก่อนกำหนดเอง (ถึง 34+0 wk) หรือแท้งตั้งแต่ 16+0 wk หรือ TVCL ที่ 16+0 ถึง 24+0 wk ได้ 25 mm หรือน้อยกว่า' },
@@ -1328,7 +1366,7 @@ var MINI_NOTE = [
 /* แนวทางการให้บริการฝากครรภ์ 8 ครั้ง: ข้อความตามไฟล์ "ANC 8 ครั้ง สรุป.docx" */
 var ANC8 = [
   { n: 1, ga: '< 12 wk', from: 0, to: 13, items: ['Lab 1 + 50 gm GCT (< 140) ในรายที่มีความเสี่ยง', 'ตรวจ U/S เพื่อประเมินอายุครรภ์ เขียนผล U/S และ EDC พร้อมเซ็นชื่อกำกับตรง EDC โดยแพทย์', 'ตรวจร่างกายตั้งแต่หัวถึงเท้า ฟังเสียงหัวใจ ฟังปอด โดยแพทย์', 'ยาบำรุงครรภ์ 1st trimester: Folic 1x1 (เพิ่ม Vit B6 1x3, Dimen 1x3 กรณีคลื่นไส้อาเจียน เวียนศีรษะ) เพิ่ม FF 1x2 ในรายที่ Hct < 33%', 'แจ้งผล Lab 1 สามี ภรรยา ทุกราย', 'นัด 4-5 wk และนัดโรงเรียนพ่อแม่ ครั้งที่ 1'] },
-  { n: 2, ga: '14-18 wk', from: 14, to: 18, items: ['ส่งตรวจคัดกรองดาวน์ (NIPT) 12-18 wk', 'Start ASA if HR PIH', 'ส่งตรวจฟัน 16-30 wk', 'Influenza Vaccine IM', 'เปลี่ยนยาบำรุงครรภ์เป็น TFD 1x1 hs, Chalk tab 1x1 เพิ่ม FF 1x2 ในรายที่ Hct < 33%', 'นัดไม่เกิน 4 wk และนัดโรงเรียนพ่อแม่ ครั้งที่ 2'] },
+  { n: 2, ga: '14-18 wk', from: 14, to: 18, items: ['ส่งตรวจคัดกรองดาวน์ (NIPT) 12-18 wk', 'Start ASA if HR PIH', 'ส่งตรวจฟัน 16-30 wk', 'Influenza Vaccine IM', 'เปลี่ยนยาบำรุงครรภ์เป็น TFD 1x1 hs, Chalk tab 1x1 เพิ่ม FF 1x2 ในรายที่ Hct < 32%', 'นัดไม่เกิน 4 wk และนัดโรงเรียนพ่อแม่ ครั้งที่ 2'] },
   { n: 3, ga: '18-22 wk', from: 19, to: 22, items: ['Ultrasound for anomaly scan ตรวจการเจริญเติบโตและน้ำหนักทารก ตำแหน่งรก สายสะดือ ปริมาณน้ำคร่ำ + วัด TVCL', 'นัดไม่เกิน 4 wk'] },
   { n: 4, ga: '24-28 wk', from: 23, to: 28, items: ['คัดกรอง 50 gm GCT (140) หรือ 100 gm OGTT (95/180/155/140)', 'นัดไม่เกิน 4 wk และนัดโรงเรียนพ่อแม่ ครั้งที่ 2'] },
   { n: 5, ga: '29-34 wk', from: 29, to: 34, items: ['เจาะ Lab 2 ควรห่างจาก Lab 1 อย่างน้อย 3 เดือน (Delay ได้ในกรณี late ANC)', 'ฉีด aP IM ช่วงอายุครรภ์ 28-36 wk', 'ตรวจ NST ตั้งแต่อายุครรภ์ 32 wk ในรายที่มีความเสี่ยงร่วม เช่น Twins Overt DM GDM CHT IUGR หรือโรคประจำตัวอื่นๆ', 'นัด 2-3 wk'] },
@@ -1340,6 +1378,7 @@ var ANC8_FOOT = ['กรณีที่มีประวัติเคยเ�
   'กรณีที่เคยมีประวัติคลอดก่อนกำหนด ควรได้รับการวัดความยาวปากมดลูกโดยอัลตราซาวด์ทางช่องคลอด (TVCL) ดูการจัดการตามผล TVCL ในแท็บซักประวัติ'];
 
 var DECISIONS = [
+  'ซีดในไตรมาส 2 (GA 14+0 ถึง 27+6 wk) คือ Hct < 32% ไตรมาส 1 และ 3 คือ Hct < 33% ส่วนการคัดกรองธาลัสซีเมียใช้ Hct < 33% ทุกช่วง',
   'NST: กลุ่มเสี่ยงร่วม (twins, overt DM, GDM, CHT, IUGR, โรคประจำตัวรุนแรง เช่น asthma, HIV) เริ่มตั้งแต่ 32 wk ตามเอกสาร ANC 8 ครั้ง',
   '50 g-GCT ตั้งแต่ 140 mg/dL นับผิดปกติ (Excel แถว 67 เขียน > 140)',
   '100 g-OGTT ถึงเกณฑ์ 95, 180, 155, 140 ตั้งแต่ 2 ค่าขึ้นไป = GDM',
@@ -1503,6 +1542,13 @@ function thalCouple(w, h) {
   return { status: 'pending', text: 'ยังสรุปคู่เสี่ยงไม่ได้ กรอก Hb typing หรือผล PCR เพิ่ม' + nt };
 }
 
+/* เกณฑ์ Hct ตามอายุครรภ์วันเจาะ (hctGaW ที่กรอกเอง) ถ้าไม่มีใช้อายุครรภ์วันตรวจ (gaW) */
+function hctLimit(gaW) { return gaW != null && gaW >= RULES.TRI1_END_WEEK + 1 && gaW <= RULES.TRI2_END_WEEK ? RULES.HCT_LOW_T2 : RULES.HCT_LOW; }
+function hctLimitOf(labs) { return hctLimit(labs.hctGaW != null ? labs.hctGaW : labs.gaW); }
+function isAnemic(labs) {
+  var hct = num(labs.hct), hb = num(labs.hb);
+  return (hct != null && hct < hctLimitOf(labs)) || (hb != null && hb < RULES.HB_LOW);
+}
 function interpretLabs(L, gaW) {
   L = L || {};
   var R = { flags: {}, res: {} };
@@ -1536,10 +1582,10 @@ function interpretLabs(L, gaW) {
   if (gct != null && gct >= RULES.GCT_CUTOFF && gaW != null && gaW < 24 && !R.flags.gdm) R.flags.gctFirstAbn = true;
   var hct = num(L.hct), hb = num(L.hb), mcv = num(L.mcv);
   if (hct != null || hb != null) {
-    var low = (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW);
+    var at = { hct: L.hct, hb: L.hb, hctGaW: L.hctGaW, gaW: gaW }, low = isAnemic(at), rule = 'Hct < ' + hctLimitOf(at) + '% หรือ Hb < 11';
     R.res.anemia = low
-      ? { status: 'abn', text: 'ซีดตามเกณฑ์ (Hct < 33% หรือ Hb < 11): เพิ่ม Ferrous fumarate (200 mg) 2x1 po pc เย็น' }
-      : { status: 'ok', text: 'ไม่เข้าเกณฑ์ซีด (Hct < 33% หรือ Hb < 11)' };
+      ? { status: 'abn', text: 'ซีดตามเกณฑ์ (' + rule + '): เพิ่ม Ferrous fumarate (200 mg) 2x1 po pc เย็น' }
+      : { status: 'ok', text: 'ไม่เข้าเกณฑ์ซีด (' + rule + ')' };
     if (low) R.flags.anemia = true;
   }
   R.res.carrierW = thalCarrier({ mcv: mcv, dcip: L.dcip, a: num(L.hbA), a2: num(L.hbA2), e: num(L.hbE), other: L.hbOther === 'yes', pcr: L.pcr, bdna: L.bdna });
@@ -1606,16 +1652,50 @@ function bmiOf(hx) {
   return c != null ? c : (d != null && d > 0 ? d : null);
 }
 
+/* โอกาสซีด (Hct < 33% ที่ GA 28+0 ถึง 32+6 wk) v = { hct, ga (สัปดาห์), bmi, g, mcv, age } */
+function anemiaRisk(v) {
+  var z = ANEMIA.intercept;
+  Object.keys(ANEMIA.coef).forEach(function (k) { z += ANEMIA.coef[k] * v[k]; });
+  return 1 / (1 + Math.exp(-z));
+}
+/* f = { hct, mcv, gaw, gad, wt, ht, age, g } ตามที่กรอก, ex = { twin, thal, dis, tx }
+   คืน state: incomplete, invalid, late, anemic, excluded, ok */
+function anemiaAssess(f, ex) {
+  var v = {}, missing = [], bad = [];
+  Object.keys(ANEMIA.limits).forEach(function (k) {
+    var L = ANEMIA.limits[k], x = num(f[k]);
+    if (x == null && k === 'gad' && num(f.gaw) != null) x = 0;
+    v[k] = x;
+    if (x == null) { if (k !== 'gad') missing.push(L[2]); }
+    else if (x < L[0] || x > L[1]) bad.push(L[2] + ' ควรอยู่ระหว่าง ' + L[0] + ' ถึง ' + L[1] + L[3]);
+    else if ((k === 'gaw' || k === 'gad' || k === 'g') && Math.floor(x) !== x) bad.push(L[2] + ' ต้องเป็นจำนวนเต็ม');
+  });
+  if (missing.length) return { state: 'incomplete', missing: missing, bad: bad };
+  var bmi = bmiCalc(f);
+  if (!bad.length && (bmi < ANEMIA.bmiLimits[0] || bmi > ANEMIA.bmiLimits[1])) bad.push('BMI ที่คำนวณได้ ' + bmi.toFixed(1) + ' อยู่นอกช่วง 12 ถึง 60 ตรวจน้ำหนักและส่วนสูงอีกครั้ง');
+  if (bad.length) return { state: 'invalid', bad: bad };
+  var ga = v.gaw + v.gad / 7, out = { ga: ga, bmi: bmi };
+  if (ga >= ANEMIA.maxGaWk) { out.state = 'late'; return out; }
+  out.minHct = ga < ANEMIA.t2StartWk ? ANEMIA.t1MinHct : ANEMIA.t2MinHct;
+  if (v.hct < out.minHct) { out.state = 'anemic'; return out; }
+  out.ex = Object.keys(ANEMIA.excl).filter(function (k) { return ex && ex[k]; });
+  if (out.ex.length) { out.state = 'excluded'; return out; }
+  var m = { hct: v.hct, ga: ga, bmi: bmi, g: v.g, mcv: v.mcv, age: v.age };
+  out.state = 'ok'; out.risk = anemiaRisk(m); out.pct = Math.round(out.risk * 100); out.over = out.pct >= ANEMIA.cut;
+  out.outside = Object.keys(ANEMIA.range).filter(function (k) { return m[k] < ANEMIA.range[k][0] || m[k] > ANEMIA.range[k][1]; });
+  return out;
+}
+
 /* เกณฑ์ตัวเลขที่ใช้ highlight ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" ใช้ค่าตัดเดียวกับ assessRisk */
 function critRules(hx, labs) {
   hx = hx || {}; labs = labs || {};
-  var age = num(hx.age), bmi = bmiOf(hx), hb = num(labs.hb), hct = num(labs.hct), g1 = num(hx.g) === 1;
+  var age = num(hx.age), bmi = bmiOf(hx), hb = num(labs.hb), g1 = num(hx.g) === 1;
   var teen = g1 && age != null && age <= RULES.TEEN_AGE;
   return {
     g1: g1, older: age != null && age >= RULES.RISK_AGE,
     peBmi: bmi != null && bmi >= RULES.PE_BMI, dmBmi: bmi != null && bmi >= RULES.DM_BMI,
     teenThin: teen && bmi != null && bmi < RULES.TEEN_BMI, teenHb: teen && hb != null && hb < RULES.TEEN_HB,
-    anemic: (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW)
+    anemic: isAnemic(labs)
   };
 }
 /* ค่าที่กรอกให้เมื่อกดเกณฑ์ตัวเลข: ค่าที่ขอบเกณฑ์พอดี f = ช่อง, v = ค่า, dir 1 = ต้อง ≥ v, -1 = ต้อง ≤ v, 0 = เท่ากับ v */
@@ -1678,7 +1758,7 @@ function critOn(link, hx, rules) {
 /* ประเมิน Preterm GDM PIH ตามแบบประเมินของ รพ.พิจิตร จากข้อมูลซักประวัติ ตรวจร่างกาย และ Lab */
 function assessRisk(hx, labs) {
   hx = hx || {}; labs = labs || {};
-  var age = num(hx.age), g = num(hx.g), bmi = bmiOf(hx), hb = num(labs.hb), hct = num(labs.hct);
+  var age = num(hx.age), g = num(hx.g), bmi = bmiOf(hx), hb = num(labs.hb);
   var g1 = g === 1;
   var on = function (k) { return !!hx[k]; };
   var pv = function (k) { return !g1 && !!hx[k]; };
@@ -1692,7 +1772,7 @@ function assessRisk(hx, labs) {
   var dm = { items: dmItems, risk: dmItems.length >= 1 };
   var teen = g1 && age != null && age <= RULES.TEEN_AGE;
   var ptbRisk = pick([[pv('pPTB'), 'เคยคลอด GA < 37 wk'], [pv('pLBW'), 'เคยคลอดทารก < 2,500 g'], [teen && bmi != null && bmi < RULES.TEEN_BMI, 'G1 อายุ ≤ 19 ปี และ BMI < 18'], [teen && hb != null && hb < RULES.TEEN_HB, 'G1 อายุ ≤ 19 ปี และ Hb < 10']]);
-  var anemic = (hct != null && hct < RULES.HCT_LOW) || (hb != null && hb < RULES.HB_LOW);
+  var anemic = isAnemic(labs);
   var ptbScreen = pick([[on('caries'), 'ฟันผุ'], [on('uti'), 'ติดเชื้อทางเดินปัสสาวะ'], [anemic, 'ซีด'], [on('subst'), 'สารเสพติด'], [on('odm') || on('cht') || on('thyroid'), 'โรคทางอายุรกรรม']]);
   var tvcl = num(hx.tvcl);
   var shortCx = tvcl != null && tvcl < RULES.TVCL_SHORT_MM;
@@ -1796,7 +1876,7 @@ function evaluate(inp) {
   var flags = {}, k;
   for (k in (inp.flags || {})) if (inp.flags[k]) flags[k] = true;
   for (k in lab.flags) if (lab.flags[k]) flags[k] = true;
-  var risk = assessRisk(inp.hx, inp.labs);
+  var risk = assessRisk(inp.hx, Object.assign({}, inp.labs, { gaW: gaW }));
   out.risk = risk;
   for (k in risk.flags) if (risk.flags[k]) flags[k] = true;
   out.flags = flags;
@@ -1853,7 +1933,7 @@ function evaluate(inp) {
   function blankLabs() { return { abo: '', hiv: '', hhiv: '', hbsag: '', hsyph: '', gct: '', fbs: '', h1: '', h2: '', h3: '', hct: '', hb: '', mcv: '', dcip: '', hmcv: '', hdcip: '', hbA: '', hbA2: '', hbE: '', hbOther: '', pcr: '', bdna: '', hbdna: '', hhbA: '', hhbA2: '', hhbE: '', hhbOther: '', hpcr: '', thalAtRisk: false, rhW: '', rhH: '', nipt: '', syph: '' }; }
   function blankState() {
     var t = todayDayNum();
-    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, auto: {}, done: {} };
+    return { example: false, edited: false, examStr: fmtShortBE(t), mode: 'lmp', lmpStr: '', edcStr: '', gaW: '', gaD: '', first: null, flags: {}, dt: 'unknown', labs: blankLabs(), hx: {}, auto: {}, done: {}, an: {} };
   }
   function exampleState() {
     var s = blankState(), t = todayDayNum();
@@ -1922,6 +2002,63 @@ function evaluate(inp) {
     h += '<article class="hx-card" id="hxCI"><h3>ข้อห้ามใช้ Aspirin</h3><p class="rule-src">ถามเมื่อเข้าเกณฑ์ให้ Aspirin</p>' +
       ASA_CI.map(function (c) { return hxCheck(c.id, c.label, []); }).join('') + '</article>';
     $('#hxForm').innerHTML = h;
+  }
+  /* ---------- เครื่องทำนายภาวะซีด: อายุ G น้ำหนัก ส่วนสูง Hct MCV ใช้ค่าร่วมกับช่องเดิมของแอป ---------- */
+  function buildAnemia() {
+    var f = function (id, label, attr) { return '<div class="lab-field"><label for="an-' + id + '">' + label + '</label><input id="an-' + id + '" type="number" ' + attr + '></div>'; };
+    var c = function (id, label, attr) { return '<label class="check" for="an-' + id + '"><input type="checkbox" id="an-' + id + '" ' + attr + '><span>' + label + '</span></label>'; };
+    $('#hxAnemia').innerHTML = '<article class="hx-card"><h3>เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2</h3>' +
+      '<p class="an-warn">ต้นแบบเพื่อการวิจัย ยังไม่ผ่านการตรวจสอบภายนอก ห้ามใช้ตัดสินการรักษา</p>' +
+      '<div class="an-grid"><div class="an-form"><h4>ข้อมูล ณ วันเจาะ Hct ครั้งที่ 1</h4><div class="an-fields">' +
+      f('hct', 'Hct ครั้งที่ 1 (%)', 'data-lab="hct" inputmode="decimal" step="0.1" min="15" max="60"') + f('mcv', 'MCV จาก CBC เดียวกัน (fL)', 'data-lab="mcv" inputmode="decimal" step="0.1" min="50" max="120"') +
+      f('gaw', 'อายุครรภ์วันเจาะ (สัปดาห์)', 'data-an="gaw" inputmode="numeric" step="1" min="0" max="42"') + f('gad', 'และ (วัน)', 'data-an="gad" inputmode="numeric" step="1" min="0" max="6"') +
+      f('wt', 'น้ำหนักวันเจาะ (กก.)', 'data-hx="wt" inputmode="decimal" step="0.1" min="30" max="200"') + f('ht', 'ส่วนสูง (ซม.)', 'data-hx="ht" inputmode="decimal" step="0.1" min="130" max="200"') +
+      f('age', 'อายุ (ปี)', 'data-hx="age" inputmode="numeric" step="1" min="12" max="55"') + f('g', 'ครรภ์ที่ (G)', 'data-hx="g" inputmode="numeric" step="1" min="1" max="20"') +
+      '</div><h4>สตรีรายนี้มีข้อใดต่อไปนี้หรือไม่</h4>' +
+      c('twin', 'ครรภ์แฝด', 'data-hx="twin"') + c('thal', 'โรคธาลัสซีเมียหรือธาลัสซีเมียชนิดรุนแรง (ไม่นับพาหะ)', 'data-an="thal"') +
+      c('dis', 'โรคที่ส่งผลต่อ Hct เช่น ไทรอยด์ HIV โรคไต โรคหัวใจ SLE', 'data-an="dis"') + c('tx', 'มีประวัติการได้รับเลือด', 'data-an="tx"') +
+      '<p class="rule-src">ถ้ามีข้อใดข้อหนึ่ง จะไม่แสดงค่าทำนาย</p></div><div class="an-out" id="anOut" aria-live="polite"></div></div></article>';
+  }
+  var anHTML = null;
+  function renderAnemia(out) {
+    var hx = state.hx, L = state.labs, an = state.an;
+    /* อายุครรภ์วันเจาะ: ฝากครรภ์ครั้งแรกใช้อายุครรภ์วันตรวจให้ก่อน จนกว่าผู้ใช้จะแก้เอง */
+    var own = an.gaw != null || an.gad != null, dflt = out.ok && state.first === true;
+    var gaw = own ? (an.gaw || '') : (dflt ? String(out.gaW) : ''), gad = own ? (an.gad || '') : (dflt ? String(out.gaD) : '');
+    [['#an-gaw', gaw], ['#an-gad', gad]].forEach(function (x) { if (document.activeElement !== $(x[0])) $(x[0]).value = x[1]; });
+    /* ข้อที่แอปรู้แล้วจากที่อื่นถูกติ๊กให้ */
+    var known = { twin: !!state.flags.twins, dis: !!(hx.thyroid || hx.ckd || hx.sle || L.hiv === '+') }, ex = {};
+    ['twin', 'thal', 'dis', 'tx'].forEach(function (k) {
+      var mine = k === 'twin' ? !!hx.twin : !!an[k], i = $('#an-' + k);
+      ex[k] = mine || !!known[k]; i.checked = ex[k]; i.disabled = !!known[k] && !mine;
+    });
+    /* ค่าที่แอปกรอกให้จากการกดเกณฑ์ไม่ใช่ค่าจริงของผู้ป่วย จึงไม่นำมาทำนาย */
+    var real = function (k) { return state.auto[k] ? '' : hx[k]; };
+    var a = anemiaAssess({ hct: L.hct, mcv: L.mcv, gaw: gaw, gad: gad, wt: hx.wt, ht: hx.ht, age: real('age'), g: real('g') }, ex);
+    var ferrous = 'ให้ ' + itemById.r83.dose[0];
+    var pct = '', cls = 'is-na', vc = '', title = '', lines = [], tail = '';
+    if (a.state === 'incomplete') {
+      pct = 'ยังคำนวณไม่ได้'; title = 'ยังกรอกไม่ครบ'; lines = ['ยังขาด ' + a.missing.join(', ')].concat(a.bad);
+      if (state.auto.age || state.auto.g) lines.push('อายุหรือ G ที่เป็นค่าจากเกณฑ์ไม่นำมาคิด ให้กรอกค่าจริง');
+    } else if (a.state === 'invalid') { pct = 'ยังคำนวณไม่ได้'; title = 'ตรวจค่าที่กรอก'; lines = a.bad; }
+    else if (a.state === 'late') { pct = 'ไม่ใช้กับกรณีนี้'; title = 'อายุครรภ์ตั้งแต่ 28 สัปดาห์'; lines = ['ใช้กับ Hct ครั้งที่ 1 ที่เจาะก่อนอายุครรภ์ 28+0 สัปดาห์เท่านั้น']; }
+    else if (a.state === 'anemic') { pct = 'ซีดตั้งแต่ครั้งแรก'; vc = 'is-hi'; title = 'Hct ครั้งที่ 1 ต่ำกว่า ' + a.minHct + '%'; lines = ['ไม่ใช้เครื่องทำนายกับกรณีนี้ ' + (ex.thal ? '' : ferrous)]; if (ex.thal) lines.push(ANEMIA.excl.thal); }
+    else if (a.state === 'excluded') { pct = 'ไม่แสดงค่าทำนาย'; title = 'อยู่นอกกลุ่มที่ใช้สร้างแบบจำลอง'; lines = a.ex.map(function (k) { return ANEMIA.excl[k]; }); }
+    else {
+      pct = a.pct + '%'; cls = a.over ? 'is-hi' : ''; vc = a.over ? 'is-hi' : 'is-lo';
+      /* Hct ผ่านเกณฑ์ไตรมาสแล้ว (ไตรมาส 2 ซีดเมื่อ Hct < 32%) แต่ Hb < 11 หรือติ๊กซีดไว้: ใช้คำแนะนำรักษา */
+      var lowHb = num(L.hb) != null && num(L.hb) < RULES.HB_LOW;
+      if (lowHb || state.flags.anemia) { vc = 'is-hi'; title = lowHb ? 'เข้าเกณฑ์ซีดแล้ว (Hb < 11)' : 'ติ๊กภาวะซีดไว้แล้ว'; lines = [ferrous]; }
+      else if (a.over) { title = 'ถึงจุดตัด ' + ANEMIA.cut + '%'; lines = ['พิจารณาให้ Ferrous fumarate 200 มก. วันละ 1 เม็ด เสริมจาก Triferdine วันละ 1 เม็ด', 'ใช้ประกอบดุลยพินิจของแพทย์ ขนาดรวมราว 126 มก. ธาตุเหล็กต่อวัน']; }
+      else { title = 'ต่ำกว่าจุดตัด ' + ANEMIA.cut + '%'; lines = ['ให้ Triferdine วันละ 1 เม็ดตามปกติ และเจาะ CBC ซ้ำที่อายุครรภ์ 28 ถึง 32 สัปดาห์ตามแนวทาง']; }
+      tail = '<p>ในสตรี 100 รายที่ได้ค่าทำนายเท่านี้ คาดว่าจะซีดที่ Hct ครั้งที่ 2 ราว ' + a.pct + ' ราย</p>';
+      if (a.outside.length) tail += '<p class="risk-warn">ค่าอยู่นอกช่วงข้อมูลที่ใช้สร้างสูตร: ' + esc(a.outside.map(function (k) { var r = ANEMIA.range[k]; return r[2] + ' (' + r[0].toFixed(r[3]) + ' ถึง ' + r[1].toFixed(r[3]) + ')'; }).join(', ')) + ' ผลจึงเชื่อถือได้น้อย</p>';
+    }
+    var h = '<div><p class="rule-src">โอกาสซีดที่ Hct ครั้งที่ 2</p><p class="an-pct ' + cls + '" id="anPct">' + esc(pct) + '</p></div>' +
+      '<div class="an-gauge" aria-hidden="true"><div class="an-bar"></div><span class="an-cut" style="left:' + ANEMIA.cut + '%"><b>จุดตัด ' + ANEMIA.cut + '%</b></span>' +
+      (a.state === 'ok' ? '<span class="an-pin" style="left:' + (a.risk * 100).toFixed(1) + '%"></span>' : '') + '<span class="an-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span></div>' +
+      '<div class="an-verdict ' + vc + '"><b>' + esc(title) + '</b>' + lines.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' + tail;
+    if (h !== anHTML) { anHTML = h; $('#anOut').innerHTML = h; }
   }
   function riskCard(title, isRisk, verdict, lines) {
     return '<article class="risk-card' + (isRisk ? ' is-risk' : '') + '"><h3>' + esc(title) + '</h3><div class="verdict">' + esc(verdict) + '</div>' + lines.join('') + '</article>';
@@ -2109,6 +2246,7 @@ function evaluate(inp) {
       return '<li>' + esc(r.full) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' : ' (ไฟล์ PDF ในโฟลเดอร์โครงการ)') + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
     h += '<section><h2>Timing of delivery</h2><p>ตารางอายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ สรุปจากสไลด์ Induction of labor, augmentation, postterm pregnancy (ธ.ค. 2569) ซึ่งอ้างอิงแนวทาง ACOG ได้แก่ ACOG Committee Opinion No. 831: Medically Indicated Late-Preterm and Early-Term Deliveries. Obstet Gynecol 2021;138(1):e35-e39 และ ACOG Practice Bulletin No. 146: Management of Late-Term and Postterm Pregnancies (2014)</p></section>';
+    h += '<section><h2>เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2</h2><p>แบบจำลอง logistic regression 6 ตัวแปรจากงานวิจัยของ รพ.พิจิตร ชุดพัฒนา 766 ราย ซีด 250 ราย ตรวจสอบภายในด้วย bootstrap แล้ว แต่ยังไม่ผ่านการตรวจสอบภายนอก ค่าทำนายคือโอกาสที่ Hct ช่วง GA 28+0 ถึง 32+6 สัปดาห์จะต่ำกว่า 33% ในสตรีที่ Hct ครั้งที่ 1 ยังไม่ซีด จุดตัด 30% อาศัยสมมติฐานเรื่องผลของ Ferrous fumarate ซึ่งยังไม่มีการทดลองยืนยัน</p></section>';
     h += '<section><h2>ข้อจำกัด</h2><ul><li>เครื่องมือดิจิทัลนี้ ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แบบประเมิน Preterm GDM PIH ตามแนวปฏิบัติของ รพ.พิจิตร</li><li>เครื่องมือนี้ไม่เก็บข้อมูล ทุกอย่างจะหายไปเมื่อรีเฟรช</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
     $('#sourcesBody').innerHTML = h;
   }
@@ -2475,8 +2613,12 @@ function evaluate(inp) {
   }
 
   function render() {
+    /* อายุครรภ์วันเจาะ Hct ที่กรอกเองในเครื่องทำนาย ใช้เลือกเกณฑ์ Hct ของไตรมาสนั้น */
+    var dw = num(state.an.gaw);
+    state.labs.hctGaW = dw != null && dw >= 0 && dw <= 42 && Math.floor(dw) === dw ? dw : null;
     var b = buildInput();
     var out = evaluate(b.input);
+    state.labs.gaW = out.ok ? out.gaW : null;
     lastOut = { out: out, input: b.input };
     var lab = out.lab || interpretLabs(state.labs, null);
     renderHints(b);
@@ -2484,7 +2626,7 @@ function evaluate(inp) {
     var risk = out.risk || assessRisk(state.hx, state.labs);
     renderFlags(lab, risk);
     renderHx(risk, lab);
-    renderAuto(); renderCrit();
+    renderAuto(); renderCrit(); renderAnemia(out);
     renderChecklists(out);
     renderTodo(out);
     renderTimeline(out);
@@ -2626,6 +2768,7 @@ function evaluate(inp) {
       var t = e.target; if (!t.matches('[data-hx]')) return;
       delete state.auto[t.getAttribute('data-hx')];
       state.hx[t.getAttribute('data-hx')] = t.type === 'checkbox' ? t.checked : t.value.trim();
+      $$('[data-hx="' + t.getAttribute('data-hx') + '"]').forEach(function (o) { if (o === t) return; if (o.type === 'checkbox') o.checked = t.checked; else o.value = t.value; });
       if (state.auto.bmi && bmiCalc(state.hx) != null) { delete state.auto.bmi; state.hx.bmi = ''; }
       markEdited(); render();
     };
@@ -2658,6 +2801,13 @@ function evaluate(inp) {
     $('#hxCrit').addEventListener('click', function (e) { var b = e.target.closest('[data-crit]'); if (b) useCrit(b); });
     $('#hxForm').addEventListener('input', hxUpdate);
     $('#panel-labs').addEventListener('input', hxUpdate);
+    $('#hxAnemia').addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-an');
+      if (!k) { hxUpdate(e); return; }
+      if (e.target.type === 'checkbox') state.an[k] = e.target.checked;
+      else { state.an.gaw = $('#an-gaw').value.trim(); state.an.gad = $('#an-gad').value.trim(); }
+      markEdited(); render();
+    });
     $('#hxForm').addEventListener('change', function (e) { if (e.target.type === 'checkbox') hxUpdate(e); });
     $$('[data-labtoggle]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -2704,7 +2854,7 @@ function evaluate(inp) {
   }
 
   $('#versionPill').textContent = 'ร่างสำหรับการเรียนการสอน ' + DATA_VERSION;
-  buildFlags(); buildHx(); buildRuler(); buildTimeline(); buildSources(); buildTod(); wire(); syncInputs(); render();
+  buildFlags(); buildHx(); buildAnemia(); buildRuler(); buildTimeline(); buildSources(); buildTod(); wire(); syncInputs(); render();
   var onNarrow = function () {
     setTlSizes(); buildTimeline(); render();
     if (!$('#panel-timeline').hidden) scrollTimelineToToday();
