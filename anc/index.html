@@ -192,6 +192,14 @@ fieldset.dt legend{font-size:.875rem;font-weight:500;padding:0;margin-bottom:2px
 .lane-b{top:52px}
 .band{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;justify-content:center;font:600 .8125rem/1 var(--font-display);color:var(--band-ink);box-shadow:inset 0 0 0 1px rgba(42,29,37,.08);overflow:hidden}
 .band.is-ext{opacity:.55}
+/* ป้ายช่วงนัดในแถบบน อยู่เหนือเส้นวันนี้และเส้นนัด เลขจึงไม่ถูกบัง: กล่องกว้าง = บรรทัดเดียว กล่องแคบ = สองบรรทัด กล่องแคบมาก (มือถือ) = เลขอย่างเดียว */
+.lane-names{z-index:3;pointer-events:none}
+.band-name{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:600 .8125rem/1 var(--font-display);color:var(--band-ink);container-type:inline-size}
+.bn-v1{--bn:var(--band-v1)}.bn-v23{--bn:var(--band-v23)}.bn-v45{--bn:var(--band-v45)}.bn-v68{--bn:var(--band-v68)}
+.band-t{white-space:nowrap;text-align:center;text-shadow:0 0 2px var(--bn),0 0 2px var(--bn),1px 0 2px var(--bn),-1px 0 2px var(--bn),0 1px 2px var(--bn),0 -1px 2px var(--bn)}
+@container (max-width:87px){.band-t{font-size:.6875rem;line-height:1.2}.bt-anc{display:block}}
+@container (max-width:43px){.band-t{font-size:.625rem}}
+@container (max-width:35.5px){.band-t{font-size:.8125rem;line-height:1}.bt-anc,.bt-no{display:none}}
 .b-v1{background:var(--band-v1)}.b-v23{background:var(--band-v23)}.b-v45{background:var(--band-v45)}.b-v68{background:var(--band-v68)}
 .b-every{background:var(--band-every)}.b-opt{background:var(--band-opt)}.b-appt{background:var(--band-appt)}
 .axis{position:absolute;left:0;right:0;top:88px;height:7px;border-top:1.5px solid var(--muted);background-image:linear-gradient(to right,var(--muted) 1px,transparent 1px);background-size:calc(100% / 39) 100%;opacity:.7}
@@ -2148,17 +2156,18 @@ function evaluate(inp) {
   }
 
   function buildRuler() {
-    var lanes = { a: '', b: '' };
+    var lanes = { a: '', b: '' }, names = { a: '', b: '' };
     VISITS.forEach(function (v) {
       v.spans.forEach(function (s, i) {
         var left = pct(s.from), width = pct(s.to + 1) - left;
-        lanes[v.n % 2 ? 'a' : 'b'] += '<div class="band b-' + v.band + (i > 0 ? ' is-ext' : '') + '" style="left:' + left + '%;width:' + width + '%" title="นัดครั้งที่ ' + v.n + ' GA ' + s.from + '-' + s.to + ' wk">' + (i === 0 ? v.n : '') + '</div>';
+        lanes[v.n % 2 ? 'a' : 'b'] += '<div class="band b-' + v.band + (i > 0 ? ' is-ext' : '') + '" style="left:' + left + '%;width:' + width + '%" title="นัดครั้งที่ ' + v.n + ' GA ' + s.from + '-' + s.to + ' wk">' + '</div>';
+        if (i === 0) names[v.n % 2 ? 'a' : 'b'] += '<div class="band-name bn-' + v.band + '" style="left:' + left + '%;width:' + width + '%"><span class="band-t"><span class="bt-anc">ANC </span><span class="bt-no">ครั้งที่ </span>' + v.n + '</span></div>';
       });
     });
     var labels = '';
     for (var w = 4; w <= 40; w += 4) labels += '<span class="tick-label" style="left:' + pct(w) + '%">' + w + '</span>';
     var tri = '<div class="tri-strip"><span style="left:0;width:' + pct(14) + '%">ไตรมาส 1</span><span style="left:' + pct(14) + '%;width:' + (pct(28) - pct(14)) + '%">ไตรมาส 2</span><span style="left:' + pct(28) + '%;width:' + (100 - pct(28)) + '%">ไตรมาส 3</span></div>';
-    $('#ruler').innerHTML = '<div class="lane lane-a">' + lanes.a + '</div><div class="lane lane-b">' + lanes.b + '</div><div class="axis"></div><div class="tick-labels">' + labels + '</div>' + tri +
+    $('#ruler').innerHTML = '<div class="lane lane-a">' + lanes.a + '</div><div class="lane lane-b">' + lanes.b + '</div><div class="lane lane-a lane-names">' + names.a + '</div><div class="lane lane-b lane-names">' + names.b + '</div><div class="axis"></div><div class="tick-labels">' + labels + '</div>' + tri +
       '<div class="nextrange is-res" id="resRange" hidden><span>ฟังผล</span></div><div class="nextrange" id="nextRange" hidden><span>นัด ANC</span></div><div class="needle" id="needle" hidden><span>วันนี้</span></div>' +
       '<div class="tod" style="left:' + pct(RULES.DELIVERY_WEEK) + '%" title="GA ' + RULES.DELIVERY_WEEK + ' wk: นัดนอน รพ. เพื่อให้คลอด"><button type="button" class="tod-btn" data-goto-tab="tod" title="เปิดแท็บ Timing of delivery">Timing Of Delivery</button></div>';
   }
