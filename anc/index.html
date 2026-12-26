@@ -223,8 +223,19 @@ fieldset.dt legend{font-size:.875rem;font-weight:500;padding:0;margin-bottom:2px
 .memo-box{position:absolute;z-index:1;border:3px dashed #111;border-radius:4px;pointer-events:none;display:none}
 .tod-t .bt{position:relative;z-index:2;background:var(--surface);padding:0 2px;border-radius:3px}
 @media (prefers-color-scheme: dark){.memo-box{border-color:#eee}}
-.tod-swipe{display:none}
-@media (max-width:760px){.tod-swipe{display:inline}}
+/* แถบบอกว่าตารางเลื่อนซ้ายขวาได้ แสดงเฉพาะเมื่อตารางกว้างกว่าจอ */
+.tod-nav{display:none;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.tod-view.can-scroll .tod-nav{display:flex}
+.tod-nav-t{flex:1;text-align:center;font:600 .875rem/1.35 var(--font-display);color:var(--plum-strong)}
+.tod-nav button{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1.5px solid var(--plum);border-radius:50%;background:var(--surface);color:var(--plum-strong);cursor:pointer}
+.tod-nav button:disabled{opacity:.3;cursor:default}
+.tod-nav button:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.tod-frame{position:relative}
+.tod-frame::before,.tod-frame::after{content:"";position:absolute;top:6px;bottom:6px;width:20px;z-index:3;pointer-events:none;opacity:0}
+.tod-frame::before{left:0;background:linear-gradient(to right,rgba(42,29,37,.32),transparent)}
+.tod-frame::after{right:0;background:linear-gradient(to left,rgba(42,29,37,.32),transparent)}
+.tod-view.more-l .tod-frame::before,.tod-view.more-r .tod-frame::after{opacity:1}
+@media print{.tod-frame::before,.tod-frame::after{display:none}}
 .tod-t tr.rg-pih td{background:#FBE6D6}.tod-t tr.rg-gdm td{background:#E3F3E3}.tod-t tr.rg-cx td{background:#DDEBFA}
 .tod-t tr.rg-pih .bt,.tod-t tr.rg-gdm .bt,.tod-t tr.rg-cx .bt{background:transparent}
 .tod-t tr.rg-pih td:first-child{box-shadow:inset 5px 0 0 #D9733A}.tod-t tr.rg-gdm td:first-child{box-shadow:inset 5px 0 0 #2E9A47}.tod-t tr.rg-cx td:first-child{box-shadow:inset 5px 0 0 #2F6FC2}
@@ -907,11 +918,18 @@ input.is-auto{border-color:var(--late);border-style:dashed}
 
     <section class="panel" id="panel-tod" role="tabpanel" aria-labelledby="tab-tod" hidden>
       <div class="tod-top">
-        <p class="lead">อายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ การฝากครรภ์มีจุดสิ้นสุดเสมอ แพทย์ต้องตัดสินใจให้คลอด กรอบเส้นประสีดำ คือ ช่วง GA 34 ถึง 36 wk (Late preterm) ซึ่งเป็นกรอบที่ช่วยในการจำ สำหรับ GA 34 และ 37 wk<span class="tod-swipe"> เลื่อนตารางซ้ายขวาเพื่อดูให้ครบ</span></p>
+        <p class="lead">อายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ การฝากครรภ์มีจุดสิ้นสุดเสมอ แพทย์ต้องตัดสินใจให้คลอด กรอบเส้นประสีดำ คือ ช่วง GA 34 ถึง 36 wk (Late preterm) ซึ่งเป็นกรอบที่ช่วยในการจำ สำหรับ GA 34 และ 37 wk</p>
         <div class="tod-slides no-print"><a class="slides-link" href="https://docs.google.com/presentation/d/1TxdNbqjAXtTIZfmU7LaOrAa0KdjPz6ZrNMTwCGrWLgo/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 44" width="48" height="44" aria-hidden="true"><path d="M24 33v4M24 36l-9 6M24 36l9 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="5" y="6" width="38" height="27" rx="2" fill="#FBBC04"/><rect x="2" y="3" width="44" height="5" rx="2.5" fill="currentColor"/><rect x="10" y="13" width="28" height="15" rx="1.5" fill="#fff"/><path d="M14 18h9M14 23h6" stroke="#8A6100" stroke-width="2" stroke-linecap="round"/><path d="M27 25v-3M31 25v-6M35 25v-9" stroke="#D9733A" stroke-width="2.5"/></svg><span>สไลด์ประกอบการสอน</span></a></div>
       </div>
       <div class="tod-legend" id="todLegend"></div>
-      <div class="tod-scroll"><div class="tod-wrap" id="todWrap"><table class="tod-t" id="todTable"></table><div class="memo-box" data-from="34" data-to="36"></div></div></div>
+      <div class="tod-view" id="todView">
+        <div class="tod-nav no-print">
+          <button type="button" id="todPrev" aria-label="เลื่อนตารางไปทางซ้าย อายุครรภ์น้อยลง"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="tod-nav-t">ปัดตารางซ้ายหรือขวา เพื่อดูอายุครรภ์อื่น</span>
+          <button type="button" id="todNext" aria-label="เลื่อนตารางไปทางขวา อายุครรภ์มากขึ้น"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="tod-frame"><div class="tod-scroll" id="todScroll"><div class="tod-wrap" id="todWrap"><table class="tod-t" id="todTable"></table><div class="memo-box" data-from="34" data-to="36"></div></div></div></div>
+      </div>
       <div class="tod-notes" id="todNotes"></div>
     </section>
     <section class="panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
@@ -2254,6 +2272,28 @@ function evaluate(inp) {
     });
   }
 
+  /* จอแคบ: เปิดมาให้เห็น GA 34 ถึง 37 wk กลางจอ คือกรอบควรจำและสัปดาห์ถัดไป */
+  var todWidth = 0;
+  function centerTod() {
+    var sc = $('#todScroll'), t = $('#todTable');
+    if ($('#panel-tod').hidden) return;
+    var a = t.querySelector('th[data-wk="' + TOD.memo[0] + '"]'), z = t.querySelector('th[data-wk="' + (TOD.memo[1] + 1) + '"]');
+    todWidth = sc.clientWidth;
+    sc.scrollLeft = Math.max(0, $('#todWrap').offsetLeft - sc.offsetLeft + t.offsetLeft + (a.offsetLeft + z.offsetLeft + z.offsetWidth) / 2 - sc.clientWidth / 2);
+    updateTodNav();
+  }
+  function updateTodNav() {
+    var sc = $('#todScroll'), v = $('#todView'), max = sc.scrollWidth - sc.clientWidth;
+    var l = sc.scrollLeft > 4, r = sc.scrollLeft < max - 4;
+    v.classList.toggle('can-scroll', max > 4);
+    v.classList.toggle('more-l', l); v.classList.toggle('more-r', r);
+    $('#todPrev').disabled = !l; $('#todNext').disabled = !r;
+  }
+  function stepTod(dir) {
+    var sc = $('#todScroll'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    sc.scrollBy({ left: dir * sc.clientWidth * 0.6, behavior: calm ? 'auto' : 'smooth' });
+  }
+
   function buildSources() {
     var h = '';
     h += '<section><h2>เครื่องมือนี้คืออะไร</h2><p>เว็บแอปช่วยสอนและช่วยตัดสินใจสำหรับแพทย์ใช้ทุนและนิสิตแพทย์ แปลงตาราง ANC timeline 2568 ของโรงพยาบาลพิจิตรให้เป็นรายการที่ต้องทำตามอายุครรภ์และภาวะของผู้มาฝากครรภ์ ทุกช่วงอายุครรภ์และทุกเกณฑ์อ้างถึงแถวใน Excel ส่วนคำอธิบายหลักการอ้างแหล่งระดับชาติที่เปิดอ่านได้จริง</p></section>';
@@ -2705,7 +2745,7 @@ function evaluate(inp) {
     });
     if (focus) $('#tab-' + name).focus();
     if (name === 'timeline') scrollTimelineToToday();
-    if (name === 'tod') layoutTodMemo();
+    if (name === 'tod') { layoutTodMemo(); centerTod(); }
     try { if (location.hash.slice(1) !== name) history.replaceState(null, '', '#' + name); } catch (err) { /* frame อาจไม่ยอม */ }
   }
 
@@ -2765,7 +2805,14 @@ function evaluate(inp) {
       var tb = $('#tab-' + name);
       if (tb && tb.scrollIntoView) tb.scrollIntoView({ block: 'start', behavior: 'smooth' });
     });
-    window.addEventListener('resize', function () { layoutTodMemo(); });
+    window.addEventListener('resize', function () {
+      layoutTodMemo();
+      if ($('#panel-tod').hidden) return;
+      if ($('#todScroll').clientWidth !== todWidth) centerTod(); else updateTodNav();
+    });
+    $('#todScroll').addEventListener('scroll', updateTodNav, { passive: true });
+    $('#todPrev').addEventListener('click', function () { stepTod(-1); });
+    $('#todNext').addEventListener('click', function () { stepTod(1); });
     $('#gaW').addEventListener('input', function (e) { state.gaW = e.target.value.trim(); markEdited(); render(); });
     $('#gaD').addEventListener('input', function (e) { state.gaD = e.target.value.trim(); markEdited(); render(); });
     $$('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { state.mode = b.getAttribute('data-mode'); markEdited(); syncInputs(); render(); }); });
