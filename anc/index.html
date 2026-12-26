@@ -971,8 +971,6 @@ var REFS = {
   siriraj: { short: 'Siriraj Med Bull 2026', full: 'Pichailuck C. 2026 update in maternal immunization (การให้วัคซีนในหญิงตั้งครรภ์ ปี พ.ศ. 2569). Siriraj Med Bull. 2026;19(3):256-62. doi:10.33192/smb.v19i3.279272', url: 'https://he02.tci-thaijo.org/index.php/simedbull/article/view/279272' },
   nice: { short: 'NICE NG25', full: 'National Institute for Health and Care Excellence. Preterm labour and birth. NICE guideline NG25. Recommendations 1.2.1 to 1.2.3 [2019, amended 2022].', url: 'https://www.nice.org.uk/guidance/ng25/chapter/Recommendations' },
   aafp: { short: 'Am Fam Physician 2022', full: 'Arnold MJ. Predicting and preventing preterm birth: recommendations from ACOG. Am Fam Physician. 2022;106(3):337-9.', url: 'https://www.aafp.org/afp/2022/0900/practice-guidelines-preventing-preterm-birth' },
-  honest: { short: 'Honest 2004', full: 'Honest H, Bachmann LM, Sundaram R, Gupta JK, Kleijnen J, Khan KS. The accuracy of risk scores in predicting preterm birth: a systematic review. J Obstet Gynaecol. 2004;24(4):343-59. doi:10.1080/01443610410001685439', url: 'https://doi.org/10.1080/01443610410001685439' },
-  cochrane: { short: 'Cochrane 2015', full: 'Davey MA, Watson L, Rayner JA, Rowlands S. Risk-scoring systems for predicting preterm birth with the aim of reducing associated adverse outcomes. Cochrane Database Syst Rev. 2015;(10):CD004902. doi:10.1002/14651858.CD004902.pub5', url: 'https://www.cochrane.org/CD004902/PREG_risk-scoring-systems-prevention-preterm-birth' },
   rtcogPtb: { short: 'RTCOG OB 67-035', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การดูแลรักษาภาวะเจ็บครรภ์คลอดและถุงน้ำคร่ำรั่วก่อนกำหนด (Management of Preterm Labor and PPROM). แนวทางเวชปฏิบัติ เอกสารหมายเลข OB 67-035 อนุมัติ 19 กรกฎาคม 2567. แผนภูมิที่ 1 การป้องกันการคลอดก่อนกำหนดในสตรีตั้งครรภ์เดี่ยว', url: '' },
   rtcog: { short: 'RTCOG CPG วัคซีน', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การให้วัคซีนในสตรีตั้งครรภ์ (Vaccination in Pregnant Women). แนวทางเวชปฏิบัติ เอกสารหมายเลข OB 69-044 (ใช้แทน OB 66-034) อนุมัติ 20 มีนาคม 2569.', url: 'https://www.rtcog.or.th/content/readfiles/75' }
 };
@@ -1255,8 +1253,7 @@ var CRITERIA = {
     refs: [
       { src: 'nice', text: 'NICE NG25: พิจารณา vaginal progesterone เมื่อเคยคลอดก่อนกำหนดเอง (ถึง 34+0 wk) หรือแท้งตั้งแต่ 16+0 wk หรือ TVCL ที่ 16+0 ถึง 24+0 wk ได้ 25 mm หรือน้อยกว่า' },
       { src: 'aafp', text: 'ACOG (สรุปใน Am Fam Physician 2022): ครรภ์เดี่ยวที่เคยคลอดก่อนกำหนดเอง แนะนำวัด TVCL เป็นระยะช่วง 16-24 wk' }
-    ],
-    score: { text: 'Preterm prediction score ยังไม่ได้ใช้: ระบบคะแนนที่ตีพิมพ์มี 12 ระบบ (Creasy ถูกประเมินบ่อยที่สุด) ค่า LR+ กระจายตั้งแต่ 1.0 ถึง 38.8 คุณภาพหลักฐานค่อนข้างต่ำ และยังไม่พบ RCT ที่ทดสอบว่าการใช้คะแนนช่วยป้องกันการคลอดก่อนกำหนด', srcs: ['honest', 'cochrane'] } }
+    ] }
 };
 
 /* จับคู่ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" กับช่องในแบบซักประวัติ ลำดับตรงกับ CRITERIA[x].hospital
@@ -2107,7 +2104,7 @@ function evaluate(inp) {
     if (REVIEW.length) h += '<section><h2>จุดที่ตีความจาก Excel: รอผู้ตรวจสอบยืนยัน</h2><ol>' + REVIEW.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></section>';
     h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul></section>';
     h += '<section><h2>เอกสารอ้างอิงของ ANC Timeline</h2><ol>' + TIMELINE_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></section>';
-    h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'honest', 'cochrane', 'rtcog', 'rtcogPtb'].map(function (k) {
+    h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'rtcog', 'rtcogPtb'].map(function (k) {
       var r = REFS[k];
       return '<li>' + esc(r.full) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' : ' (ไฟล์ PDF ในโฟลเดอร์โครงการ)') + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
