@@ -471,8 +471,11 @@ input.is-auto{border-color:var(--late);border-style:dashed}
 /* เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2 */
 #hxAnemia{margin-top:14px}
 .an-warn{font-size:.875rem;background:var(--late-soft);color:var(--late);border-radius:8px;padding:6px 10px;font-weight:600}
-.an-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px 22px;align-items:start}
-.an-form,.an-out{display:grid;gap:8px;min-width:0}
+#hxAnemia{container-type:inline-size}
+.an-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 22px;align-items:start}
+/* การ์ดกว้างพอ: ช่องกรอกซ้าย ผลขวา ข้อติ๊กเต็มความกว้างด้านล่างเพื่อให้แต่ละข้ออยู่บรรทัดเดียว */
+@container (min-width:596px){.an-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.an-checks{grid-column:1/-1;grid-row:2}}
+.an-form,.an-out{align-content:start;display:grid;gap:8px;min-width:0}
 .an-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:end}
 .an-form h4,.hx-card .an-form h4{margin:4px 0 0}
 .an-pct{font:700 2.8rem/1.1 var(--font-display);color:var(--good)}
@@ -2018,12 +2021,12 @@ function evaluate(inp) {
       f('gaw', 'อายุครรภ์วันเจาะ (สัปดาห์)', 'data-an="gaw" inputmode="numeric" step="1" min="0" max="42"') + f('gad', 'และ (วัน)', 'data-an="gad" inputmode="numeric" step="1" min="0" max="6"') +
       f('wt', 'น้ำหนักวันเจาะ (กก.)', 'data-hx="wt" inputmode="decimal" step="0.1" min="30" max="200"') + f('ht', 'ส่วนสูง (ซม.)', 'data-hx="ht" inputmode="decimal" step="0.1" min="130" max="200"') +
       f('age', 'อายุ (ปี)', 'data-hx="age" inputmode="numeric" step="1" min="12" max="55"') + f('g', 'ครรภ์ที่ (G)', 'data-hx="g" inputmode="numeric" step="1" min="1" max="20"') +
-      '</div><h4>สตรีรายนี้มีข้อใดต่อไปนี้หรือไม่</h4>' +
+      '</div></div><div class="an-form an-checks"><h4>สตรีรายนี้มีข้อใดต่อไปนี้หรือไม่</h4>' +
       c('twin', 'ครรภ์แฝด', 'data-hx="twin"') + c('thal', 'โรคธาลัสซีเมียหรือธาลัสซีเมียชนิดรุนแรง (ไม่นับพาหะ)', 'data-an="thal"') +
       c('dis', 'โรคที่ส่งผลต่อ Hct เช่น ไทรอยด์ HIV โรคไต โรคหัวใจ SLE', 'data-an="dis"') + c('tx', 'มีประวัติการได้รับเลือด', 'data-an="tx"') +
       '<p class="rule-src">ถ้ามีข้อใดข้อหนึ่ง จะไม่แสดงค่าทำนาย</p></div><div class="an-out" id="anOut" aria-live="polite"></div></div></article>';
   }
-  var anHTML = null;
+  var anHTML = null, anW = 0;
   function renderAnemia(out) {
     var hx = state.hx, L = state.labs, an = state.an;
     /* อายุครรภ์วันเจาะ: ฝากครรภ์ครั้งแรกใช้อายุครรภ์วันตรวจให้ก่อน จนกว่าผู้ใช้จะแก้เอง */
@@ -2062,7 +2065,12 @@ function evaluate(inp) {
       '<div class="an-gauge" aria-hidden="true"><div class="an-bar"></div><span class="an-cut" style="left:' + ANEMIA.cut + '%"><b>จุดตัด ' + ANEMIA.cut + '%</b></span>' +
       (a.state === 'ok' ? '<span class="an-pin" style="left:' + (a.risk * 100).toFixed(1) + '%"></span>' : '') + '<span class="an-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span></div>' +
       '<div class="an-verdict ' + vc + '"><b>' + esc(title) + '</b>' + lines.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</div>' + tail;
-    if (h !== anHTML) { anHTML = h; $('#anOut').innerHTML = h; }
+    if (h !== anHTML) {
+      /* กล่องผลไม่หดเมื่อข้อความสั้นลง ข้อติ๊กด้านล่างจึงไม่ขยับ */
+      var box = $('#anOut'), w = box.offsetWidth, keep = w === anW ? box.offsetHeight : 0;
+      anHTML = h; anW = w; box.style.minHeight = ''; box.innerHTML = h;
+      if (keep > box.offsetHeight) box.style.minHeight = keep + 'px';
+    }
   }
   function riskCard(title, isRisk, verdict, lines) {
     return '<article class="risk-card' + (isRisk ? ' is-risk' : '') + '"><h3>' + esc(title) + '</h3><div class="verdict">' + esc(verdict) + '</div>' + lines.join('') + '</article>';
@@ -2805,6 +2813,9 @@ function evaluate(inp) {
     $('#hxCrit').addEventListener('click', function (e) { var b = e.target.closest('[data-crit]'); if (b) useCrit(b); });
     $('#hxForm').addEventListener('input', hxUpdate);
     $('#panel-labs').addEventListener('input', hxUpdate);
+    /* ผลประเมินด้านบนยาวขึ้นหรือสั้นลงเมื่อติ๊กหรือกรอก เลื่อนชดเชยให้ช่องที่ใช้อยู่ที่เดิมบนจอ */
+    var anTop = 0;
+    $('#hxAnemia').addEventListener('input', function (e) { anTop = e.target.getBoundingClientRect().top; }, true);
     $('#hxAnemia').addEventListener('input', function (e) {
       var k = e.target.getAttribute('data-an');
       if (!k) { hxUpdate(e); return; }
@@ -2812,6 +2823,7 @@ function evaluate(inp) {
       else { state.an.gaw = $('#an-gaw').value.trim(); state.an.gad = $('#an-gad').value.trim(); }
       markEdited(); render();
     });
+    $('#hxAnemia').addEventListener('input', function (e) { window.scrollBy(0, e.target.getBoundingClientRect().top - anTop); });
     $('#hxForm').addEventListener('change', function (e) { if (e.target.type === 'checkbox') hxUpdate(e); });
     $$('[data-labtoggle]').forEach(function (b) {
       b.addEventListener('click', function () {
