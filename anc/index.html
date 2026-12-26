@@ -449,6 +449,10 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-item.is-on>span::before{content:"✓ "}
 .crit-parts .crit-item{vertical-align:baseline}
 .crit-row{display:flex;align-items:center;gap:8px}
+/* วาดจุดหน้าข้อเอง เพราะ Safari วางจุดของรายการชิดปุ่มจนซ้อนตัวอักษร จุดอยู่กลางบรรทัดแรกเสมอ */
+.crit-card .crit-body ul{list-style:none}
+.crit-body li{position:relative;--crit-py:3px}
+.crit-body li::before{content:"";position:absolute;left:-14px;top:calc(var(--crit-py) + 1px + .75em - 3px);width:6px;height:6px;border-radius:50%;background:currentColor}
 .crit-row .crit-item{flex:none;max-width:max(62%,calc(100% - 118px))}
 /* กล่องข้อความสูง 0 ในการจัดวาง จึงไม่ดันบรรทัดอื่นลง */
 .crit-slot{flex:1;min-width:0;height:0;display:flex;align-items:center}
@@ -471,7 +475,7 @@ input.is-auto::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 input.is-auto{border-color:var(--late);border-style:dashed}
 .is-target{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
 #panel-hx{overflow-anchor:none}
-@media (max-width:760px){.crit-item{padding:7px 8px;min-width:36px}.crit-row{gap:5px;min-height:38px}.crit-note{font-size:.6875rem;line-height:1.25;padding:1px 5px}}
+@media (max-width:760px){.crit-body li{--crit-py:7px}.crit-item{padding:7px 8px;min-width:36px}.crit-row{gap:5px;min-height:38px}.crit-note{font-size:.6875rem;line-height:1.25;padding:1px 5px}}
 /* เครื่องทำนายภาวะซีดที่ Hct ครั้งที่ 2 */
 #hxAnemia{margin-top:14px}
 .an-warn{font-size:.875rem;background:var(--late-soft);color:var(--late);border-radius:8px;padding:6px 10px;font-weight:600}
