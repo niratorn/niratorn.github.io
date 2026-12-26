@@ -2102,7 +2102,7 @@ function evaluate(inp) {
     if (REVIEW.length) h += '<section><h2>จุดที่ตีความจาก Excel: รอผู้ตรวจสอบยืนยัน</h2><ol>' + REVIEW.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></section>';
     h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul>' +
       '<p class="note">ใช้แทน CNPG NUR-02-008/009 ชั่วคราว เมื่อได้ CNPG ควรเทียบอีกครั้ง</p><p class="note">' + esc(CRITERIA.ptb.score.text) + ' (Honest 2004, Cochrane 2015)</p></section>';
-    h += '<section><h2>เอกสารอ้างอิงของ ANC Timeline</h2><ol>' + TIMELINE_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol><p class="note">' + esc(REFS.excel.full) + '</p></section>';
+    h += '<section><h2>เอกสารอ้างอิงของ ANC Timeline</h2><ol>' + TIMELINE_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></section>';
     h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'honest', 'cochrane', 'rtcog', 'rtcogPtb'].map(function (k) {
       var r = REFS[k];
       return '<li>' + esc(r.full) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' : ' (ไฟล์ PDF ในโฟลเดอร์โครงการ)') + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
