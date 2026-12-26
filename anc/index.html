@@ -445,13 +445,17 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .crit-item.is-on>span::before{content:"✓ "}
 .crit-parts .crit-item{vertical-align:baseline}
 .crit-row{display:flex;align-items:center;gap:8px}
-.crit-row .crit-item{flex:none;max-width:62%}
+.crit-row .crit-item{flex:none;max-width:max(62%,calc(100% - 118px))}
 /* กล่องข้อความสูง 0 ในการจัดวาง จึงไม่ดันบรรทัดอื่นลง */
 .crit-slot{flex:1;min-width:0;height:0;display:flex;align-items:center}
-/* สำเนาที่มองไม่เห็นของข้อความแบบ highlight จองขนาดไว้ก่อน บรรทัดอื่นจึงไม่ขยับเมื่อถูก highlight */
-.crit-item{display:inline-grid}
-.crit-item>span,.crit-item::after{grid-area:1/1}
-.crit-item::after{content:"✓ " attr(data-t);font-weight:600;visibility:hidden}
+/* ✓ อยู่ในช่องว่างซ้าย และตัวหนาทำด้วยเส้นขอบตัวอักษร ความกว้างข้อความจึงเท่าเดิมเสมอ บรรทัดอื่นไม่ขยับและไม่มีบรรทัดว่างเมื่อถูก highlight */
+.crit-body li:not(.crit-parts) .crit-item{position:relative;padding-left:26px;margin-left:-20px}
+.crit-body li:not(.crit-parts) .crit-item.is-on{font-weight:inherit;-webkit-text-stroke:.35px currentColor}
+.crit-body li:not(.crit-parts) .crit-item.is-on>span::before{content:"✓";position:absolute;left:10px}
+/* DM HT Thyroid อยู่บรรทัดเดียวกัน ใช้สำเนาที่มองไม่เห็นจองขนาดไว้แทน */
+.crit-parts .crit-item{display:inline-grid}
+.crit-parts .crit-item>span,.crit-parts .crit-item::after{grid-area:1/1}
+.crit-parts .crit-item::after{content:"✓ " attr(data-t);font-weight:600;visibility:hidden}
 .crit-note{font-size:.8125rem;line-height:1.3;color:var(--late);background:var(--surface);border:1px dashed var(--late);border-radius:6px;padding:1px 7px}
 .crit-note:empty{display:none}
 .auto-wrap{position:relative;display:block}
