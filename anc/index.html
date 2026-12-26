@@ -2100,15 +2100,14 @@ function evaluate(inp) {
     h += '<section><h2>เครื่องมือนี้คืออะไร</h2><p>เว็บแอปช่วยสอนและช่วยตัดสินใจสำหรับแพทย์ใช้ทุนและนิสิตแพทย์ แปลงตาราง ANC timeline 2568 ของโรงพยาบาลพิจิตรให้เป็นรายการที่ต้องทำตามอายุครรภ์และภาวะของผู้มาฝากครรภ์ ทุกช่วงอายุครรภ์และทุกเกณฑ์อ้างถึงแถวใน Excel ส่วนคำอธิบายหลักการอ้างแหล่งระดับชาติที่เปิดอ่านได้จริง</p></section>';
     h += '<section><h2>การตัดสินใจที่ยืนยันแล้ว</h2><ul>' + DECISIONS.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></section>';
     if (REVIEW.length) h += '<section><h2>จุดที่ตีความจาก Excel: รอผู้ตรวจสอบยืนยัน</h2><ol>' + REVIEW.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></section>';
-    h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul>' +
-      '<p class="note">ใช้แทน CNPG NUR-02-008/009 ชั่วคราว เมื่อได้ CNPG ควรเทียบอีกครั้ง</p><p class="note">' + esc(CRITERIA.ptb.score.text) + ' (Honest 2004, Cochrane 2015)</p></section>';
+    h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul></section>';
     h += '<section><h2>เอกสารอ้างอิงของ ANC Timeline</h2><ol>' + TIMELINE_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></section>';
     h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'honest', 'cochrane', 'rtcog', 'rtcogPtb'].map(function (k) {
       var r = REFS[k];
       return '<li>' + esc(r.full) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' : ' (ไฟล์ PDF ในโฟลเดอร์โครงการ)') + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
     h += '<section><h2>Timing of delivery</h2><p>ตารางอายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ สรุปจากสไลด์ Induction of labor, augmentation, postterm pregnancy (ธ.ค. 2569) ซึ่งอ้างอิงแนวทาง ACOG ได้แก่ ACOG Committee Opinion No. 831: Medically Indicated Late-Preterm and Early-Term Deliveries. Obstet Gynecol 2021;138(1):e35-e39 และ ACOG Practice Bulletin No. 146: Management of Late-Term and Postterm Pregnancies (2014)</p></section>';
-    h += '<section><h2>ข้อจำกัด</h2><ul><li>ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และยังไม่ผ่านการตรวจสอบความถูกต้องทางคลินิก</li><li>ครอบคลุมเฉพาะกิจกรรมในตาราง Excel ไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แบบประเมิน Preterm GDM PIH ของ รพ.พิจิตร</li><li>ไม่เก็บข้อมูล ทุกอย่างหายเมื่อรีเฟรช อย่ากรอกชื่อหรือ HN</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
+    h += '<section><h2>ข้อจำกัด</h2><ul><li>เครื่องมือดิจิทัลนี้ ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แบบประเมิน Preterm GDM PIH ตามแนวปฏิบัติของ รพ.พิจิตร</li><li>เครื่องมือนี้ไม่เก็บข้อมูล ทุกอย่างจะหายไปเมื่อรีเฟรช</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
     $('#sourcesBody').innerHTML = h;
   }
 
