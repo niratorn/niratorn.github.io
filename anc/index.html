@@ -367,8 +367,6 @@ button.rowbtn:hover .rname{color:var(--plum-strong)}
 .tl th.rowh.sub{font-weight:600;padding:6px 10px;font-size:.8125rem}
 .tl tr.is-due th.rowh{box-shadow:inset 4px 0 0 var(--plum);background:var(--plum-soft)}
 .tl tr.is-due .rname{font-weight:600}
-.tl tr.is-missed th.rowh{box-shadow:inset 4px 0 0 var(--late);background:var(--late-soft)}
-.tl tr.is-missed .rname{font-weight:600}
 .tl tr.cond-off td.cell{opacity:.38}
 @media (max-width:760px){
 .tl thead th.corner{padding:0 6px;font-size:.6875rem;white-space:normal;line-height:1.2}
@@ -710,7 +708,7 @@ input.is-auto{border-color:var(--late);border-style:dashed}
 
     <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" hidden>
       <div class="tod-top tl-top">
-        <p class="lead">ตาราง ANC timeline 2568 ของ รพ.พิจิตร แถวที่ไฮไลต์คือสิ่งที่ต้องทำ ณ อายุครรภ์นี้ แถวสีส้มคือรายการที่เลยช่วงแล้ว แถวจางคือรายการตามเงื่อนไขที่ยังไม่ได้ติ๊ก กดชื่อแถวเพื่อดูหมายเหตุ</p>
+        <p class="lead">ตาราง ANC timeline 2568 ของ รพ.พิจิตร แถวที่ไฮไลต์คือสิ่งที่ต้องทำ ณ อายุครรภ์นี้ แถวจางคือรายการตามเงื่อนไขที่ยังไม่ได้ติ๊ก กดชื่อแถวเพื่อดูหมายเหตุ</p>
         <div class="tod-slides no-print"><a class="slides-link sheet-link" href="https://docs.google.com/spreadsheets/d/10uMSzUg2p3_eLp2EPxP_qP3VrwSr-6YR5Le6oNuqX6Q/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 36 44" width="32" height="40" aria-hidden="true"><path d="M5 2h18l10 10v27a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#1E9E5A"/><path d="M23 2l10 10H25a2 2 0 0 1-2-2z" fill="#A8DDBF"/><path d="M9 19h18v16H9zM9 24.3h18M9 29.6h18M16 19v16" fill="none" stroke="#fff" stroke-width="2.2"/></svg><span>ตาราง ANC timeline (Google Sheet)</span></a><button type="button" class="slides-link tl-all-btn" id="tlAllBtn" data-action="tl-all" aria-controls="tlTable" hidden>แสดงกิจกรรมแบบเต็ม</button></div>
       </div>
       <div class="legend" id="legend"></div>
@@ -2339,29 +2337,25 @@ function evaluate(inp) {
       line.style.left = (LABEL_W + (out.gaDays / 7 - RULES.TABLE_FIRST_WEEK) * WEEK_W) + 'px';
       $('#tlTodayLbl').textContent = 'วันนี้ ' + out.gaW + '+' + out.gaD;
     } else line.hidden = true;
-    var due = {}, missed = {}, pending = {};
-    var mark = function (map) {
-      return function (e) {
-        [e.item.id].concat(e.item.children || []).forEach(function (id) { map[id] = 1; if (!state.done[e.item.id]) pending[id] = 1; });
-      };
-    };
+    var due = {}, pending = {};
     tlOut = out;
-    if (out.ok && out.lists) { out.lists.due.forEach(mark(due)); out.lists.missed.forEach(mark(missed)); }
+    if (out.ok && out.lists) out.lists.due.forEach(function (e) {
+      [e.item.id].concat(e.item.children || []).forEach(function (id) { due[id] = 1; if (e.item.id === TL_PENDING && !state.done[TL_PENDING]) pending[id] = 1; });
+    });
     (out.visits || []).forEach(function (n) { due['v' + n] = 1; });
     if (out.ok && out.apptAnc && out.apptAnc.kind === 'fu') due.appt = 1;
     var fl = out.flags || state.flags;
     $$('#tlTable tr.tl-row').forEach(function (tr) {
       var it = itemById[tr.getAttribute('data-id')];
       tr.classList.toggle('is-due', !!due[tr.getAttribute('data-id')]);
-      tr.classList.toggle('is-missed', !!missed[tr.getAttribute('data-id')]);
       tr.classList.toggle('cond-off', !!(it && ((it.cond && !fl[it.cond]) || (it.id === 'r74' && state.dt === 'complete'))));
     });
     $$('#tlTable th.wk').forEach(function (th) { th.classList.toggle('is-now', !!out.ok && +th.getAttribute('data-wk') === out.gaW); });
     filterTimeline(line.hidden ? null : out.gaW, pending);
   }
-  /* แสดงเฉพาะแถวที่เส้นอายุครรภ์ลากผ่านแถบกิจกรรม และงานค้าง (pending) ที่ยังไม่ได้ติ๊กว่าทำแล้ว
+  /* แสดงเฉพาะแถวที่เส้นอายุครรภ์ลากผ่านแถบกิจกรรม และชุดผล LAB ครั้งที่ 1 ที่ยังค้าง (pending)
      หัวข้อที่ไม่เหลือแถวจะซ่อนตาม ถ้าไม่มีเส้นให้แสดงทั้งหมด */
-  var tlShowAll = false, tlOut = null;
+  var TL_PENDING = 'r51', tlShowAll = false, tlOut = null;
   function filterTimeline(gaW, pending) {
     var btn = $('#tlAllBtn'), only = gaW != null && !tlShowAll, cat = null, sub = null;
     btn.hidden = gaW == null;
