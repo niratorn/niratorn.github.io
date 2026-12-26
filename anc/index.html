@@ -971,10 +971,8 @@ var REFS = {
   siriraj: { short: 'Siriraj Med Bull 2026', full: 'Pichailuck C. 2026 update in maternal immunization (การให้วัคซีนในหญิงตั้งครรภ์ ปี พ.ศ. 2569). Siriraj Med Bull. 2026;19(3):256-62. doi:10.33192/smb.v19i3.279272', url: 'https://he02.tci-thaijo.org/index.php/simedbull/article/view/279272' },
   nice: { short: 'NICE NG25', full: 'National Institute for Health and Care Excellence. Preterm labour and birth. NICE guideline NG25. Recommendations 1.2.1 to 1.2.3 [2019, amended 2022].', url: 'https://www.nice.org.uk/guidance/ng25/chapter/Recommendations' },
   aafp: { short: 'Am Fam Physician 2022', full: 'Arnold MJ. Predicting and preventing preterm birth: recommendations from ACOG. Am Fam Physician. 2022;106(3):337-9.', url: 'https://www.aafp.org/afp/2022/0900/practice-guidelines-preventing-preterm-birth' },
-  honest: { short: 'Honest 2004', full: 'Honest H, Bachmann LM, Sundaram R, Gupta JK, Kleijnen J, Khan KS. The accuracy of risk scores in predicting preterm birth: a systematic review. J Obstet Gynaecol. 2004;24(4):343-59. doi:10.1080/01443610410001685439', url: 'https://doi.org/10.1080/01443610410001685439' },
-  cochrane: { short: 'Cochrane 2015', full: 'Davey MA, Watson L, Rayner JA, Rowlands S. Risk-scoring systems for predicting preterm birth with the aim of reducing associated adverse outcomes. Cochrane Database Syst Rev. 2015;(10):CD004902. doi:10.1002/14651858.CD004902.pub5', url: 'https://www.cochrane.org/CD004902/PREG_risk-scoring-systems-prevention-preterm-birth' },
   rtcogPtb: { short: 'RTCOG OB 67-035', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การดูแลรักษาภาวะเจ็บครรภ์คลอดและถุงน้ำคร่ำรั่วก่อนกำหนด (Management of Preterm Labor and PPROM). แนวทางเวชปฏิบัติ เอกสารหมายเลข OB 67-035 อนุมัติ 19 กรกฎาคม 2567. แผนภูมิที่ 1 การป้องกันการคลอดก่อนกำหนดในสตรีตั้งครรภ์เดี่ยว', url: '' },
-  rtcog: { short: 'RTCOG CPG วัคซีน', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การให้วัคซีนในสตรีตั้งครรภ์ (Vaccination in Pregnant Women). Clinical Practice Guidelines OB 69-044.', url: 'https://www.rtcog.or.th/content/readfiles/75', note: 'เปิดได้เฉพาะหน้ารายการ ตัวไฟล์ PDF อ่านเนื้อหาไม่ได้ จึงยังไม่ได้ใช้อ้างอิงเนื้อหา' }
+  rtcog: { short: 'RTCOG CPG วัคซีน', full: 'ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย. การให้วัคซีนในสตรีตั้งครรภ์ (Vaccination in Pregnant Women). แนวทางเวชปฏิบัติ เอกสารหมายเลข OB 69-044 (ใช้แทน OB 66-034) อนุมัติ 20 มีนาคม 2569.', url: 'https://www.rtcog.or.th/content/readfiles/75' }
 };
 
 var TOD = {
@@ -1050,10 +1048,10 @@ var TOD = {
   ]
 };
 
-var EXCEL_REFS = [
-  'คู่มือการฝากครรภ์. สำหรับบุคลากรสาธารณสุข',
-  'เอกสารคุณภาพมาตรฐานบริการฝากครรภ์แนวใหม่ ANC อย่างน้อย 8 ครั้ง โรงพยาบาลพิจิตร',
-  'การให้วัคซีนในสตรีตั้งครรภ์ แนวทางเวชปฏิบัติราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย'
+var TIMELINE_REFS = [
+  'แนวทางการดูแลสตรีตั้งครรภ์ (Prenatal Care) OB 66-029 อนุมัติ 20 มกราคม 2566 และการให้วัคซีนในสตรีตั้งครรภ์ (Vaccination in Pregnant Women) OB 69-044 อนุมัติ 20 มีนาคม 2569 ราชวิทยาลัยสูตินรีแพทย์แห่งประเทศไทย',
+  'คู่มือการฝากครรภ์สำหรับบุคลากรสาธารณสุข กรมอนามัย กระทรวงสาธารณสุข',
+  'เอกสารคุณภาพมาตรฐานบริการฝากครรภ์แนวใหม่ ANC อย่างน้อย 8 ครั้ง โรงพยาบาลพิจิตร'
 ];
 
 var WHY_ANC = [
@@ -1177,9 +1175,9 @@ var ITEMS = [
     note: 'ฉีดได้ทุกไตรมาส ในทางปฏิบัติฉีด GA > 14 wk, ให้ 1 ครั้งหลังได้รับวัคซีนไข้หวัดใหญ่อย่างน้อย 6 เดือน',
     why: [{ src: 'siriraj', text: 'บทความทบทวนปี 2026 ระบุแนะนำวัคซีนไข้หวัดใหญ่ตั้งแต่อายุครรภ์ 12 สัปดาห์ขึ้นไป' }] },
   { id: 'r77', row: 77, cat: 'vac', name: 'วัคซีนโควิด 19', spans: [W(13, 40, 'v23')], natUpdate: true,
-    retired: 'รพ.พิจิตร ไม่มีวัคซีนโควิด 19 ให้บริการแล้ว จึงตัดออกจากเช็กลิสต์และไทม์ไลน์',
+    retired: 'แนวทางราชวิทยาลัยสูตินรีแพทย์ฯ OB 69-044 ไม่แนะนำวัคซีนโควิด 19 แล้ว และ รพ.พิจิตร ไม่มีให้บริการ จึงตัดออกจากเช็กลิสต์และไทม์ไลน์',
     note: 'ฉีดได้ทุกไตรมาส GA > 12 สัปดาห์, ให้ 1 ครั้งหลังได้วัคซีนอย่างน้อย 6 เดือน',
-    why: [{ src: 'siriraj', flag: true, text: 'บทความทบทวนปี 2026 รายงานว่าแนวทาง RTCOG ปี 2569 นำวัคซีนโควิด 19 ออกจากคำแนะนำทั่วไปของหญิงตั้งครรภ์ ให้พิจารณาเฉพาะครรภ์เสี่ยงสูง ซึ่งต่างจาก Excel ที่ให้ทุกราย' }] },
+    why: [{ src: 'rtcog', flag: true, text: 'แนวทาง RTCOG OB 69-044 หน้า 7 ข้อ 5 และตารางที่ 3 หน้า 8 จัดวัคซีนโควิด 19 เป็นวัคซีนที่ไม่แนะนำให้ในขณะตั้งครรภ์'}] },
   { id: 'r78', row: 78, cat: 'vac', name: 'วัคซีน RSV', spans: [W(24, 36, 'opt')], optional: true,
     why: [{ src: 'siriraj', text: 'บทความทบทวนปี 2026 ระบุให้วัคซีน RSV ที่อายุครรภ์ 24-36 สัปดาห์' }] },
   /* ยาบำรุงครรภ์ */
@@ -1255,8 +1253,7 @@ var CRITERIA = {
     refs: [
       { src: 'nice', text: 'NICE NG25: พิจารณา vaginal progesterone เมื่อเคยคลอดก่อนกำหนดเอง (ถึง 34+0 wk) หรือแท้งตั้งแต่ 16+0 wk หรือ TVCL ที่ 16+0 ถึง 24+0 wk ได้ 25 mm หรือน้อยกว่า' },
       { src: 'aafp', text: 'ACOG (สรุปใน Am Fam Physician 2022): ครรภ์เดี่ยวที่เคยคลอดก่อนกำหนดเอง แนะนำวัด TVCL เป็นระยะช่วง 16-24 wk' }
-    ],
-    score: { text: 'Preterm prediction score ยังไม่ได้ใช้: ระบบคะแนนที่ตีพิมพ์มี 12 ระบบ (Creasy ถูกประเมินบ่อยที่สุด) ค่า LR+ กระจายตั้งแต่ 1.0 ถึง 38.8 คุณภาพหลักฐานค่อนข้างต่ำ และยังไม่พบ RCT ที่ทดสอบว่าการใช้คะแนนช่วยป้องกันการคลอดก่อนกำหนด', srcs: ['honest', 'cochrane'] } }
+    ] }
 };
 
 /* จับคู่ข้อใต้ "เกณฑ์ที่ใช้ประเมิน" กับช่องในแบบซักประวัติ ลำดับตรงกับ CRITERIA[x].hospital
@@ -1349,7 +1346,7 @@ var DECISIONS = [
   'เกณฑ์กลุ่มเสี่ยงให้ใช้ CNPG NUR-02-008/009 ของ รพ. ส่วนคำอธิบายหลักการใช้แนวทางระดับชาติ',
   'วัคซีน dT: ไม่ทราบหรือเข็มล่าสุดเกิน 10 ปี ให้ booster 1 เข็มตั้งแต่ฝากครรภ์ครั้งแรก ไม่เคยฉีดหรือไม่ครบ 3 เข็ม ให้ 1 course (0, 4 สัปดาห์ และ 6-12 เดือน) เข็มล่าสุดไม่เกิน 10 ปี ไม่ต้องฉีด รพ.พิจิตร ไม่มี Tdap',
   'วัคซีนไอกรน (aP หรือ Tdap): ใช้ช่วง 28-36 wk ตามเอกสาร ANC 8 ครั้ง ก่อนหน้านี้ใช้ 20-36 wk ตาม Google Sheet และ 27-36 wk แนวทางราชวิทยาลัยมี 2 ช่วง คือ 20-32 wk และ 27-36 wk',
-  'วัคซีนโควิด 19 (Excel แถว 77): ตัดออก เพราะ รพ.พิจิตร ไม่มีให้บริการแล้ว',
+  'วัคซีนโควิด 19: ตัดออก เพราะแนวทางราชวิทยาลัยสูตินรีแพทย์ฯ OB 69-044 (หน้า 7 ข้อ 5 และตารางที่ 3 หน้า 8) จัดเป็นวัคซีนที่ไม่แนะนำให้ในขณะตั้งครรภ์ และ รพ.พิจิตร ไม่มีให้บริการแล้ว',
   'Quadruple test (Excel แถว 69): ตัดออก เพราะปัจจุบัน รพ.พิจิตร ไม่ได้ใช้แล้ว คัดกรองดาวน์ซินโดรมด้วย NIPT',
   'ทุกครั้งต้องบอกวันนัด ANC ครั้งถัดไป เช่น GA 22+6 wk นัดอีก 4 สัปดาห์ เพื่อให้นิสิตแพทย์รู้วิธีนัด',
   'เกณฑ์กลุ่มเสี่ยงเบาหวานและครรภ์เป็นพิษ: ใช้แบบประเมิน Preterm GDM PIH ของ รพ.พิจิตร แทนแนวทางระดับชาติ แนวทางระดับชาติเหลือไว้เป็นข้อมูลอ้างอิง',
@@ -1860,7 +1857,7 @@ function evaluate(inp) {
   }
   function exampleState() {
     var s = blankState(), t = todayDayNum();
-    s.example = true; s.lmpStr = fmtShortBE(t - 160); s.first = true; s.flags = { prevCS: true };
+    s.example = true; s.lmpStr = fmtShortBE(t - 18 * 7); s.first = true; s.flags = { prevCS: true };
     return s;
   }
   /* เริ่มด้วยเคสตัวอย่างทุกครั้งที่เปิด ไม่จำข้อมูลข้ามการเปิดหน้า เพื่อให้เครื่องที่ใช้ร่วมกันเริ่มจากจุดเดียวกัน */
@@ -2105,15 +2102,14 @@ function evaluate(inp) {
     h += '<section><h2>เครื่องมือนี้คืออะไร</h2><p>เว็บแอปช่วยสอนและช่วยตัดสินใจสำหรับแพทย์ใช้ทุนและนิสิตแพทย์ แปลงตาราง ANC timeline 2568 ของโรงพยาบาลพิจิตรให้เป็นรายการที่ต้องทำตามอายุครรภ์และภาวะของผู้มาฝากครรภ์ ทุกช่วงอายุครรภ์และทุกเกณฑ์อ้างถึงแถวใน Excel ส่วนคำอธิบายหลักการอ้างแหล่งระดับชาติที่เปิดอ่านได้จริง</p></section>';
     h += '<section><h2>การตัดสินใจที่ยืนยันแล้ว</h2><ul>' + DECISIONS.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul></section>';
     if (REVIEW.length) h += '<section><h2>จุดที่ตีความจาก Excel: รอผู้ตรวจสอบยืนยัน</h2><ol>' + REVIEW.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol></section>';
-    h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul>' +
-      '<p class="note">ใช้แทน CNPG NUR-02-008/009 ชั่วคราว เมื่อได้ CNPG ควรเทียบอีกครั้ง</p><p class="note">' + esc(CRITERIA.ptb.score.text) + ' (Honest 2004, Cochrane 2015)</p></section>';
-    h += '<section><h2>เอกสารอ้างอิงที่ระบุใน Excel</h2><ol>' + EXCEL_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol><p class="note">' + esc(REFS.excel.full) + '</p></section>';
-    h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'honest', 'cochrane', 'rtcog', 'rtcogPtb'].map(function (k) {
+    h += '<section><h2>เกณฑ์กลุ่มเสี่ยงที่แอปใช้ตอนนี้</h2><ul><li>กลุ่มเสี่ยงเบาหวาน: ' + esc(CRITERIA.dm.summary) + '</li><li>กลุ่มเสี่ยงครรภ์เป็นพิษ: ' + esc(CRITERIA.pe.summary) + '</li><li>กลุ่มเสี่ยงคลอดก่อนกำหนด: ' + esc(CRITERIA.ptb.summary) + '</li></ul></section>';
+    h += '<section><h2>เอกสารอ้างอิงของ ANC Timeline</h2><ol>' + TIMELINE_REFS.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ol></section>';
+    h += '<section><h2>แหล่งที่ใช้เขียนคำอธิบายหลักการ</h2><ol>' + ['hb', 'who', 'uspstf', 'siriraj', 'nice', 'aafp', 'rtcog', 'rtcogPtb'].map(function (k) {
       var r = REFS[k];
       return '<li>' + esc(r.full) + (r.url ? ' <a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">เปิดแหล่ง</a>' : ' (ไฟล์ PDF ในโฟลเดอร์โครงการ)') + (r.note ? '<br><span class="note">' + esc(r.note) + '</span>' : '') + '</li>';
     }).join('') + '</ol></section>';
     h += '<section><h2>Timing of delivery</h2><p>ตารางอายุครรภ์ที่ควรให้คลอดในแต่ละภาวะ สรุปจากสไลด์ Induction of labor, augmentation, postterm pregnancy (ธ.ค. 2569) ซึ่งอ้างอิงแนวทาง ACOG ได้แก่ ACOG Committee Opinion No. 831: Medically Indicated Late-Preterm and Early-Term Deliveries. Obstet Gynecol 2021;138(1):e35-e39 และ ACOG Practice Bulletin No. 146: Management of Late-Term and Postterm Pregnancies (2014)</p></section>';
-    h += '<section><h2>ข้อจำกัด</h2><ul><li>ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และยังไม่ผ่านการตรวจสอบความถูกต้องทางคลินิก</li><li>ครอบคลุมเฉพาะกิจกรรมในตาราง Excel ไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แบบประเมิน Preterm GDM PIH ของ รพ.พิจิตร</li><li>ไม่เก็บข้อมูล ทุกอย่างหายเมื่อรีเฟรช อย่ากรอกชื่อหรือ HN</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
+    h += '<section><h2>ข้อจำกัด</h2><ul><li>เครื่องมือดิจิทัลนี้ ไม่ใช่การวินิจฉัย ไม่ใช่อุปกรณ์การแพทย์ และไม่ครอบคลุมการดูแลภาวะแทรกซ้อนหรือการส่งต่อ</li><li>เกณฑ์กลุ่มเสี่ยงใช้แบบประเมิน Preterm GDM PIH ตามแนวปฏิบัติของ รพ.พิจิตร</li><li>เครื่องมือนี้ไม่เก็บข้อมูล ทุกอย่างจะหายไปเมื่อรีเฟรช</li></ul><p class="note">' + esc(DATA_VERSION) + '</p></section>';
     $('#sourcesBody').innerHTML = h;
   }
 
@@ -2498,7 +2494,7 @@ function evaluate(inp) {
     rib.hidden = !state.example;
     $('#ribbonText').textContent = state.edited
       ? 'ข้อมูลบางส่วนยังมาจากเคสตัวอย่าง เช่น ภาวะที่ติ๊กไว้ กด "เริ่มเคสใหม่" เพื่อล้างทั้งหมดก่อนใช้กับผู้ป่วยจริง'
-      : 'กำลังแสดงเคสตัวอย่าง: ฝากครรภ์ครั้งแรกที่ GA 22+6 wk เคยผ่าตัดคลอด';
+      : 'กำลังแสดงเคสตัวอย่าง: ฝากครรภ์ครั้งแรกที่ GA 18+0 wk เคยผ่าตัดคลอด';
   }
 
   /* ---------- สรุปสำหรับคัดลอก ---------- */
