@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#8C3A69"/>
+  <circle cx="256" cy="226" r="128" fill="none" stroke="#F4E5EE" stroke-opacity=".28" stroke-width="34"/>
+  <path d="M256 98 A128 128 0 1 1 145.1 290" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+  <path d="M256 268c-30-20-52-38-52-62 0-17 13-30 29-30 11 0 19 6 23 14 4-8 12-14 23-14 16 0 29 13 29 30 0 24-22 42-52 62z" fill="#FFFFFF"/>
+  <text x="256" y="444" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="76" letter-spacing="6" fill="#FFFFFF">ANC</text>
+</svg>
